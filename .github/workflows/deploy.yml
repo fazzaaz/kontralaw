@@ -1,0 +1,53 @@
+name: Publicera webbplatsen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 4 * * *'   # dagligt bygge så att artiklar med framtida publiceringsdatum dyker upp
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Bygg
+        env:
+          # Utan egen domän ligger sajten under /kontralaw/ och ska inte indexeras.
+          PUBLIC_STAGING: ${{ steps.pages.outputs.base_path != '' && '1' || '' }}
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
+        run: npm run build
+      - name: Anpassa länkar till undersökväg
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: node scripts/rebase.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,7 +1,7 @@
 // robots.txt genereras vid bygget.
 // Princip: sökrobotar (indexering och AI-sökning) tillåts. Robotar för AI-träning blockeras
 // tills Kontra separat har fattat beslut om AI-träning. Se SEO.md för källor och motivering.
-const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
+const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1' || import.meta.env.PUBLIC_STAGING === '1';
 
 const TRAINING_BOTS = [
   'GPTBot',            // OpenAI – träning

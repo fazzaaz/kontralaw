@@ -1,0 +1,15 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { AREAS } from '../../data/areas';
+import { SERVICES } from '../../data/services';
+
+export function getStaticPaths() {
+  return AREAS.filter((a) => a.path.startsWith('/rattsomraden/')).map((area) => ({ params: { area: area.id }, props: { area, info: SERVICES[area.id] } }));
+}
+const { area, info } = Astro.props;
+---
+<ServicePage title={`${area.name} – jurist i Stockholm | Kontra Law Firm`} h1={area.name}
+  description={`${info.intro.split('. ')[0]}. Kontra Law Firm i Stockholm biträder inom ${area.name.toLowerCase()}.`.slice(0, 165)}
+  path={area.path} lead={info.intro} help={info.help} audience={info.audience} langs={info.langs}
+  areaIds={[area.id]} serviceName={area.name} current="/rattsomraden/"
+  crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }, { name: area.name, path: area.path }]} />

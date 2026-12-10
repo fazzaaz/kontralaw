@@ -1,0 +1,65 @@
+---
+// Mall för tjänste- och rättsområdessidor.
+import Base from '../layouts/Base.astro';
+import NewsMeta from './NewsMeta.astro';
+import { SITE } from '../data/site';
+import { getNews, getGuides, newsPath, guidePath } from '../lib/content';
+import { graph, organization, webPage, breadcrumbs, ORG_ID } from '../lib/schema';
+
+interface Props {
+  title: string; h1: string; description: string; path: string; lead: string;
+  help: string[]; audience: string; langs?: string; areaIds: string[];
+  crumbs: { name: string; path: string }[]; serviceName: string; current?: string;
+}
+const p = Astro.props;
+const url = `${SITE.url}${p.path}`;
+const related = [...(await getNews('sv')), ...(await getGuides('sv'))].filter((e) => e.data.areas.some((a) => p.areaIds.includes(a))).slice(0, 5);
+const trail = [{ name: 'Start', path: '/' }, ...p.crumbs];
+const jsonLd = graph(
+  organization(),
+  webPage(url, p.h1, p.description),
+  { '@type': 'Service', '@id': `${url}#service`, name: p.serviceName, serviceType: p.serviceName, description: p.lead, provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: 'Sverige' }, url },
+  breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))),
+);
+---
+<Base title={p.title} description={p.description} path={p.path} alternates={{ sv: p.path }} {jsonLd} current={p.current ?? p.path}>
+  <section class="band" style="padding-top:48px">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
+      <div class="split">
+        <div>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.lead}</p>
+          {p.langs && <p class="muted">{p.langs}</p>}
+          <slot />
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem">Vi kan hjälpa till med</h2>
+          <ul class="plain">{p.help.map((h) => <li>{h}</li>)}</ul>
+          <p class="muted" style="margin-top:16px">För: {p.audience}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="band white" aria-labelledby="h-rel">
+      <div class="wrap">
+        <h2 id="h-rel">Kunskap och analys inom området</h2>
+        <ul class="list">{related.map((e) => <li class="item"><NewsMeta entry={e} /><h3><a href={e.collection === 'nyheter' ? newsPath(e as any) : guidePath(e as any)}>{e.data.title}</a></h3></li>)}</ul>
+      </div>
+    </section>
+  )}
+  <section class="band alt" aria-labelledby="h-c">
+    <div class="wrap contact">
+      <div>
+        <h2 id="h-c">Kontakta oss om {p.serviceName.toLowerCase()}</h2>
+        <p class="lead">Beskriv kort vad saken gäller så återkommer vi. Skicka inte känsliga personuppgifter eller patientuppgifter i det första meddelandet.</p>
+      </div>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href={`tel:${SITE.phoneE164}`} class="nowrap" data-track="phone">{SITE.phoneDisplay}</a></dd></div>
+        <div><dt>E-post</dt><dd><a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a></dd></div>
+        <div><dt>Kontor</dt><dd>{SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

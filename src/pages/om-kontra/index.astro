@@ -1,0 +1,30 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { SITE } from '../../data/site';
+---
+<ListPage pageType="AboutPage" title="Om Kontra Law Firm – juristbyrå i Stockholm" h1="Om Kontra"
+  description="Kontra Law Firm är en juristbyrå i Stockholm som arbetar med svensk rätt för privatpersoner, företag och vårdgivare."
+  lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi biträder privatpersoner, företag och vårdgivare i frågor enligt svensk rätt."
+  path="/om-kontra/" crumbs={[{ name: 'Om Kontra', path: '/om-kontra/' }]}>
+  <div class="split">
+    <div class="prose">
+      <h2>Så arbetar vi</h2>
+      <p>Vi ger konkreta råd utifrån gällande rätt och de rättskällor som styr ditt ärende. Vi förklarar vad som gäller, vilka alternativ som finns och vilka risker de innebär.</p>
+      <p>Genom <a href="/nyheter-och-analys/">Nyheter &amp; analys</a> bevakar vi rättsutvecklingen inom våra områden, och i <a href="/juridisk-kunskap/">Juridisk kunskap</a> besvarar vi vanliga juridiska frågor.</p>
+      <h2>Språk</h2>
+      <p>Vi tar emot ärenden på svenska, engelska och arabiska.</p>
+      <h2>Vad vi inte gör</h2>
+      <p>Vi åtar oss inte brottmål.</p>
+    </div>
+    <div>
+      <h2 style="font-size:1.4rem">Företagsuppgifter</h2>
+      <ul class="plain">
+        <li><strong>Namn</strong><span>{SITE.name}</span></li>
+        <li><strong>Organisationsnummer</strong><span>{SITE.orgNumber}</span></li>
+        <li><strong>Adress</strong><span>{SITE.address.careOf}, {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</span></li>
+        <li><strong>Telefon</strong><span><a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a></span></li>
+        <li><strong>E-post</strong><span><a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a></span></li>
+      </ul>
+    </div>
+  </div>
+</ListPage>

@@ -1,5 +1,5 @@
 ---
-import { SITE, PREVIEW } from '../data/site';
+import { SITE, PREVIEW, STAGING } from '../data/site';
 
 interface Props {
   title: string;
@@ -16,7 +16,7 @@ interface Props {
 }
 const { title, description, path, lang = 'sv', alternates = {}, noindex = false, ogType = 'website', jsonLd, published, modified } = Astro.props;
 const canonical = new URL(path, SITE.url).href;
-const robots = noindex || PREVIEW ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large';
+const robots = noindex || PREVIEW || STAGING ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large';
 const ogLocale = { sv: 'sv_SE', en: 'en_GB', ar: 'ar_AR' }[lang];
 const alts = Object.entries(alternates).filter(([, p]) => !!p) as [string, string][];
 const hreflang = alts.length > 1 ? alts : [];

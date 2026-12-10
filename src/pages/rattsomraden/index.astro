@@ -1,0 +1,16 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { AREAS, GROUPS } from '../../data/areas';
+---
+<ListPage title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
+  description="Kontra Law Firm biträder inom tvistemål, migrationsrätt, medborgarskap, hyres- och fastighetsrätt, entreprenadrätt, familje- och arvsrätt, affärsjuridik och vårdgivarjuridik."
+  lead="Vi arbetar med svensk rätt inom följande områden. Brottmål ingår inte i vår verksamhet."
+  path="/rattsomraden/" crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }]}>
+  <div class="areas">
+    {GROUPS.map((g) => (
+      <div class="area-group"><h2 style="font-size:1.15rem">{g}</h2>
+        <ul>{AREAS.filter((a) => a.group === g).map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</ListPage>

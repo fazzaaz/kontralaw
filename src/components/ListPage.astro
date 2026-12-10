@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 import { graph, organization, webPage, breadcrumbs } from '../lib/schema';
-interface Props { title: string; h1: string; description: string; path: string; lead?: string; crumbs?: { name: string; path: string }[]; noindex?: boolean; current?: string }
-const { title, h1, description, path, lead, crumbs = [], noindex, current } = Astro.props;
+interface Props { title: string; h1: string; description: string; path: string; lead?: string; crumbs?: { name: string; path: string }[]; noindex?: boolean; current?: string; pageType?: string }
+const { title, h1, description, path, lead, crumbs = [], noindex, current, pageType = 'CollectionPage' } = Astro.props;
 const trail = [{ name: 'Start', path: '/' }, ...crumbs];
-const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, description, 'sv-SE', 'CollectionPage'),
+const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, description, 'sv-SE', pageType),
   breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))));
 ---
 <Base {title} {description} {path} alternates={{ sv: path }} {jsonLd} {noindex} current={current ?? path}>

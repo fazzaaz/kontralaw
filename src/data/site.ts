@@ -21,3 +21,5 @@ export const SITE = {
 } as const;
 
 export const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
+// Tillfällig adress (t.ex. github.io) innan kontralaw.com är kopplad: inte indexerbar.
+export const STAGING = import.meta.env.PUBLIC_STAGING === '1';
