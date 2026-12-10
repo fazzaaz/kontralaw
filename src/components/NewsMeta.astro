@@ -1,0 +1,14 @@
+---
+import { TYPE_LABEL, STATUS_LABEL, formatDate, isoDate, type News, type Guide } from '../lib/content';
+import { areaById } from '../data/areas';
+import { PREVIEW } from '../data/site';
+const { entry } = Astro.props as { entry: News | Guide };
+const d = entry.data;
+---
+<p class="meta">
+  <span class="type">{TYPE_LABEL[d.type]}</span>
+  <span>{d.areas.map((a) => areaById(a)?.name).join(', ')}</span>
+  {d.published && <time datetime={isoDate(d.published)}>{formatDate(d.published)}</time>}
+  {d.example && <span class="tag-ex">Exempel</span>}
+  {PREVIEW && !d.example && d.status !== 'publicerad' && <span class="tag-ex">{STATUS_LABEL[d.status]}</span>}
+</p>

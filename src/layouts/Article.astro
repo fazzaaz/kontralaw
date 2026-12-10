@@ -1,0 +1,108 @@
+---
+// Gemensam artikelmall för Nyheter & analys och Juridisk kunskap.
+import Base from './Base.astro';
+import NewsMeta from '../components/NewsMeta.astro';
+import { SITE, PREVIEW } from '../data/site';
+import { areaById } from '../data/areas';
+import { STAGE_LABEL, STATUS_LABEL, formatDate, isoDate, newsPath, guidePath, type News, type Guide } from '../lib/content';
+import { graph, organization, breadcrumbs, webPage, ORG_ID } from '../lib/schema';
+
+interface Props { entry: News | Guide; related: (News | Guide)[]; section: { name: string; path: string } }
+const { entry, related, section } = Astro.props;
+const d = entry.data as any;
+const isNews = entry.collection === 'nyheter';
+const path = isNews ? newsPath(entry as News) : guidePath(entry as Guide);
+const url = `${SITE.url}${path}`;
+const title = d.seoTitle ?? `${d.title} | ${SITE.name}`;
+const schemaType = d.type === 'nyhet' || d.type === 'lagstiftning' ? 'NewsArticle' : 'Article';
+const alternates = { [d.lang]: path, ...Object.fromEntries(Object.entries(d.translations).map(([l, s]) => [l, `${l === 'sv' ? '' : '/' + l}${section.path}${s}/`])) };
+const stage = d.type === 'lagstiftning' ? STAGE_LABEL[d.stage] : null;
+
+const article = {
+  '@type': schemaType,
+  '@id': `${url}#article`,
+  headline: d.title,
+  description: d.description,
+  inLanguage: d.lang,
+  url,
+  mainEntityOfPage: { '@id': `${url}#webpage` },
+  datePublished: isoDate(d.published),
+  dateModified: isoDate(d.updated ?? d.published),
+  author: { '@id': ORG_ID },
+  publisher: { '@id': ORG_ID },
+  about: d.areas.map((a: string) => areaById(a)?.name),
+  isAccessibleForFree: true,
+  citation: d.sources.filter((s: any) => s.url).map((s: any) => s.url),
+  spatialCoverage: { '@type': 'Country', name: 'Sverige' },
+};
+const jsonLd = graph(
+  organization(),
+  webPage(url, d.title, d.description, d.lang),
+  article,
+  breadcrumbs([
+    { name: 'Start', url: `${SITE.url}/` },
+    { name: section.name, url: `${SITE.url}${section.path}` },
+    { name: d.title, url },
+  ]),
+);
+---
+<Base {title} description={d.description} {path} lang={d.lang} {alternates} ogType="article" {jsonLd}
+  published={isoDate(d.published)} modified={isoDate(d.updated ?? d.published)} current={section.path}>
+  <article class="article">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brödsmulor">
+        <ol><li><a href="/">Start</a></li><li><a href={section.path}>{section.name}</a></li><li aria-current="page">{d.title}</li></ol>
+      </nav>
+      <header class="art-head">
+        <NewsMeta entry={entry} />
+        <h1>{d.title}</h1>
+        <p class="lead">{d.lead}</p>
+      </header>
+      <div class="art-grid">
+        <div>
+          {PREVIEW && d.status !== 'publicerad' && <p class="notice">Status: {STATUS_LABEL[d.status]}. Sidan är inte publicerad{d.example ? ' och innehåller exempeltext' : ''}.</p>}
+          {stage && !stage.inForce && <p class="notice" role="note"><strong>{stage.label}.</strong> {stage.note}</p>}
+          {d.shortAnswer && (
+            <section class="answer" aria-labelledby="kort-svar"><h2 id="kort-svar">Kort svar</h2><p>{d.shortAnswer}</p></section>
+          )}
+          <div class="prose"><slot /></div>
+          <section class="answer" style="margin-top:48px" aria-labelledby="kontakt">
+            <h2 id="kontakt">Behöver du hjälp i en liknande fråga?</h2>
+            <p>Kontakta {SITE.name} på <a href={`tel:${SITE.phoneE164}`} class="nowrap" data-track="phone">{SITE.phoneDisplay}</a> eller <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>. Informationen i artikeln är allmän och ersätter inte rådgivning i ett enskilt ärende.</p>
+          </section>
+        </div>
+        <aside class="side" aria-label="Fakta om artikeln">
+          {d.type === 'rattsfallsanalys' && (
+            <section><h2>Avgörandet</h2><dl>
+              <dt>Domstol</dt><dd>{d.court ?? 'Anges vid publicering'}</dd>
+              <dt>Mål</dt><dd>{d.caseNumber ?? 'Anges vid publicering'}</dd>
+              <dt>Avgjort</dt><dd>{d.decisionDate ? formatDate(d.decisionDate) : 'Anges vid publicering'}</dd>
+              <dt>Utgång</dt><dd>{d.outcome ?? 'Anges vid publicering'}</dd>
+            </dl></section>
+          )}
+          {stage && (
+            <section><h2>Lagstiftningsläge</h2><dl>
+              <dt>Skede</dt><dd>{stage.label}</dd>
+              <dt>Ikraftträdande</dt><dd>{d.entryIntoForce ? formatDate(d.entryIntoForce) : 'Inte bestämt'}</dd>
+            </dl></section>
+          )}
+          <section><h2>Publiceringshistorik</h2><dl>
+            <dt>Publicerad</dt><dd>{d.published ? <time datetime={isoDate(d.published)}>{formatDate(d.published)}</time> : 'Ej publicerad'}</dd>
+            {d.updated && <><dt>Uppdaterad</dt><dd><time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></dd></>}
+            {d.legalReview && <><dt>Granskad</dt><dd><time datetime={isoDate(d.legalReview)}>{formatDate(d.legalReview)}</time></dd></>}
+            <dt>Av</dt><dd>{SITE.name}</dd>
+          </dl></section>
+          <section class="sources"><h2>Primära rättskällor</h2>
+            {d.sources.length ? <ul>{d.sources.map((s: any) => <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}<br /><span class="muted">{s.issuer}</span></li>)}</ul> : <p class="muted">Anges vid publicering.</p>}
+          </section>
+          {d.relatedServices.length > 0 && (
+            <section><h2>Relaterade tjänster</h2><ul>{d.relatedServices.map((id: string) => { const a = areaById(id); return a && <li><a href={a.path}>{a.name}</a></li>; })}</ul></section>
+          )}
+          {related.length > 0 && (
+            <section><h2>Relaterade artiklar</h2><ul>{related.map((r) => <li><a href={r.collection === 'nyheter' ? newsPath(r as News) : guidePath(r as Guide)}>{r.data.title}</a></li>)}</ul></section>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,30 @@
+---
+// Redaktionell sektion: huvudartikel + senaste. Används på startsidan och på Nyheter & analys.
+import NewsMeta from './NewsMeta.astro';
+import { newsPath, type News } from '../lib/content';
+const { items, latest = 5, headingLevel = 3 } = Astro.props as { items: News[]; latest?: number; headingLevel?: 2 | 3 };
+const feature = items.find((i) => i.data.featured) ?? items[0];
+const rest = items.filter((i) => i !== feature).slice(0, latest);
+const H = `h${headingLevel}`;
+---
+{feature ? (
+  <div class="editorial">
+    <article class="feature">
+      <NewsMeta entry={feature} />
+      <H><a href={newsPath(feature)}>{feature.data.title}</a></H>
+      <p>{feature.data.lead}</p>
+    </article>
+    <ul class="list" aria-label="Senaste">
+      {rest.map((n) => (
+        <li class="item">
+          <article>
+            <NewsMeta entry={n} />
+            <H><a href={newsPath(n)}>{n.data.title}</a></H>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <p class="empty">Inga artiklar är publicerade ännu. Här kommer Kontra Law Firm att bevaka och analysera ny rättspraxis, lagstiftning och myndighetspraxis inom våra rättsområden.</p>
+)}

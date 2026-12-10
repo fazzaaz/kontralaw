@@ -1,0 +1,14 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import NewsMeta from '../../components/NewsMeta.astro';
+import { getGuides, guidePath } from '../../lib/content';
+const guides = await getGuides('sv');
+---
+<ListPage title="Juridisk kunskap – vägledningar och svar | Kontra Law Firm" h1="Juridisk kunskap"
+  description="Vägledningar och svar på vanliga juridiska frågor enligt svensk rätt, från Kontra Law Firm."
+  lead="Beständiga vägledningar och svar på konkreta juridiska frågor enligt svensk rätt. Varje vägledning anger när den senast granskades."
+  path="/juridisk-kunskap/" crumbs={[{ name: 'Juridisk kunskap', path: '/juridisk-kunskap/' }]}>
+  {guides.length ? (
+    <ul class="list">{guides.map((g) => <li class="item"><NewsMeta entry={g} /><h2 style="font-size:1.25rem"><a href={guidePath(g)}>{g.data.question ?? g.data.title}</a></h2><p>{g.data.lead}</p></li>)}</ul>
+  ) : <p class="empty">Vägledningar publiceras här efter juridisk granskning.</p>}
+</ListPage>

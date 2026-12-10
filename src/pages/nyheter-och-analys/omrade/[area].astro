@@ -1,0 +1,23 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import NewsMeta from '../../../components/NewsMeta.astro';
+import { getNews, newsPath } from '../../../lib/content';
+import { AREAS } from '../../../data/areas';
+
+// En filtersida per rättsområde som har minst en synlig artikel.
+export async function getStaticPaths() {
+  const news = await getNews('sv');
+  return AREAS.filter((a) => news.some((n) => n.data.areas.includes(a.id)))
+    .map((area) => ({ params: { area: area.id }, props: { area, items: news.filter((n) => n.data.areas.includes(area.id)) } }));
+}
+const { area, items } = Astro.props;
+const path = `/nyheter-och-analys/omrade/${area.id}/`;
+---
+<ListPage title={`${area.name}: nyheter och analys | Kontra Law Firm`} h1={`${area.name}: nyheter och analys`}
+  description={`Rättsfall, lagstiftning och analyser inom ${area.name.toLowerCase()} från Kontra Law Firm.`}
+  {path} current="/nyheter-och-analys/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }, { name: area.name, path }]}>
+  <ul class="list">
+    {items.map((n) => <li class="item"><NewsMeta entry={n} /><h2 style="font-size:1.25rem"><a href={newsPath(n)}>{n.data.title}</a></h2><p>{n.data.lead}</p></li>)}
+  </ul>
+  <p style="margin-top:32px"><a href={area.path}>Läs om vårt arbete inom {area.name.toLowerCase()}</a></p>
+</ListPage>

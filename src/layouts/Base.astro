@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PREVIEW } from '../data/site';
+
+type Props = import('../components/Seo.astro').Props & { current?: string };
+const props = Astro.props;
+const lang = props.lang ?? 'sv';
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...props} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter & analys" href="/nyheter-och-analys/rss.xml" />
+    {/* Verifieringstaggar för Search Console och Bing Webmaster Tools läggs här när de finns. */}
+    {cfToken && !PREVIEW && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Hoppa till innehållet</a>
+    {PREVIEW && <div class="preview-bar" role="note">Förhandsvisning. Innehållet är inte publicerat och indexeras inte. Exempelartiklar är märkta.</div>}
+    <Header current={props.current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

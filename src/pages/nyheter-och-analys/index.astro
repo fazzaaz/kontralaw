@@ -1,0 +1,28 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import NewsEditorial from '../../components/NewsEditorial.astro';
+import NewsMeta from '../../components/NewsMeta.astro';
+import { getNews, newsPath } from '../../lib/content';
+import { AREAS } from '../../data/areas';
+const news = await getNews('sv');
+const usedAreas = AREAS.filter((a) => news.some((n) => n.data.areas.includes(a.id)));
+const older = news.slice(5);
+---
+<ListPage title="Nyheter & analys – svensk rättsutveckling | Kontra Law Firm" h1="Nyheter & analys"
+  description="Kontra Law Firm bevakar och analyserar ny rättspraxis, lagstiftning och myndighetspraxis inom tvistemål, migrationsrätt, hyresrätt, familjerätt, affärsjuridik och vårdgivarjuridik."
+  lead="Bevakning och analys av svensk rättsutveckling: prejudikat, lagändringar, förarbeten, EU-rätt och myndighetspraxis, med praktiska konsekvenser för privatpersoner, företag och vårdgivare."
+  path="/nyheter-och-analys/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }]}>
+  {usedAreas.length > 1 && (
+    <ul class="filters" aria-label="Filtrera efter rättsområde">
+      <li><a href="/nyheter-och-analys/" aria-current="page">Alla</a></li>
+      {usedAreas.map((a) => <li><a href={`/nyheter-och-analys/omrade/${a.id}/`}>{a.name}</a></li>)}
+    </ul>
+  )}
+  <NewsEditorial items={news} latest={4} headingLevel={2} />
+  {older.length > 0 && (
+    <ul class="list" style="margin-top:56px">
+      {older.map((n) => <li class="item"><NewsMeta entry={n} /><h2 style="font-size:1.2rem"><a href={newsPath(n)}>{n.data.title}</a></h2><p>{n.data.lead}</p></li>)}
+    </ul>
+  )}
+  <p style="margin-top:40px" class="muted"><a href="/nyheter-och-analys/arkiv/">Arkiv</a> · <a href="/nyheter-och-analys/rss.xml">RSS-flöde</a></p>
+</ListPage>

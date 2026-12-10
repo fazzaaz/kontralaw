@@ -1,0 +1,38 @@
+---
+import { SITE } from '../data/site';
+import { NAV } from '../data/nav';
+import { AREAS } from '../data/areas';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <img src={SITE.logo} alt="Kontra Law Firm" width="141" height="48" class="foot-logo" />
+      <address>
+        <span>{SITE.name}</span><br />
+        <span>
+          {SITE.address.careOf}, <span>{SITE.address.street}</span><br />
+          <span>{SITE.address.postalCode}</span> <span>{SITE.address.city}</span>
+        </span><br />
+        <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a><br />
+        <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a><br />
+        Org.nr {SITE.orgNumber}
+      </address>
+    </div>
+    <nav aria-label="Sidfot">
+      <h2 class="foot-h">Webbplatsen</h2>
+      <ul>
+        {NAV.flatMap((n) => [n, ...(n.children ?? [])]).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Rättsområden">
+      <h2 class="foot-h">Rättsområden</h2>
+      <ul>
+        {AREAS.slice(0, 10).map((a) => <li><a href={a.path}>{a.name}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {SITE.name}. Informationen på webbplatsen är allmän och utgör inte juridisk rådgivning i ett enskilt ärende.</p>
+  </div>
+</footer>

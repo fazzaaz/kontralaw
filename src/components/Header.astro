@@ -1,0 +1,26 @@
+---
+import { NAV } from '../data/nav';
+import { SITE } from '../data/site';
+const { current = '' } = Astro.props as { current?: string };
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Kontra Law Firm, till startsidan">
+      <img src={SITE.logo} alt="Kontra Law Firm" width="141" height="48" />
+    </a>
+    <nav aria-label="Huvudmeny">
+      <ul class="menu">
+        {NAV.map((item) => (
+          <li class:list={[{ 'has-sub': item.children }]}>
+            <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <ul class="sub">
+                {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

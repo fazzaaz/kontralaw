@@ -1,0 +1,182 @@
+/*
+  Kontra Law Firm – visuell grund.
+  Ton: juridisk publikation. Lugn, typografisk, ingen dekoration.
+  Färg: logotypens grafit (#262626) på varmt papper, en dämpad bläckblå för länkar.
+  Typ: Source Serif 4 för rubriker, Inter för brödtext och etiketter.
+*/
+:root {
+  --paper: #f6f4ef;
+  --paper-2: #efece5;
+  --white: #fffefb;
+  --ink: #262626;
+  --ink-2: #4a4843;
+  --muted: #6f6b63;
+  --rule: #d9d5cb;
+  --link: #22324a;
+  --flag: #8a3b12;
+  --max: 1240px;
+  --serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); overflow-x: clip; text-rendering: optimizeLegibility; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 420; color: var(--ink); line-height: 1.1; letter-spacing: -0.012em; text-wrap: balance; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.04; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: max(4vw, 18px); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 50; background: var(--white); padding: 8px 12px; }
+.preview-bar { background: var(--ink); color: var(--paper); font-size: 13px; text-align: center; padding: 7px 16px; }
+.eyebrow { font-size: 13px; color: var(--muted); margin: 0 0 14px; letter-spacing: .01em; }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.28rem); line-height: 1.55; color: var(--ink-2); max-width: 40em; }
+.muted { color: var(--muted); }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+.nowrap { white-space: nowrap; }
+
+/* Sidhuvud */
+.site-header { background: var(--paper); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; min-height: 76px; flex-wrap: wrap; }
+.brand img { width: 141px; height: auto; aspect-ratio: 1200 / 410; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.menu > li { position: relative; }
+.menu a { color: var(--ink); text-decoration: none; font-size: 15px; display: inline-block; padding: 10px 0; }
+.menu a:hover, .menu a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+.sub { list-style: none; margin: 0; padding: 8px 0; position: absolute; left: -16px; top: 100%; background: var(--white); border: 1px solid var(--rule); min-width: 210px; display: none; }
+.sub a { padding: 8px 16px; display: block; }
+.has-sub:hover .sub, .has-sub:focus-within .sub { display: block; }
+@media (max-width: 860px) {
+  .site-header { position: static; }
+  .bar { padding-block: 10px; }
+  nav[aria-label='Huvudmeny'] { width: 100%; overflow-x: auto; }
+  .menu { flex-wrap: nowrap; gap: 22px; }
+  .menu a { white-space: nowrap; }
+  .sub { display: none !important; }
+}
+
+/* Sektioner */
+.band { padding-block: clamp(48px, 7vw, 104px); }
+.band + .band { border-top: 1px solid var(--rule); }
+.band.alt { background: var(--paper-2); }
+.band.white { background: var(--white); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.sec-head h2 { margin: 0; }
+.more { font-size: 15px; white-space: nowrap; }
+
+/* Hero */
+.hero { padding-block: clamp(56px, 9vw, 128px) clamp(40px, 6vw, 80px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px 72px; align-items: end; }
+.hero h1 { max-width: 15em; }
+.facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.facts li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.facts dt, .facts .k { color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 15px; font-weight: 500; border: 1px solid var(--ink); }
+.btn:hover { background: #000; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--white); }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Rättsområden som index */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+.area-group { border-top: 1px solid var(--ink); padding: 16px 0 28px; }
+.area-group h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.area-group ul { list-style: none; margin: 0; padding: 0; }
+.area-group li a { display: block; padding: 6px 0; color: var(--ink-2); text-decoration: none; font-size: 15.5px; }
+.area-group li a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 900px) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .areas { grid-template-columns: minmax(0, 1fr); } }
+
+/* Redaktionellt: Nyheter & analys */
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; }
+.meta .type { color: var(--ink); font-weight: 600; }
+.tag-ex { font-size: 12px; color: var(--flag); border: 1px solid currentColor; padding: 0 6px; line-height: 18px; }
+.editorial { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 56px; }
+.feature { border-top: 2px solid var(--ink); padding-top: 22px; }
+.feature h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 14px; }
+.feature h3 a, .item h3 a { color: var(--ink); text-decoration: none; }
+.feature h3 a:hover, .item h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.feature p { color: var(--ink-2); font-size: 1.05rem; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.item { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.item h3 { font-size: 1.2rem; margin: 0 0 6px; }
+.item p { margin: 0; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 900px) { .editorial { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
+.filters a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--rule); color: var(--ink-2); text-decoration: none; font-size: 14px; background: var(--white); }
+.filters a:hover, .filters a[aria-current] { border-color: var(--ink); color: var(--ink); }
+.empty { border-top: 2px solid var(--ink); padding: 22px 0; color: var(--ink-2); max-width: 40em; }
+
+/* Frågor (AEO) */
+.questions { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 56px; }
+.questions li { break-inside: avoid; border-top: 1px solid var(--rule); padding: 14px 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; }
+.questions li a { color: var(--ink); text-decoration: none; }
+.questions .meta { font-family: var(--sans); margin: 6px 0 0; }
+
+/* Vårdgivare */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.plain { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.plain li { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.plain li strong { display: block; font-weight: 600; }
+.plain li span { color: var(--ink-2); font-size: 15px; }
+
+/* Kontakt */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 72px; align-items: start; }
+.contact dl { margin: 0; border-top: 1px solid var(--ink); }
+.contact dl div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.contact dt { color: var(--muted); font-size: 15px; }
+.contact dd { margin: 0; }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .contact dl div, .facts li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Artikel */
+.article { padding-block: 48px 80px; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.crumbs ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--rule); }
+.crumbs a { color: var(--muted); }
+.art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px 72px; }
+@media (max-width: 960px) { .art-grid { grid-template-columns: minmax(0, 1fr); } }
+.art-head { max-width: 46rem; margin-bottom: 36px; }
+.art-head h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+.prose { max-width: 42rem; font-size: 18px; line-height: 1.7; }
+.prose h2 { font-size: 1.7rem; margin-top: 2em; }
+.prose h3 { margin-top: 1.6em; }
+.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--ink); color: var(--ink-2); }
+.answer { background: var(--white); border-top: 2px solid var(--ink); padding: 18px 22px; margin-bottom: 32px; max-width: 42rem; }
+.answer h2 { font-size: 1rem; font-family: var(--sans); font-weight: 600; margin: 0 0 6px; }
+.answer p { margin: 0; }
+.notice { border: 1px solid var(--flag); color: var(--flag); padding: 12px 16px; margin: 0 0 28px; font-size: 15px; max-width: 42rem; }
+.kontra-analysis { border-top: 2px solid var(--ink); margin-top: 2.5em; padding-top: 4px; }
+.side { font-size: 15px; }
+.side section { border-top: 1px solid var(--ink); padding: 14px 0 20px; }
+.side h2 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+.side dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
+.side dt { color: var(--muted); }
+.side dd { margin: 0; }
+.side ul { list-style: none; padding: 0; margin: 0; }
+.side li { padding: 4px 0; }
+.sources li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+
+/* Sidfot (ljus, så att logotypen kan användas oförändrad) */
+.site-footer { background: var(--paper-2); color: var(--ink-2); border-top: 1px solid var(--ink); padding-block: 56px 28px; font-size: 15px; }
+.site-footer a { color: var(--ink); }
+.site-footer .cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; }
+.foot-logo { margin-bottom: 18px; width: 141px; }
+.site-footer address { font-style: normal; line-height: 1.75; }
+.foot-h { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 10px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
+.site-footer .legal { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) { .site-footer .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Kontras egen analys ska tydligt skiljas från domstolens bedömning. */
+.prose h2[id^='kontras-'] { border-top: 2px solid var(--ink); padding-top: 18px; }
+.prose h2[id^='kontras-']::before { content: 'Kontra Law Firms bedömning, inte domstolens'; display: block; font: 600 13px/1.4 var(--sans); color: var(--muted); margin-bottom: 8px; }

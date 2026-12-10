@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getGuides } from '../../lib/content';
+import { relatedFor } from '../../lib/related';
+
+export async function getStaticPaths() {
+  const items = await getGuides('sv');
+  return items.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const related = await relatedFor(entry);
+---
+<Article {entry} {related} section={{ name: 'Juridisk kunskap', path: '/juridisk-kunskap/' }}><Content /></Article>

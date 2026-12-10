@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { graph, organization, webPage, breadcrumbs } from '../lib/schema';
+interface Props { title: string; h1: string; description: string; path: string; lead?: string; crumbs?: { name: string; path: string }[]; noindex?: boolean; current?: string }
+const { title, h1, description, path, lead, crumbs = [], noindex, current } = Astro.props;
+const trail = [{ name: 'Start', path: '/' }, ...crumbs];
+const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, description, 'sv-SE', 'CollectionPage'),
+  breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))));
+---
+<Base {title} {description} {path} alternates={{ sv: path }} {jsonLd} {noindex} current={current ?? path}>
+  <section class="band" style="padding-top:48px">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
+      <h1>{h1}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <div style="margin-top:40px"><slot /></div>
+    </div>
+  </section>
+</Base>

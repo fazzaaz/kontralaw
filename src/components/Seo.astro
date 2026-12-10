@@ -1,0 +1,42 @@
+---
+import { SITE, PREVIEW } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;                 // kanonisk sökväg, t.ex. "/nyheter-och-analys/"
+  lang?: 'sv' | 'en' | 'ar';
+  // Endast faktiska motsvarande språkversioner: { sv: '/x/', en: '/en/x/' }
+  alternates?: Partial<Record<'sv' | 'en' | 'ar', string>>;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: object;
+  published?: string;
+  modified?: string;
+}
+const { title, description, path, lang = 'sv', alternates = {}, noindex = false, ogType = 'website', jsonLd, published, modified } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const robots = noindex || PREVIEW ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large';
+const ogLocale = { sv: 'sv_SE', en: 'en_GB', ar: 'ar_AR' }[lang];
+const alts = Object.entries(alternates).filter(([, p]) => !!p) as [string, string][];
+const hreflang = alts.length > 1 ? alts : [];
+const svAlt = alternates.sv;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
+{hreflang.map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p, SITE.url).href} />)}
+{hreflang.length > 0 && svAlt && <link rel="alternate" hreflang="x-default" href={new URL(svAlt, SITE.url).href} />}
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL('/brand/og.png', SITE.url).href} />
+<meta property="og:image:alt" content="Kontra Law Firms logotyp" />
+{published && <meta property="article:published_time" content={published} />}
+{modified && <meta property="article:modified_time" content={modified} />}
+<meta name="twitter:card" content="summary_large_image" />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

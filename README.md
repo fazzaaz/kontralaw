@@ -1,26 +1,37 @@
 # kontralaw.com
 
-Statisk hemsida för Kontralaw, byggd för GitHub Pages. Ingen byggprocess: varje sida är en vanlig `index.html` i sin mapp.
+Webbplats för Kontra Law Firm. Byggd med [Astro](https://astro.build) som statisk HTML.
+
+- Strategi för sökmotorer och AI-sökning: [SEO.md](SEO.md)
+- Redaktionell strategi och publiceringsflöde: [CONTENT.md](CONTENT.md)
+- Artikelmallar: [mallar/](mallar/)
+
+## Kom igång
+
+```sh
+npm install
+npm run dev            # lokal utvecklingsserver
+npm run build          # produktionsbygge till dist/ (endast publicerat innehåll)
+npm run build:preview  # förhandsvisning till dist-preview/ (utkast och exempel synliga, noindex)
+```
 
 ## Struktur
 
-- `index.html` – startsidan
-- `tjanster/`, `om-oss/`, `fragor-och-svar/`, `kontakt/` – undersidor
-- `assets/` – CSS och logga
-- `sitemap.xml`, `robots.txt` – för sökmotorer
-- `llms.txt` – sammanfattning för AI-tjänster (GEO)
-
-Varje sida har schema.org-data (JSON-LD) för organisationen, brödsmulor och, där det passar, tjänster och FAQ.
-
-## Publicera med GitHub Pages
-
-1. Settings → Pages → Source: *Deploy from a branch*, välj `main` och `/ (root)`.
-2. För egen domän: lägg till domänen under Pages och peka DNS enligt GitHubs instruktioner. GitHub skapar då en `CNAME`-fil.
-
-Obs: Pages för privata repon kräver GitHub Pro eller högre.
-
-## Förhandsvisa lokalt
-
-```sh
-python3 -m http.server 8000
 ```
+src/
+  content/nyheter/     Nyheter & analys (Markdown)
+  content/kunskap/     Juridisk kunskap (Markdown)
+  content.config.ts    Metadata och validering för artiklar
+  data/site.ts         Företagsuppgifter (enda källan)
+  data/areas.ts        Rättsområden
+  data/nav.ts          Huvudnavigation
+  layouts/             Sidmall och artikelmall
+  components/          Seo, sidhuvud, sidfot, redaktionella listor
+  pages/               Sidor, RSS, robots.txt, llms.txt
+public/brand/          Officiell logotyp (oförändrad)
+mallar/                Mallar för nya artiklar
+```
+
+## Första designetappen
+
+Byggt: svensk startsida, Nyheter & analys (översikt, filtrering per rättsområde, arkiv, RSS, artikelmallar) och Juridisk kunskap. Länkar i huvudmenyn till rättsområden, För vårdgivare, Om Kontra och Kontakt pekar på sidor som byggs i nästa etapp.

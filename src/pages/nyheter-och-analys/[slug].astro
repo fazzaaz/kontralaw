@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getNews } from '../../lib/content';
+import { relatedFor } from '../../lib/related';
+import { NEWS_SECTION } from '../../data/nav';
+
+export async function getStaticPaths() {
+  const items = await getNews('sv');
+  return items.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const related = await relatedFor(entry);
+---
+<Article {entry} {related} section={NEWS_SECTION.sv}><Content /></Article>
