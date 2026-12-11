@@ -11,6 +11,15 @@ export const GROUPS = [
   'Vårdgivare och tandvård',
 ] as const;
 
+export const GROUP_INTRO: Record<string, string> = {
+  'Tvister och civilrätt': 'Från förhandling och förlikning till ombud i domstol och skiljeförfarande.',
+  'Migration och medborgarskap': 'Uppehållstillstånd, familjeåterförening, medborgarskap och överklaganden.',
+  'Fastighet, hyra och entreprenad': 'Bostads- och lokalhyra, fastighetsköp och bygg- och entreprenadtvister.',
+  'Familj och arv': 'Bodelning, vårdnad, testamente och arvskifte.',
+  'Affärsjuridik': 'Avtal, bolagsfrågor och kommersiella tvister för företag.',
+  'Vårdgivare och tandvård': 'Återkrav från Försäkringskassan, tandvårdsstöd och tillsyn.',
+};
+
 export const AREAS: Area[] = [
   { id: 'tvistemal', name: 'Tvistemål och civilrätt', group: 'Tvister och civilrätt', path: '/rattsomraden/tvistemal/' },
   { id: 'migrationsratt', name: 'Migrationsrätt', group: 'Migration och medborgarskap', path: '/rattsomraden/migrationsratt/' },

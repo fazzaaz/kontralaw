@@ -23,43 +23,41 @@ const jsonLd = graph(
 );
 ---
 <Base title={p.title} description={p.description} path={p.path} alternates={{ sv: p.path }} {jsonLd} current={p.current ?? p.path}>
-  <section class="band" style="padding-top:48px">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
-      <div class="split">
-        <div>
-          <h1>{p.h1}</h1>
-          <p class="lead">{p.lead}</p>
-          {p.langs && <p class="muted">{p.langs}</p>}
-          <slot />
-        </div>
-        <div>
-          <h2 style="font-size:1.4rem">Vi kan hjälpa till med</h2>
-          <ul class="plain">{p.help.map((h) => <li>{h}</li>)}</ul>
-          <p class="muted" style="margin-top:16px">För: {p.audience}</p>
-        </div>
+  <section class="page-hero wrap">
+    <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
+    <h1 class="rise">{p.h1}</h1>
+  </section>
+  <section class="wrap">
+    <div class="surface split">
+      <div>
+        <p class="lead" style="color:var(--ink)">{p.lead}</p>
+        {p.langs && <p class="muted">{p.langs}</p>}
+        <slot />
+      </div>
+      <div>
+        <h2 style="font-size:2rem">Vi kan hjälpa till med</h2>
+        <ul class="plain">{p.help.map((h) => <li>{h}</li>)}</ul>
+        <p class="muted" style="margin-top:18px">För: {p.audience}</p>
       </div>
     </div>
   </section>
   {related.length > 0 && (
-    <section class="band white" aria-labelledby="h-rel">
-      <div class="wrap">
-        <h2 id="h-rel">Kunskap och analys inom området</h2>
-        <ul class="list">{related.map((e) => <li class="item"><NewsMeta entry={e} /><h3><a href={e.collection === 'nyheter' ? newsPath(e as any) : guidePath(e as any)}>{e.data.title}</a></h3></li>)}</ul>
-      </div>
+    <section class="section tight wrap" aria-labelledby="h-rel">
+      <div class="sec-head"><h2 id="h-rel">Kunskap och analys</h2></div>
+      <ul class="list">{related.map((e) => <li class="item"><NewsMeta entry={e} /><h3><a href={e.collection === 'nyheter' ? newsPath(e as any) : guidePath(e as any)}>{e.data.title}</a></h3></li>)}</ul>
     </section>
   )}
-  <section class="band alt" aria-labelledby="h-c">
-    <div class="wrap contact">
+  <section class="wrap" style="margin-top: clamp(48px, 8vw, 112px)" aria-labelledby="h-c">
+    <div class="panel contact-panel">
       <div>
-        <h2 id="h-c">Kontakta oss om {p.serviceName.toLowerCase()}</h2>
+        <p class="eyebrow">Kontakt</p>
+        <h2 id="h-c">Frågor om {p.serviceName.toLowerCase()}?</h2>
         <p class="lead">Beskriv kort vad saken gäller så återkommer vi. Skicka inte känsliga personuppgifter eller patientuppgifter i det första meddelandet.</p>
       </div>
-      <dl>
-        <div><dt>Telefon</dt><dd><a href={`tel:${SITE.phoneE164}`} class="nowrap" data-track="phone">{SITE.phoneDisplay}</a></dd></div>
-        <div><dt>E-post</dt><dd><a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a></dd></div>
-        <div><dt>Kontor</dt><dd>{SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</dd></div>
-      </dl>
+      <div class="big-contact">
+        <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
+        <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
+      </div>
     </div>
   </section>
 </Base>

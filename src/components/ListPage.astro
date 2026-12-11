@@ -9,12 +9,12 @@ const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, descripti
   breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))));
 ---
 <Base {title} {description} {path} alternates={{ sv: path }} {jsonLd} {noindex} current={current ?? path}>
-  <section class="band" style="padding-top:48px">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
-      <h1>{h1}</h1>
-      {lead && <p class="lead">{lead}</p>}
-      <div style="margin-top:40px"><slot /></div>
-    </div>
+  <section class="page-hero wrap">
+    <nav class="crumbs" aria-label="Brödsmulor"><ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
+    <h1 class="rise">{h1}</h1>
+    {lead && <p class="lead rise d1">{lead}</p>}
+  </section>
+  <section class="wrap" style="padding-bottom: clamp(48px, 8vw, 120px)">
+    <slot />
   </section>
 </Base>

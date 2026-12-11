@@ -6,7 +6,7 @@ const { current = '' } = Astro.props as { current?: string };
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Kontra Law Firm, till startsidan">
-      <img src={SITE.logo} alt="Kontra Law Firm" width="141" height="48" />
+      <img src={SITE.logo} alt="Kontra Law Firm" width="132" height="45" />
     </a>
     <nav aria-label="Huvudmeny">
       <ul class="menu">
@@ -22,5 +22,6 @@ const { current = '' } = Astro.props as { current?: string };
         ))}
       </ul>
     </nav>
+    <a class="btn head-cta" href="/kontakt/">Kontakta oss</a>
   </div>
 </header>

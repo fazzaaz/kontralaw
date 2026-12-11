@@ -1,16 +1,18 @@
 ---
 import ListPage from '../../components/ListPage.astro';
-import { AREAS, GROUPS } from '../../data/areas';
+import { AREAS, GROUPS, GROUP_INTRO } from '../../data/areas';
 ---
 <ListPage title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
   description="Kontra Law Firm biträder inom tvistemål, migrationsrätt, medborgarskap, hyres- och fastighetsrätt, entreprenadrätt, familje- och arvsrätt, affärsjuridik och vårdgivarjuridik."
   lead="Vi arbetar med svensk rätt inom följande områden. Brottmål ingår inte i vår verksamhet."
   path="/rattsomraden/" crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }]}>
-  <div class="areas">
-    {GROUPS.map((g) => (
-      <div class="area-group"><h2 style="font-size:1.15rem">{g}</h2>
+  <div class="bento">
+    {GROUPS.map((g, i) => (
+      <article class={i === 5 ? 'tile full dark' : i === 0 ? 'tile wide sand' : i === 1 ? 'tile wide' : 'tile'}>
+        <h2 style="font-size:clamp(1.5rem,2.2vw,1.9rem)">{g}</h2>
+        <p>{GROUP_INTRO[g]}</p>
         <ul>{AREAS.filter((a) => a.group === g).map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul>
-      </div>
+      </article>
     ))}
   </div>
 </ListPage>
