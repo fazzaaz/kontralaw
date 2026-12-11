@@ -1,0 +1,36 @@
+---
+import { SITE } from '../../data/site';
+type Lang = 'sv' | 'en' | 'ar';
+const { lang = 'sv', current = '' } = Astro.props as { lang?: Lang; current?: string };
+const NAV = [
+  { href: '/rattsomraden/', label: 'Rättsområden' },
+  { href: '/for-vardgivare/', label: 'För vårdgivare' },
+  { href: '/kunskap-och-nyheter/', label: 'Kunskap & nyheter' },
+];
+const LANGS: { code: Lang; label: string; href: string; name: string }[] = [
+  { code: 'sv', label: 'SV', href: '/', name: 'Svenska' },
+  { code: 'en', label: 'EN', href: '/en/', name: 'English' },
+  { code: 'ar', label: 'AR', href: '/ar/', name: 'العربية' },
+];
+---
+<header class="hd">
+  <div class="wrap hd-bar">
+    <details class="hd-menu">
+      <summary>Meny</summary>
+      <ul>
+        {[...NAV, { href: '/om-kontra/', label: 'Om Kontra' }, { href: '/kontakt/', label: 'Kontakt' }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </details>
+    <nav class="hd-nav" aria-label="Huvudmeny">
+      <ul>{NAV.map((n) => <li><a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="hd-logo" href="/" aria-label={`${SITE.name}, startsida`}><img src={SITE.logo} alt={SITE.name} width="176" height="60" /></a>
+    <div class="hd-right">
+      <a class="hd-contact" href="/om-kontra/">Om Kontra</a>
+      <a class="hd-contact" href="/kontakt/">Kontakt</a>
+      <ul class="lang" aria-label="Språk">
+        {LANGS.map((l) => <li><a href={l.href} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</header>

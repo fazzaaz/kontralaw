@@ -1,0 +1,26 @@
+---
+import { SITE } from '../../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <a class="ft-logo" href="/" aria-label={`${SITE.name}, startsida`}><img src={SITE.logo} alt={SITE.name} width="128" height="44" /></a>
+      <nav aria-label="Sidfot">
+        <ul>
+          <li><a href="/rattsomraden/">Rättsområden</a></li>
+          <li><a href="/for-vardgivare/">För vårdgivare</a></li>
+          <li><a href="/nyheter-och-analys/">Nyheter &amp; analys</a></li>
+          <li><a href="/juridisk-kunskap/">Juridisk kunskap</a></li>
+          <li><a href="/om-kontra/">Om Kontra</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </nav>
+      <p>{SITE.address.careOf}, {SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
+    </div>
+    <div class="ft-legal">
+      <span>© {year} {SITE.name} · Org.nr {SITE.orgNumber}</span>
+      <span>Informationen på webbplatsen är allmän och utgör inte rådgivning i ett enskilt ärende.</span>
+    </div>
+  </div>
+</footer>
