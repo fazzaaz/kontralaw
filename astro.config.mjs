@@ -17,7 +17,7 @@ export default defineConfig({
   integrations: PREVIEW ? [] : [
     sitemap({
       // Sidor med noindex ska inte hamna i sitemapen.
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/integritetspolicy/'),
     }),
   ],
 });

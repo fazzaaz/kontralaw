@@ -1,0 +1,196 @@
+/* Kontra Law Firm – designsystem v4. Se DESIGN.md för motiveringar. */
+:root {
+  --paper: #F8F7F4;
+  --ink: #191614;
+  --muted: #69635C;
+  --rule: #DCD8D1;
+  --wine: #4C0E20;
+  --cream: #F5EAE1;
+
+  --font: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Schibsted Grotesk Variable', Tahoma, sans-serif;
+
+  --margin: 40px;
+  --gutter: 24px;
+  --maxw: 1360px;
+  --header-h: 80px;
+  --section: 136px;
+
+  --t-display: clamp(2.75rem, 1.2rem + 5.1vw, 5.75rem);
+  --t-h2: clamp(2rem, 1.35rem + 1.9vw, 3.125rem);
+  --t-h3: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.25vw, 1.3125rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+}
+@media (max-width: 1100px) { :root { --margin: 32px; --section: 112px; } }
+@media (max-width: 720px)  { :root { --margin: 20px; --gutter: 16px; --section: 80px; --header-h: 64px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-body); line-height: 1.55;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+html[lang='ar'] body { font-family: var(--font-ar); line-height: 1.75; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+h1 { font-size: var(--t-display); line-height: 0.98; letter-spacing: -0.035em; }
+h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.025em; }
+h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.012em; }
+html[lang='ar'] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+p { text-wrap: pretty; }
+
+.wrap { width: 100%; max-width: calc(var(--maxw) + 2 * var(--margin)); margin-inline: auto; padding-inline: var(--margin); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+
+/* Länkar i löptext: understrykning som enda markering */
+.tl { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: currentColor; }
+.tl:hover { color: var(--wine); }
+
+/* Knapp: en enda stil på sajten */
+.btn {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 24px;
+  background: var(--ink); color: var(--paper); border-radius: 2px;
+  font-size: var(--t-small); line-height: 1; letter-spacing: 0.005em; transition: background-color .15s;
+}
+.btn:hover { background: var(--wine); }
+.btn--light { background: var(--cream); color: var(--ink); }
+.btn--light:hover { background: #fff; }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--ink); color: var(--paper); padding: 10px 14px; }
+.dev-note { margin: 0; padding: 6px var(--margin); background: var(--ink); color: var(--paper); font-size: 12px; text-align: center; }
+
+/* ---------- Header ---------- */
+.hd { position: relative; background: var(--paper); }
+.hd-bar { height: var(--header-h); display: flex; align-items: center; gap: 40px; }
+.hd-logo { flex: none; display: block; }
+.hd-logo img { height: 40px; width: auto; }
+.hd-nav { margin-inline-start: auto; }
+.hd-nav ul { display: flex; gap: 32px; }
+.hd-nav a, .hd-lang a, .hd-lang span { font-size: var(--t-small); }
+.hd-nav a:hover, .hd-nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.hd-lang { display: flex; gap: 12px; color: var(--muted); }
+.hd-lang [aria-current] { color: var(--ink); }
+.hd-lang a:hover { color: var(--ink); }
+.hd-lang span[aria-disabled] { opacity: .55; }
+.hd .btn { height: 40px; padding: 0 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.hd .btn:hover { background: var(--ink); color: var(--paper); }
+.hd-menu { display: none; }
+
+@media (max-width: 1100px) {
+  .hd-bar { gap: 28px; }
+  .hd-nav ul { gap: 22px; }
+}
+@media (max-width: 960px) {
+  .hd-nav, .hd-bar > .hd-lang, .hd-bar > .btn { display: none; }
+  .hd-menu { display: block; margin-inline-start: auto; }
+  .hd-menu summary { list-style: none; cursor: pointer; font-size: var(--t-small); padding: 10px 0; }
+  .hd-menu summary::-webkit-details-marker { display: none; }
+  .hd-menu[open] summary .open, .hd-menu:not([open]) summary .close { display: none; }
+  .hd-panel {
+    position: absolute; inset-inline: 0; top: 100%; z-index: 20;
+    background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 12px var(--margin) 28px;
+  }
+  .hd-panel ul a { display: block; padding: 14px 0; font-size: 1.375rem; letter-spacing: -0.01em; border-bottom: 1px solid var(--rule); }
+  .hd-panel .hd-lang { margin-top: 22px; gap: 18px; }
+  .hd-panel .btn { margin-top: 24px; }
+}
+@media (max-width: 720px) { .hd-logo img { height: 28px; } }
+
+/* ---------- Hero (koncept A: vinrött fält) ---------- */
+.hero { background: var(--wine); color: var(--cream); }
+.hero .wrap { min-height: clamp(520px, calc(100svh - var(--header-h)), 760px); display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(56px, 7vw, 104px) clamp(40px, 5vw, 64px); }
+.hero h1 { max-width: 11.5em; }
+.hero-foot { margin-top: 64px; }
+.hero-foot p { font-size: var(--t-lead); line-height: 1.5; max-width: 33em; }
+.hero-foot .btn { margin-top: 32px; }
+.hero .btn:focus-visible { outline-color: var(--cream); }
+@media (max-width: 960px) and (min-width: 721px) { .hero .wrap { min-height: 600px; } }
+@media (max-width: 720px) { .hero .wrap { min-height: 0; padding-block: 56px 48px; } .hero-foot { margin-top: 112px; } }
+
+/* ---------- Sektioner ---------- */
+.sec { padding-block: var(--section); }
+.sec + .sec { border-top: 1px solid var(--rule); }
+.sec-head { grid-column: 1 / span 4; }
+.sec-head p { margin-top: 20px; color: var(--muted); max-width: 22em; }
+.sec-body { grid-column: 6 / span 7; }
+@media (max-width: 960px) {
+  .sec-head, .sec-body { grid-column: 1 / -1; }
+  .sec-body { margin-top: 48px; }
+}
+
+/* Rättsområden: typografisk lista i två kolumner */
+.areas { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); border-top: 1px solid var(--ink); }
+.areas a { display: block; padding: 18px 0 19px; border-bottom: 1px solid var(--rule); font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.012em; transition: color .15s; }
+.areas a:hover { color: var(--wine); }
+@media (max-width: 560px) { .areas { grid-template-columns: 1fr; } }
+
+/* För vårdgivare: ljus varumärkesyta */
+.care { background: var(--cream); }
+.care h2 { grid-column: 1 / span 8; }
+.care .intro { grid-column: 1 / span 6; margin-top: 28px; font-size: var(--t-lead); line-height: 1.5; }
+.care-prio { grid-column: 1 / span 5; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--wine); }
+.care-prio h3 { color: var(--wine); }
+.care-prio p { margin-top: 16px; max-width: 30em; }
+.care-prio .tl { display: inline-block; margin-top: 24px; }
+.care-list { grid-column: 7 / span 6; margin-top: 80px; border-top: 1px solid var(--ink); }
+.care-list li { padding: 15px 0 16px; border-bottom: 1px solid rgba(25, 22, 20, .16); }
+.care-more { grid-column: 7 / span 6; margin-top: 28px; }
+@media (max-width: 960px) {
+  .care h2, .care .intro, .care-prio, .care-list, .care-more { grid-column: 1 / -1; }
+  .care-prio { margin-top: 56px; }
+  .care-list { margin-top: 48px; }
+}
+
+/* Nyheter & analys */
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; margin-top: 64px; }
+.news article { border-top: 1px solid var(--ink); padding-top: 20px; }
+.news .meta { display: flex; gap: 14px; color: var(--muted); font-size: var(--t-small); }
+.news h3 { margin-top: 18px; }
+.news h3 a:hover { color: var(--wine); }
+.news .ingress { margin-top: 14px; color: var(--muted); }
+.news-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.news-empty { grid-column: 6 / span 7; font-size: var(--t-lead); line-height: 1.5; }
+.news-empty p + p { margin-top: 18px; color: var(--muted); font-size: var(--t-body); }
+@media (max-width: 960px) { .news { grid-template-columns: 1fr; } .news-empty { grid-column: 1 / -1; margin-top: 40px; } }
+
+/* Kontakt */
+.contact-main { grid-column: 6 / span 7; }
+.contact-main a { display: block; width: fit-content; font-size: var(--t-h2); line-height: 1.12; letter-spacing: -0.02em; }
+.contact-main a:hover { color: var(--wine); }
+.contact-main a + a { margin-top: 6px; }
+.contact-meta { grid-column: 6 / span 7; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--t-small); }
+.contact-note { grid-column: 6 / span 7; margin-top: 28px; color: var(--muted); font-size: var(--t-small); max-width: 38em; }
+@media (max-width: 960px) {
+  .contact-main, .contact-meta, .contact-note { grid-column: 1 / -1; }
+  .contact-main { margin-top: 40px; }
+  .contact-main a { font-size: clamp(1.5rem, 1rem + 3.4vw, 2.5rem); }
+}
+@media (max-width: 480px) { .contact-meta { grid-template-columns: 1fr; row-gap: 14px; } }
+
+/* ---------- Footer ---------- */
+.ft { border-top: 1px solid var(--ink); padding-block: 64px 32px; font-size: var(--t-small); }
+.ft-grid { row-gap: 40px; }
+.ft-logo { grid-column: 1 / span 4; }
+.ft-logo img { width: 150px; height: auto; }
+.ft-col { grid-column: span 2; }
+.ft-col li + li { margin-top: 8px; }
+.ft-col a:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.ft-col .h { color: var(--muted); margin-bottom: 12px; }
+.ft-col .off { color: var(--muted); opacity: .7; }
+.ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 72px; color: var(--muted); }
+.ft-bottom a:hover { color: var(--ink); }
+@media (max-width: 960px) { .ft-logo { grid-column: 1 / -1; } .ft-col { grid-column: span 6; } }
+
+
+/* RTL: spegla layout men aldrig logotypen */
+[dir='rtl'] .hd-logo img, [dir='rtl'] .ft-logo img { transform: none; }
