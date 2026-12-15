@@ -5,8 +5,8 @@ import { getNews, newsPath } from '../../lib/content';
 const news = await getNews('sv');
 const years = [...new Set(news.map((n) => n.data.published?.getFullYear()).filter(Boolean))] as number[];
 ---
-<ListPage title="Arkiv – Nyheter & analys | Kontra Law Firm" h1="Arkiv" description="Samtliga publicerade nyheter och analyser från Kontra Law Firm, ordnade efter år."
-  path="/nyheter-och-analys/arkiv/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }, { name: 'Arkiv', path: '/nyheter-och-analys/arkiv/' }]}>
+<ListPage title="Arkiv – Nyheter och juridiska analyser | Kontra Law Firm" h1="Arkiv" description="Samtliga publicerade nyheter och analyser från Kontra Law Firm, ordnade efter år."
+  path="/nyheter-och-analys/arkiv/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Aktuellt', path: '/kunskap-och-nyheter/' }, { name: 'Nyheter och juridiska analyser', path: '/nyheter-och-analys/' }, { name: 'Arkiv', path: '/nyheter-och-analys/arkiv/' }]}>
   {years.length === 0 && <section class="sec"><div class="wrap"><p class="empty">Arkivet är tomt tills de första artiklarna har publicerats.</p></div></section>}
   {years.map((y) => (
     <section class="sec">

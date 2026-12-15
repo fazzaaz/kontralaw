@@ -5,7 +5,6 @@ import ServicePage from '../../../components/ServicePage.astro';
   description="Juridisk rådgivning för tandläkare och tandvårdskliniker om statligt tandvårdsstöd, ersättning, granskning, avtal och bolagsfrågor."
   path="/for-vardgivare/tandvard/" serviceName="Tandvårdsjuridik" current="/for-vardgivare/"
   lead="Kliniker som tar emot ersättning inom det statliga tandvårdsstödet måste följa reglerna för ersättning och dokumentation. Vi ger råd i det löpande arbetet och biträder när Försäkringskassan granskar eller kräver tillbaka ersättning."
-  help={['Statligt tandvårdsstöd och ersättning', 'Granskning och kontroller', 'Återkrav och överklagande', 'Avtal och bolagsfrågor för kliniker']}
-  audience="För tandläkare och tandvårdskliniker"
+  sections={[{ id: 'lista', h2: 'Vi bistår med', list: ['Statligt tandvårdsstöd och ersättning', 'Granskning och kontroller', 'Återkrav och överklagande', 'Avtal och bolagsfrågor för kliniker'] }]}
   areaIds={['tandvardsjuridik', 'aterkrav-tandvard']}
-  crumbs={[{ name: 'För vårdgivare', path: '/for-vardgivare/' }, { name: 'Tandvårdsjuridik', path: '/for-vardgivare/tandvard/' }]} />
+  crumbs={[{ name: 'Vårdgivare', path: '/for-vardgivare/' }, { name: 'Tandvårdsjuridik', path: '/for-vardgivare/tandvard/' }]} />

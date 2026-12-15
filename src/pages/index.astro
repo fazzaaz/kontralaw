@@ -1,49 +1,31 @@
 ---
 import Layout from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 import { SITE, whatsappHref } from '../data/site';
 import { AREAS, areaById } from '../data/areas';
-import { FULLMAKT } from '../data/downloads';
 import { getNews, newsPath, formatDate, isoDate } from '../lib/content';
 import { graph, organization, website, webPage } from '../lib/schema';
 
 const title = 'Kontra Law Firm – juristbyrå i Stockholm';
-const description = 'Kontra Law Firm är en juristbyrå i Stockholm. Juridisk rådgivning, förhandlingar och rättsliga processer för privatpersoner, företag och vårdgivare.';
+const description = 'Kontra Law Firm är en juristbyrå i Stockholm. Vi ger råd, upprättar avtal och företräder privatpersoner, företag och vårdgivare i förhandlingar, hos myndigheter och i domstol.';
 const jsonLd = graph(organization(), website(), webPage(`${SITE.url}/`, title, description));
 
-// Startsidan visar endast publicerade, verkliga artiklar – aldrig exempel eller utkast, inte heller i förhandsvisningen.
+// Endast publicerade, verkliga artiklar. Finns inga döljs sektionen helt.
 const news = (await getNews('sv')).filter((n) => n.data.status === 'publicerad' && !n.data.example).slice(0, 3);
 
-const AREA_LIST: [string, string][] = [
-  ['tvistemal', 'Tvistemål och tvistelösning'],
-  ['migrationsratt', 'Migrationsrätt'],
-  ['medborgarskap', 'Medborgarskap'],
-  ['hyresratt', 'Hyresrätt'],
-  ['kommersiell-hyresratt', 'Kommersiell hyresrätt'],
-  ['fastighetsratt', 'Fastighetsrätt'],
-  ['entreprenadratt', 'Entreprenadrätt'],
-  ['familjeratt', 'Familjerätt'],
-  ['arvsratt', 'Arvsrätt'],
-  ['affarsjuridik', 'Affärsjuridik'],
-];
-const areas = AREA_LIST.map(([id, name]) => ({ name, path: AREAS.find((a) => a.id === id)!.path }));
-
-// Återkrav och omprövning/överklaganden presenteras i det prioriterade blocket ovanför listan.
-const OFFERS = [
-  'Fullmakt och juridiskt företrädande',
-  'Upprättande och granskning av avtal',
-  'Bolagsupplägg',
-  'Personalfrågor',
-  'Löpande juridisk rådgivning',
-  'Företrädande vid tvist',
-];
+const areas = AREAS.filter((a) => a.path.startsWith('/rattsomraden/'));
+const CARE = ['Återkrav från Försäkringskassan', 'Omprövning och överklagande', 'Upprättande och granskning av avtal', 'Bolags- och ägarfrågor', 'Arbetsrätt och personalfrågor', 'Rådgivning och tvistelösning'];
 ---
-<Layout {title} {description} path="/" alternates={{ sv: '/' }} {jsonLd}>
+<Layout {title} {description} path="/" alternates={{ sv: '/' }} {jsonLd} current="/">
   <section class="hero" aria-labelledby="h1">
     <div class="hero-text">
-      <h1 id="h1">Juridisk rådgivning och företrädande.</h1>
+      <h1 id="h1">Juristbyrå i&nbsp;Stockholm</h1>
       <div class="hero-foot">
-        <p>Kontra Law Firm är en juristbyrå i Stockholm. Vi bistår privatpersoner, företag och vårdgivare med juridisk rådgivning, förhandlingar och rättsliga processer.</p>
-        <a class="btn" href="/kontakt/">Kontakta oss</a>
+        <p>Kontra Law Firm hjälper privatpersoner, företag och vårdgivare med juridiska frågor. Vi ger råd, upprättar avtal och företräder våra klienter i förhandlingar, hos myndigheter och i domstol.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/kontakt/">Kontakta oss</a>
+          <a class="btn btn--line" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
+        </div>
       </div>
     </div>
     <div class="hero-field" aria-hidden="true">
@@ -53,10 +35,7 @@ const OFFERS = [
 
   <section class="sec" aria-labelledby="h-areas">
     <div class="wrap grid">
-      <div class="sec-head">
-        <h2 id="h-areas">Rättsområden</h2>
-        <p>Rådgivning, förhandling och processföring i allmän domstol, förvaltningsdomstol och hos myndigheter.</p>
-      </div>
+      <div class="sec-head"><h2 id="h-areas">Våra rättsområden</h2></div>
       <div class="sec-body">
         <ul class="areas">{areas.map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul>
       </div>
@@ -65,66 +44,37 @@ const OFFERS = [
 
   <section class="care sec" aria-labelledby="h-care">
     <div class="wrap grid">
-      <h2 id="h-care">Juridik för vårdgivare och tandläkare.</h2>
-      <p class="intro">Vi bistår vårdgivare och tandvårdskliniker med juridisk rådgivning och företrädande i frågor som rör återkrav, avtal, bolagsstruktur, personal och tvister.</p>
-      <div class="care-prio">
-        <h3>Återkrav från Försäkringskassan, omprövning och överklaganden</h3>
-        <p>När Försäkringskassan kräver tillbaka utbetald tandvårdsersättning går vi igenom beslutet och underlaget, begär omprövning och företräder kliniken vid överklagande till förvaltningsrätten.</p>
-        <a class="tl" href="/for-vardgivare/aterkrav/">Om återkrav och omprövning</a>
-        {FULLMAKT && <p><a class="tl" href={FULLMAKT.href} download>{FULLMAKT.label}</a> <span>({FULLMAKT.size})</span></p>}
-      </div>
-      <ul class="care-list">{OFFERS.map((o) => <li>{o}</li>)}</ul>
-      <p class="care-more"><a class="tl" href="/for-vardgivare/">Mer om vårt arbete med vårdgivare</a></p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-news">
-    <div class="wrap">
-      <div class="grid">
-        <div class="sec-head">
-          <h2 id="h-news">Nyheter &amp; analys</h2>
-          <p>Ny rättspraxis, lagändringar och myndighetspraxis inom våra rättsområden.</p>
-        </div>
-        {news.length === 0 && (
-          <div class="news-empty">
-            <p>De första analyserna publiceras när de har granskats juridiskt.</p>
-            <p><a class="tl" href="/kunskap-och-nyheter/">Kunskap &amp; nyheter</a></p>
-          </div>
-        )}
-      </div>
-      {news.length > 0 && (
-        <>
-          <ul class="news">
-            {news.map((n) => (
-              <li><article>
-                <p class="meta"><time datetime={isoDate(n.data.published)}>{formatDate(n.data.published)}</time><span>{areaById(n.data.areas[0])?.name}</span></p>
-                <h3><a href={newsPath(n)}>{n.data.title}</a></h3>
-                <p class="ingress">{n.data.lead}</p>
-              </article></li>
-            ))}
-          </ul>
-          <p style="margin-top:48px"><a class="tl" href="/nyheter-och-analys/">Alla nyheter och analyser</a></p>
-        </>
-      )}
-    </div>
-  </section>
-
-  <section class="sec sec--tint" aria-labelledby="h-contact">
-    <div class="wrap grid">
       <div class="sec-head">
-        <h2 id="h-contact">Kontakt</h2>
-        <p>Ring, mejla eller skriv på WhatsApp och berätta kort vad saken gäller.</p>
+        <h2 id="h-care">Juridik för tandläkare och vårdgivare</h2>
       </div>
-      <div class="contact-main">
-        <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
-        <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
-        <a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
+      <div class="sec-body">
+        <p class="care-intro">Vi bistår tandläkare, klinikägare och andra vårdgivare i juridiska frågor som rör verksamheten. Du kan anlita oss för ett enskilt ärende eller för löpande rådgivning.</p>
+        <ul class="rows rows--after">{CARE.map((o) => <li>{o}</li>)}</ul>
+        <p class="care-more"><a class="btn btn--white" href="/for-vardgivare/">Läs mer</a></p>
       </div>
-      <div class="contact-meta">
-        <p>{SITE.name}<br />{SITE.address.careOf}, {SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
-        <p>Org.nr {SITE.orgNumber}</p>
-      </div>
-      <p class="contact-note">Skicka inte patientuppgifter, känsliga personuppgifter eller juridiska handlingar via e-post eller WhatsApp innan vi har kommit överens om hur de ska överlämnas.</p>
     </div>
   </section>
+
+  {news.length > 0 && (
+    <section class="sec" aria-labelledby="h-news">
+      <div class="wrap">
+        <div class="grid">
+          <div class="sec-head"><h2 id="h-news">Aktuellt</h2></div>
+          <p class="sec-body news-intro">Vi följer rättsutvecklingen och skriver om nya rättsfall, lagändringar och andra juridiska frågor inom våra verksamhetsområden.</p>
+        </div>
+        <ul class="news">
+          {news.map((n) => (
+            <li><article>
+              <p class="meta"><time datetime={isoDate(n.data.published)}>{formatDate(n.data.published)}</time><span>{areaById(n.data.areas[0])?.name}</span></p>
+              <h3><a href={newsPath(n)}>{n.data.title}</a></h3>
+              <p class="ingress">{n.data.lead}</p>
+            </article></li>
+          ))}
+        </ul>
+        <p style="margin-top:48px"><a class="tl" href="/nyheter-och-analys/">Alla artiklar</a></p>
+      </div>
+    </section>
+  )}
+
+  <ContactBlock />
 </Layout>

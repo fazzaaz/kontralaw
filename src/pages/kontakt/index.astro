@@ -2,33 +2,22 @@
 import ListPage from '../../components/ListPage.astro';
 import { SITE, whatsappHref } from '../../data/site';
 ---
-<ListPage pageType="ContactPage" title="Kontakt – Kontra Law Firm, Stockholm" h1="Kontakt"
-  description="Kontakta Kontra Law Firm i Stockholm: telefon 073-521 52 66, e-post info@kontralaw.com, c/o Places, Fridhemsgatan 45, 112 46 Stockholm."
-  lead="Ring, mejla eller skriv på WhatsApp och beskriv kort vad saken gäller, så återkommer vi. Vi tar emot ärenden på svenska, engelska och arabiska."
+<ListPage pageType="ContactPage" title="Kontakt – Kontra Law Firm, juristbyrå i Stockholm" h1="Kontakt"
+  description="Kontakta Kontra Law Firm i Stockholm per telefon 073-521 52 66, e-post info@kontralaw.com eller WhatsApp. c/o Places, Fridhemsgatan 45, 112 46 Stockholm."
+  lead="Du är välkommen att kontakta oss per telefon, e-post eller WhatsApp."
   path="/kontakt/" crumbs={[{ name: 'Kontakt', path: '/kontakt/' }]}>
+  <p slot="head" class="lead lead--more">Beskriv kort vad ärendet gäller och ange om det finns en tidsfrist som behöver beaktas.</p>
+  <p slot="head" class="lead lead--more">Vi tar emot uppdrag på svenska, engelska och arabiska.</p>
   <section class="sec" aria-label="Kontaktuppgifter">
     <div class="wrap grid">
-      <div class="contact-main contact-main--page">
-        <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
-        <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
-        <a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
-      </div>
-      <dl class="facts facts--4">
-        <div><dt>Adress</dt><dd>{SITE.name}<br />{SITE.address.careOf}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</dd></div>
-        <div><dt>Organisationsnummer</dt><dd>{SITE.orgNumber}</dd></div>
-        <div><dt>Språk</dt><dd>Svenska, engelska och arabiska</dd></div>
-        <div><dt>WhatsApp</dt><dd>Meddelandet är förifyllt. Du väljer själv om du vill skicka det.</dd></div>
+      <dl class="dl-contact">
+        <div><dt>Telefon</dt><dd><a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a></dd></div>
+        <div><dt>E-post</dt><dd><a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv till oss på WhatsApp</a></dd></div>
+        <div><dt>Postadress</dt><dd class="small">{SITE.name}<br />{SITE.address.careOf}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</dd></div>
+        <div><dt>Organisationsnummer</dt><dd class="small">{SITE.orgNumber}</dd></div>
       </dl>
-    </div>
-  </section>
-  <section class="sec" aria-labelledby="h-before">
-    <div class="wrap grid">
-      <div class="sec-head"><h2 id="h-before">Innan du hör av dig</h2></div>
-      <div class="sec-body prose">
-        <p>Berätta kort vad saken gäller, vem motparten är och om det finns en frist att hålla. Det räcker för att vi ska kunna bedöma om och hur vi kan hjälpa till.</p>
-        <p>Skicka inte patientuppgifter, känsliga personuppgifter eller juridiska handlingar via e-post eller WhatsApp innan vi har kommit överens om hur de ska överlämnas.</p>
-        <p>Informationen på webbplatsen är allmän och utgör inte rådgivning i ett enskilt ärende.</p>
-      </div>
+      <p class="contact-note contact-note--page">Skicka inte känsliga personuppgifter, patientuppgifter eller handlingar via e-post eller WhatsApp innan vi har kommit överens om hur materialet ska överlämnas.</p>
     </div>
   </section>
 </ListPage>

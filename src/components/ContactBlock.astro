@@ -1,19 +1,20 @@
 ---
 import { SITE, whatsappHref } from '../data/site';
-interface Props { heading?: string; text?: string; level?: 'h2' | 'h3' }
-const { heading = 'Kontakt', text = 'Ring, mejla eller skriv på WhatsApp och berätta kort vad saken gäller.' } = Astro.props;
+interface Props { heading?: string }
+const { heading = 'Kontakt' } = Astro.props;
 ---
 <section class="sec sec--tint" aria-labelledby="h-contact">
   <div class="wrap grid">
     <div class="sec-head">
       <h2 id="h-contact">{heading}</h2>
-      <p>{text}</p>
+      <p>Berätta kort vad du behöver hjälp med, så återkommer vi.</p>
     </div>
     <div class="contact-main">
       <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
       <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
       <a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
     </div>
-    <p class="contact-note">Skicka inte patientuppgifter, känsliga personuppgifter eller juridiska handlingar via e-post eller WhatsApp innan vi har kommit överens om hur de ska överlämnas.</p>
+    <p class="contact-langs">Vi tar emot uppdrag på svenska, engelska och arabiska.</p>
+    <p class="contact-note">Skicka inte känsliga personuppgifter, patientuppgifter eller handlingar via e-post eller WhatsApp innan vi har kommit överens om hur materialet ska överlämnas.</p>
   </div>
 </section>

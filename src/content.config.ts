@@ -52,6 +52,7 @@ const nyheter = defineCollection({
       entryIntoForce: z.coerce.date().optional(),
     }),
     base.extend({ type: z.literal('nyhet') }),
+    base.extend({ type: z.literal('myndighetspraxis') }),
     base.extend({ type: z.literal('analys') }),
   ]),
 });

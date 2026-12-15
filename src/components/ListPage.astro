@@ -10,6 +10,6 @@ const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, descripti
   breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))));
 ---
 <Base {title} {description} {path} alternates={{ sv: path }} {jsonLd} {noindex} current={current ?? (crumbs[0]?.path ?? path)}>
-  <PageHead {trail} {h1} {lead} />
+  <PageHead {trail} {h1} {lead}><slot name="head" /></PageHead>
   <slot />
 </Base>

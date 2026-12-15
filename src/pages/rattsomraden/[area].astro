@@ -7,9 +7,11 @@ export function getStaticPaths() {
   return AREAS.filter((a) => a.path.startsWith('/rattsomraden/')).map((area) => ({ params: { area: area.id }, props: { area, info: SERVICES[area.id] } }));
 }
 const { area, info } = Astro.props;
+const description = `${info.lead} Kontra Law Firm, juristbyrå i Stockholm.`;
+const sections = info.help ? [{ id: 'lista', h2: info.listHeading!, list: info.help, after: info.outro ? [info.outro] : undefined }] : [];
 ---
-<ServicePage title={`${area.name} – jurist i Stockholm | Kontra Law Firm`} h1={area.name}
-  description={`${info.intro.split('. ')[0]}. Kontra Law Firm i Stockholm biträder inom ${area.name.toLowerCase()}.`.slice(0, 165)}
-  path={area.path} lead={info.intro} help={info.help} audience={info.audience} langs={info.langs}
+<ServicePage title={`${area.name} – juristbyrå i Stockholm | Kontra Law Firm`} h1={area.name}
+  description={description.length > 165 ? info.lead.slice(0, 165) : description}
+  path={area.path} lead={info.lead} body={info.body} {sections}
   areaIds={[area.id]} serviceName={area.name} current="/rattsomraden/"
   crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }, { name: area.name, path: area.path }]} />

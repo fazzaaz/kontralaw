@@ -15,7 +15,7 @@ const isNews = entry.collection === 'nyheter';
 const path = isNews ? newsPath(entry as News) : guidePath(entry as Guide);
 const url = `${SITE.url}${path}`;
 const title = d.seoTitle ?? `${d.title} | ${SITE.name}`;
-const schemaType = d.type === 'nyhet' || d.type === 'lagstiftning' ? 'NewsArticle' : 'Article';
+const schemaType = d.type === 'nyhet' || d.type === 'lagstiftning' || d.type === 'myndighetspraxis' ? 'NewsArticle' : 'Article';
 const alternates = { [d.lang]: path, ...Object.fromEntries(Object.entries(d.translations).map(([l, s]) => [l, `${l === 'sv' ? '' : '/' + l}${section.path}${s}/`])) };
 const stage = d.type === 'lagstiftning' ? STAGE_LABEL[d.stage] : null;
 
@@ -105,5 +105,5 @@ const jsonLd = graph(
       </div>
     </div>
   </article>
-  <ContactBlock heading="Frågor i ett liknande ärende?" />
+  <ContactBlock />
 </Base>

@@ -1,33 +1,41 @@
 ---
 import ServicePage from '../../components/ServicePage.astro';
 import { FULLMAKT } from '../../data/downloads';
+import { whatsappHref } from '../../data/site';
+const sections = [
+  { id: 'avtal', h2: 'Avtal', paras: ['Vi upprättar, granskar och förhandlar avtal som rör klinikens verksamhet.', 'Det kan exempelvis handla om:'], list: ['Anställningsavtal', 'Konsultavtal', 'Samarbetsavtal', 'Aktieägaravtal', 'Lokalhyresavtal', 'Leverantörsavtal'] },
+  { id: 'bolag', h2: 'Bolags- och ägarfrågor', paras: ['Vi erbjuder juridisk rådgivning vid etablering och utveckling av verksamheten.', 'Vi bistår i frågor om bolagsstruktur, ägarförhållanden, förändringar i ägandet och avtal mellan delägare.'] },
+  { id: 'arbetsratt', h2: 'Arbetsrätt och personalfrågor', paras: ['Vi bistår vårdgivare i deras roll som arbetsgivare.', 'Vi hjälper till med frågor om anställningsvillkor, anställningsavtal, uppsägningar, förhandlingar och arbetsrättsliga tvister.'] },
+  { id: 'lopande', h2: 'Löpande juridisk rådgivning', paras: ['Vi erbjuder löpande rådgivning för kliniker som behöver juridiskt stöd i sin verksamhet.', 'Genom att hantera juridiska frågor när de uppstår kan verksamheten fatta beslut med bättre kännedom om de rättsliga förutsättningarna.'] },
+  { id: 'tvister', h2: 'Tvister', paras: ['Vi företräder vårdgivare vid tvister med exempelvis leverantörer, samarbetspartner, hyresvärdar och anställda.', 'Vi bistår vid förhandlingar, förlikningar och domstolsprocesser.'] },
+];
 ---
-<ServicePage title="Jurist för vårdgivare och tandläkare – Stockholm | Kontra Law Firm" h1="Juridik för vårdgivare och tandläkare."
-  description="Kontra Law Firm biträder vårdgivare och tandvårdskliniker vid återkrav från Försäkringskassan, omprövning och överklaganden, avtal, bolagsfrågor, personalfrågor och tvister."
-  path="/for-vardgivare/" serviceName="Juridik för vårdgivare" helpHeading="Vi biträder även med"
-  lead="Vi bistår vårdgivare och tandvårdskliniker med juridisk rådgivning och företrädande i frågor som rör återkrav, avtal, bolagsstruktur, personal och tvister."
-  help={['Fullmakt och juridiskt företrädande', 'Upprättande och granskning av avtal', 'Bolagsupplägg', 'Personalfrågor', 'Löpande juridisk rådgivning', 'Företrädande vid tvist']}
-  audience="För tandläkare, tandvårdskliniker och andra vårdgivare"
+<ServicePage title="Jurist för tandläkare och vårdgivare – Stockholm | Kontra Law Firm" h1="Juridisk rådgivning för tandläkare och vårdgivare"
+  description="Kontra Law Firm arbetar med juridiska frågor för privata vårdgivare, med särskild inriktning på tandläkare och tandvårdskliniker: återkrav, avtal, bolagsfrågor, arbetsrätt och tvister."
+  path="/for-vardgivare/" serviceName="Juridik för vårdgivare"
+  lead="Vi arbetar med juridiska frågor som rör privata vårdgivare, med särskild inriktning på tandläkare och tandvårdskliniker."
+  body={['Vi hjälper klinikägare med juridiska frågor i den dagliga verksamheten och företräder vårdgivare vid myndighetsärenden och tvister.', 'Du kan anlita oss i ett enskilt ärende eller för löpande rådgivning.']}
+  {sections}
   areaIds={['vardgivarjuridik', 'tandvardsjuridik', 'aterkrav-tandvard']}
-  crumbs={[{ name: 'För vårdgivare', path: '/for-vardgivare/' }]}>
-  <section slot="before" class="sec care" aria-labelledby="h-prio">
+  crumbs={[{ name: 'Vårdgivare', path: '/for-vardgivare/' }]}>
+  <section slot="before" class="sec care" aria-labelledby="h-aterkrav">
     <div class="wrap grid">
       <div class="sec-head">
-        <h2 id="h-prio">Återkrav, omprövning och överklaganden</h2>
+        <h2 id="h-aterkrav">Återkrav från Försäkringskassan</h2>
       </div>
-      <div class="sec-body prose">
-        <p>När Försäkringskassan kräver tillbaka tandvårdsersättning är det ofta stora belopp och korta frister. Vi går igenom beslutet och underlaget, bedömer om kravet håller och begär omprövning. Står Försäkringskassan fast vid beslutet företräder vi kliniken vid överklagande till förvaltningsrätten.</p>
-        <p><a class="tl" href="/for-vardgivare/aterkrav/">Läs mer om återkrav inom tandvården</a></p>
-        {FULLMAKT && <p><a class="tl" href={FULLMAKT.href} download>{FULLMAKT.label}</a> ({FULLMAKT.size})</p>}
-      </div>
-    </div>
-  </section>
-  <section class="sec" aria-labelledby="h-long">
-    <div class="wrap grid">
-      <div class="sec-head"><h2 id="h-long">En jurist som känner verksamheten</h2></div>
-      <div class="sec-body prose">
-        <p>Många frågor i en klinik hänger ihop: avtalet med en ny tandläkare, bolagsformen, lokalhyran och dokumentationen inför en granskning. Därför arbetar vi gärna långsiktigt med de kliniker vi företräder, så att råden bygger på kunskap om just er verksamhet.</p>
-        <p><a class="tl" href="/for-vardgivare/tandvard/">Tandvårdsjuridik</a></p>
+      <div class="sec-body">
+        <div class="prose">
+          <p class="q">Har din klinik fått ett beslut om återkrav från Försäkringskassan?</p>
+          <p>Vi granskar beslutet och underlaget, bedömer förutsättningarna för omprövning och bistår vid ett eventuellt överklagande.</p>
+          <p>Vi kan även företräda kliniken som ombud i kontakten med Försäkringskassan och i domstol.</p>
+          <p>Kontakta oss gärna så snart du har fått beslutet, så att eventuella tidsfrister kan beaktas.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--white" href="/kontakt/">Kontakta oss om återkrav</a>
+          <a class="tl" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
+          {FULLMAKT && <a class="tl" href={FULLMAKT.href} download>Ladda ner fullmakt</a>}
+        </div>
+        <p class="care-link"><a class="tl" href="/for-vardgivare/aterkrav/">Mer om återkrav inom tandvården</a></p>
       </div>
     </div>
   </section>

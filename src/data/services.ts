@@ -1,59 +1,62 @@
-// Texter för rättsområdessidorna. Allmänna och sakliga, utan löften om utfall.
-export type ServiceInfo = { intro: string; help: string[]; audience: string; langs?: string };
-
-const LANGS = 'Vi tar emot ärenden på svenska, engelska och arabiska.';
+// Texter för rättsområdessidorna (fastställda av byrån 2026-12-15). Ändra inte till marknadsföringsspråk.
+// lead = ingress, body = övriga stycken, listHeading + help = punktlista, outro = stycke efter listan.
+export type ServiceInfo = { lead: string; body?: string[]; listHeading?: string; help?: string[]; outro?: string };
 
 export const SERVICES: Record<string, ServiceInfo> = {
   tvistemal: {
-    intro: 'De flesta tvister handlar om pengar, avtal eller skadestånd, och många av dem går att lösa innan de når domstol. Vi bedömer hur starkt ditt läge är, förhandlar med motparten och för din talan i domstol eller skiljeförfarande när det behövs.',
-    help: ['Bedömning av rättsligt läge och processrisk', 'Förhandling och förlikning', 'Stämningsansökan och svaromål', 'Ombud i tingsrätt och hovrätt', 'Skiljeförfarande'],
-    audience: 'För privatpersoner och företag',
+    lead: 'Vi företräder privatpersoner och företag i civilrättsliga och kommersiella tvister.',
+    body: ['Vi hjälper till att bedöma rättsläget, framställa och bemöta krav samt förhandla med motparten. När en tvist inte kan lösas genom förhandling företräder vi våra klienter i domstol.'],
+    listHeading: 'Vi bistår bland annat vid',
+    help: ['Avtalstvister', 'Fordringstvister', 'Skadeståndskrav', 'Betalningskrav', 'Kommersiella tvister', 'Förlikningsförhandlingar', 'Domstolsprocesser'],
   },
   migrationsratt: {
-    intro: 'Ett beslut om uppehållstillstånd påverkar hela livssituationen. Vi hjälper dig att lägga fram ansökan på rätt sätt från början och företräder dig om Migrationsverket säger nej och beslutet ska överklagas till migrationsdomstol.',
-    help: ['Uppehålls- och arbetstillstånd', 'Familjeåterförening', 'Överklagande av Migrationsverkets beslut', 'Ombud i migrationsdomstol'],
-    audience: 'För privatpersoner, familjer och arbetsgivare',
-    langs: LANGS,
+    lead: 'Vi biträder enskilda och företag i ärenden enligt utlänningslagstiftningen. Vi hjälper till med ansökningar, kompletteringar och överklaganden av Migrationsverkets beslut.',
+    listHeading: 'Vi arbetar bland annat med',
+    help: ['Uppehållstillstånd', 'Arbetstillstånd', 'Anknytningsärenden', 'Permanent uppehållstillstånd', 'Förlängning av tillstånd', 'Överklaganden', 'Ärenden om återkallelse av tillstånd'],
+    outro: 'Vi företräder klienter hos Migrationsverket och i migrationsdomstolarna.',
   },
   medborgarskap: {
-    intro: 'Svenskt medborgarskap förvärvas genom ansökan eller anmälan. Vi går igenom om villkoren är uppfyllda innan du ansöker och biträder dig om Migrationsverket avslår ansökan.',
-    help: ['Bedömning av villkoren för medborgarskap', 'Ansökan och anmälan', 'Överklagande av avslag'],
-    audience: 'För privatpersoner',
-    langs: LANGS,
+    lead: 'Vi erbjuder juridisk rådgivning och biträde i ärenden om svenskt medborgarskap.',
+    body: ['Vi hjälper till att bedöma förutsättningarna för medborgarskap, upprätta ansökningar, bemöta kompletteringskrav och överklaga beslut.'],
   },
   hyresratt: {
-    intro: 'Tvister mellan hyresgäst och hyresvärd gäller ofta uppsägning, besittningsskydd, hyrans storlek eller andrahandsuthyrning. Vi ger råd tidigt och företräder dig i hyresnämnden och i domstol.',
-    help: ['Uppsägning och besittningsskydd', 'Hyra och andrahandsuthyrning', 'Ombud i hyresnämnden och domstol'],
-    audience: 'För hyresgäster och hyresvärdar',
+    lead: 'Vi bistår hyresgäster och hyresvärdar i frågor som rör bostadshyra.',
+    listHeading: 'Våra uppdrag omfattar bland annat',
+    help: ['Hyresavtal', 'Uppsägningar', 'Besittningsskydd', 'Andrahandsuthyrning', 'Hyresvillkor', 'Överlåtelse av hyresrätt', 'Hyrestvister'],
+    outro: 'Vi företräder klienter i hyresnämnden och domstol.',
   },
   'kommersiell-hyresratt': {
-    intro: 'Lokalhyresavtalet är ofta ett av verksamhetens viktigaste avtal. Vi granskar och förhandlar avtal och biträder när hyresvärden säger upp avtalet eller vill ändra villkoren, bland annat i frågor om ersättning vid uppsägning.',
-    help: ['Upprättande och granskning av lokalhyresavtal', 'Uppsägning och villkorsändring', 'Ersättning vid uppsägning', 'Förhandling med hyresvärd eller hyresgäst'],
-    audience: 'För företag, vårdgivare och fastighetsägare',
+    lead: 'Ett lokalhyresavtal kan ha stor ekonomisk betydelse för ett företag. Vi bistår lokalhyresgäster och fastighetsägare vid såväl avtalsförhandlingar som tvister.',
+    listHeading: 'Vi arbetar bland annat med',
+    help: ['Upprättande och granskning av lokalhyresavtal', 'Förhandling om hyresvillkor', 'Uppsägning och villkorsändring', 'Indirekt besittningsskydd', 'Ersättningsanspråk', 'Överlåtelse av lokalhyresavtal', 'Tvister mellan hyresvärd och hyresgäst'],
   },
   fastighetsratt: {
-    intro: 'Ett fastighetsköp är för de flesta den största affären i livet. Vi granskar köpehandlingar och biträder när det uppstår tvist om fel i fastigheten, servitut eller gränser.',
-    help: ['Fastighetsköp och köpeavtal', 'Fel i fastighet', 'Servitut och gränsfrågor'],
-    audience: 'För privatpersoner och företag',
+    lead: 'Vi arbetar med juridiska frågor som rör fastigheter och fastighetsöverlåtelser.',
+    body: ['Vi bistår privatpersoner och företag med avtalsgranskning, bedömning av ansvar och företrädande vid tvist.'],
+    listHeading: 'Våra uppdrag omfattar bland annat',
+    help: ['Fastighetsköp', 'Fel i fastighet', 'Avtal och överlåtelser', 'Servitut och nyttjanderätter', 'Fastighetsrelaterade tvister'],
   },
   entreprenadratt: {
-    intro: 'Bygg- och anläggningsprojekt regleras ofta av branschens standardavtal, och det är avtalet som avgör hur ändringar, fel och förseningar ska hanteras. Vi biträder beställare och entreprenörer från avtal till slutreglering och tvist.',
-    help: ['Granskning och förhandling av entreprenadavtal', 'Ändrings- och tilläggsarbeten', 'Fel, dröjsmål och slutreglering', 'Ombud i domstol och skiljeförfarande'],
-    audience: 'För beställare, entreprenörer och privatpersoner',
+    lead: 'Vi biträder beställare och entreprenörer i frågor som uppstår inför, under och efter ett byggprojekt.',
+    body: ['Vi hjälper till med entreprenadavtal, avtalsförhandlingar och bedömning av parternas rättigheter och skyldigheter.'],
+    listHeading: 'Vi arbetar bland annat med',
+    help: ['Entreprenadavtal', 'Betalningskrav', 'Ändrings- och tilläggsarbeten', 'Fel och brister', 'Förseningar', 'Skadeståndsanspråk', 'Entreprenadtvister'],
   },
   familjeratt: {
-    intro: 'Familjerättsliga frågor är ofta både juridiskt och personligt svåra. Vi hjälper till med avtal som förebygger tvister och företräder dig vid bodelning och i frågor om vårdnad, boende och umgänge.',
-    help: ['Äktenskapsförord och samboavtal', 'Bodelning vid skilsmässa eller separation', 'Vårdnad, boende och umgänge', 'Ombud i tingsrätt'],
-    audience: 'För privatpersoner',
+    lead: 'Vi erbjuder juridisk rådgivning och biträde i familjerättsliga frågor.',
+    body: ['Vi hjälper till med både upprättande av familjerättsliga handlingar och företrädande vid tvister.'],
+    listHeading: 'Vi arbetar bland annat med',
+    help: ['Vårdnad', 'Boende och umgänge', 'Bodelning', 'Äktenskapsförord', 'Samboavtal', 'Familjerättsliga tvister'],
   },
   arvsratt: {
-    intro: 'Ett genomtänkt testamente gör det lättare för dem som blir kvar. Vi upprättar testamenten och biträder dödsbon och arvingar vid boutredning, arvskifte och tvister om arv.',
-    help: ['Testamente', 'Boutredning och arvskifte', 'Tvister om arv och laglott'],
-    audience: 'För privatpersoner och dödsbon',
+    lead: 'Vi bistår i juridiska frågor som rör arv, testamenten och dödsbon.',
+    listHeading: 'Vi hjälper bland annat till med',
+    help: ['Testamenten', 'Bouppteckningar', 'Arvskiften', 'Tolkning av testamenten', 'Laglottsfrågor', 'Förvaltning av dödsbon', 'Arvstvister'],
   },
   affarsjuridik: {
-    intro: 'Vi är juridisk rådgivare åt företag i det dagliga arbetet: avtal med kunder och leverantörer, bolagsfrågor och tvister. Målet är avtal som håller och problem som löses innan de blir dyra.',
-    help: ['Kommersiella avtal', 'Bolagsrätt och aktieägaravtal', 'Kommersiella tvister', 'Rådgivning på svenska och engelska'],
-    audience: 'För företag och företagare',
+    lead: 'Vi hjälper företag med juridiska frågor som uppstår vid etablering, drift och utveckling av verksamheten.',
+    body: ['Vi bistår vid enskilda uppdrag och erbjuder även löpande juridisk rådgivning.'],
+    listHeading: 'Våra uppdrag omfattar bland annat',
+    help: ['Kommersiella avtal', 'Bolags- och ägarfrågor', 'Aktieägaravtal', 'Samarbetsavtal', 'Avtalsförhandlingar', 'Fordringar och betalningskrav', 'Kommersiella tvister'],
   },
 };

@@ -8,9 +8,10 @@ import { SITE } from '../data/site';
 import { getNews, getGuides, newsPath, guidePath } from '../lib/content';
 import { graph, organization, webPage, breadcrumbs, ORG_ID } from '../lib/schema';
 
+export type Section = { id: string; h2: string; paras?: string[]; list?: string[]; after?: string[] };
 interface Props {
-  title: string; h1: string; description: string; path: string; lead: string;
-  help: string[]; helpHeading?: string; audience: string; langs?: string; areaIds: string[];
+  title: string; h1: string; description: string; path: string; lead: string; body?: string[];
+  sections?: Section[]; areaIds: string[];
   crumbs: { name: string; path: string }[]; serviceName: string; current?: string;
 }
 const p = Astro.props;
@@ -25,22 +26,27 @@ const jsonLd = graph(
 );
 ---
 <Base title={p.title} description={p.description} path={p.path} alternates={{ sv: p.path }} {jsonLd} current={p.current ?? p.path}>
-  <PageHead {trail} h1={p.h1} lead={p.lead} />
+  <PageHead {trail} h1={p.h1} lead={p.lead}>
+    {p.body?.map((t) => <p class="lead lead--more">{t}</p>)}
+  </PageHead>
   <slot name="before" />
-  <section class="sec" aria-labelledby="h-help">
-    <div class="wrap grid">
-      <div class="sec-head">
-        <h2 id="h-help">{p.helpHeading ?? 'Vi biträder med'}</h2>
-        <p>{p.audience}.{p.langs ? ` ${p.langs}` : ''}</p>
+  {p.sections?.map((s) => (
+    <section class="sec" aria-labelledby={`h-${s.id}`}>
+      <div class="wrap grid">
+        <div class="sec-head"><h2 id={`h-${s.id}`}>{s.h2}</h2></div>
+        <div class="sec-body">
+          {s.paras && <div class="prose">{s.paras.map((t) => <p>{t}</p>)}</div>}
+          {s.list && <ul class="rows" class:list={[{ 'rows--after': !!s.paras }]}>{s.list.map((h) => <li>{h}</li>)}</ul>}
+          {s.after && <div class="prose after">{s.after.map((t) => <p>{t}</p>)}</div>}
+        </div>
       </div>
-      <div class="sec-body"><ul class="rows">{p.help.map((h) => <li>{h}</li>)}</ul></div>
-    </div>
-  </section>
+    </section>
+  ))}
   <slot />
   {related.length > 0 && (
     <section class="sec" aria-labelledby="h-rel">
       <div class="wrap grid">
-        <div class="sec-head"><h2 id="h-rel">Kunskap och analys</h2></div>
+        <div class="sec-head"><h2 id="h-rel">Aktuellt</h2></div>
         <ul class="sec-body entries">{related.map((e) => <li><NewsMeta entry={e} /><h3><a href={e.collection === 'nyheter' ? newsPath(e as any) : guidePath(e as any)}>{e.data.title}</a></h3></li>)}</ul>
       </div>
     </section>

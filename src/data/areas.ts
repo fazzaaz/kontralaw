@@ -21,7 +21,7 @@ export const GROUP_INTRO: Record<string, string> = {
 };
 
 export const AREAS: Area[] = [
-  { id: 'tvistemal', name: 'Tvistemål och tvistelösning', group: 'Tvister', path: '/rattsomraden/tvistemal/' },
+  { id: 'tvistemal', name: 'Tvistemål', group: 'Tvister', path: '/rattsomraden/tvistemal/' },
   { id: 'migrationsratt', name: 'Migrationsrätt', group: 'Migration och medborgarskap', path: '/rattsomraden/migrationsratt/' },
   { id: 'medborgarskap', name: 'Medborgarskap', group: 'Migration och medborgarskap', path: '/rattsomraden/medborgarskap/' },
   { id: 'hyresratt', name: 'Hyresrätt', group: 'Fastighet, hyra och entreprenad', path: '/rattsomraden/hyresratt/' },

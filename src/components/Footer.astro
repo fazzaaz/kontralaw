@@ -5,38 +5,37 @@ const year = new Date().getFullYear();
 <footer class="ft">
   <div class="wrap">
     <div class="grid ft-grid">
-      <a class="ft-logo" href="/" aria-label={`${SITE.name}, startsida`}>
-        <img src="/brand/official/kontra-ordmarke.svg" alt={SITE.name} width="150" height="45" loading="lazy" />
-      </a>
-      <div class="ft-col">
-        <p class="h">Webbplats</p>
+      <div class="ft-logo">
+        <a href="/" aria-label={`${SITE.name}, startsida`}>
+          <img src="/brand/official/kontra-ordmarke.svg" alt={SITE.name} width="150" height="45" loading="lazy" />
+        </a>
+        <p class="ft-tag">Juristbyrå i Stockholm</p>
+      </div>
+      <nav class="ft-col" aria-label="Sidfot">
         <ul>
           <li><a href="/rattsomraden/">Rättsområden</a></li>
-          <li><a href="/for-vardgivare/">För vårdgivare</a></li>
-          <li><a href="/kunskap-och-nyheter/">Kunskap &amp; nyheter</a></li>
-          <li><a href="/om-kontra/">Om Kontra</a></li>
+          <li><a href="/for-vardgivare/">Vårdgivare</a></li>
+          <li><a href="/kunskap-och-nyheter/">Aktuellt</a></li>
+          <li><a href="/om-kontra/">Om oss</a></li>
           <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
-      </div>
+      </nav>
       <div class="ft-col">
-        <p class="h">Kontakt</p>
         <ul>
           <li><a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li><a href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></li>
+          <li><a href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
         </ul>
       </div>
       <div class="ft-col">
-        <p class="h">Adress</p>
-        <p>{SITE.name}<br />{SITE.address.careOf}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
+        <p>{SITE.name}<br />{SITE.address.careOf}, {SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}<br />Org.nr {SITE.orgNumber}</p>
       </div>
       <div class="ft-col">
-        <p class="h">Språk</p>
-        <ul><li><a href="/" lang="sv">Svenska</a></li><li><span class="off" lang="en" title="Kommer">English</span></li><li><span class="off" lang="ar" title="Kommer">العربية</span></li></ul>
+        <ul aria-label="Språk"><li><a href="/" lang="sv" aria-current="true">Svenska</a></li><li><span class="off" lang="en" title="Kommer">English</span></li><li><span class="off" lang="ar" title="Kommer">العربية</span></li></ul>
       </div>
     </div>
     <div class="ft-bottom">
-      <span>© {year} {SITE.name} · Org.nr {SITE.orgNumber}</span>
+      <span>© {year} {SITE.name}</span>
       <a href="/integritetspolicy/">Integritetspolicy</a>
     </div>
   </div>

@@ -1,35 +1,25 @@
 ---
 import ListPage from '../../components/ListPage.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
-import { SITE } from '../../data/site';
 ---
-<ListPage pageType="AboutPage" title="Om Kontra Law Firm – juristbyrå i Stockholm" h1="Om Kontra"
-  description="Kontra Law Firm är en juristbyrå i Stockholm som ger juridisk rådgivning och företräder privatpersoner, företag och vårdgivare enligt svensk rätt."
-  lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi ger juridisk rådgivning och företräder privatpersoner, företag och vårdgivare i förhandlingar, hos myndigheter och i domstol."
-  path="/om-kontra/" crumbs={[{ name: 'Om Kontra', path: '/om-kontra/' }]}>
+<ListPage pageType="AboutPage" title="Om oss – Kontra Law Firm, juristbyrå i Stockholm" h1="Om oss"
+  description="Kontra Law Firm är en juristbyrå i Stockholm som arbetar med privatpersoner, företag och vårdgivare inom flera civilrättsliga och förvaltningsrättsliga områden."
+  lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi arbetar med privatpersoner, företag och vårdgivare inom flera civilrättsliga och förvaltningsrättsliga områden."
+  path="/om-kontra/" crumbs={[{ name: 'Om oss', path: '/om-kontra/' }]}>
+  <section class="sec" aria-labelledby="h-uppdrag">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-uppdrag">Uppdrag</h2></div>
+      <div class="sec-body prose"><p>Vi åtar oss både enskilda ärenden och löpande uppdrag. Arbetet omfattar bland annat juridisk rådgivning, avtal, förhandlingar och processföring.</p></div>
+    </div>
+  </section>
   <section class="sec" aria-labelledby="h-how">
     <div class="wrap grid">
       <div class="sec-head"><h2 id="h-how">Så arbetar vi</h2></div>
       <div class="sec-body prose">
-        <p>Vi börjar med att förstå vad du vill uppnå. Sedan går vi igenom vad som gäller rättsligt, vilka vägar som finns och vad de kostar i tid, pengar och risk. Du ska veta var du står innan du fattar beslut.</p>
-        <p>Vi följer rättsutvecklingen inom våra områden och skriver om den under <a class="tl" href="/nyheter-och-analys/">Nyheter &amp; analys</a>. Under <a class="tl" href="/juridisk-kunskap/">Juridisk kunskap</a> besvarar vi vanliga frågor.</p>
+        <p>När du kontaktar oss går vi igenom ditt ärende och bedömer de juridiska förutsättningarna. Vi redogör för vilka alternativ som finns, vilka risker de innebär och hur ärendet kan drivas vidare.</p>
+        <p>Vi biträder våra klienter såväl utanför domstol som i rättsliga processer.</p>
+        <p>Vi arbetar på svenska, engelska och arabiska.</p>
       </div>
-    </div>
-  </section>
-  <section class="sec" aria-labelledby="h-lang">
-    <div class="wrap grid">
-      <div class="sec-head"><h2 id="h-lang">Språk</h2></div>
-      <div class="sec-body prose"><p>Vi tar emot ärenden på svenska, engelska och arabiska.</p></div>
-    </div>
-  </section>
-  <section class="sec" aria-labelledby="h-facts">
-    <div class="wrap grid">
-      <div class="sec-head"><h2 id="h-facts">Företagsuppgifter</h2></div>
-      <dl class="sec-body facts facts--rows">
-        <div><dt>Namn</dt><dd>{SITE.name}</dd></div>
-        <div><dt>Organisationsnummer</dt><dd>{SITE.orgNumber}</dd></div>
-        <div><dt>Adress</dt><dd>{SITE.address.careOf}, {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</dd></div>
-      </dl>
     </div>
   </section>
   <ContactBlock />

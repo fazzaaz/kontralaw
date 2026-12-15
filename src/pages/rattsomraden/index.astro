@@ -6,14 +6,13 @@ import { SERVICES } from '../../data/services';
 const areas = AREAS.filter((a) => a.path.startsWith('/rattsomraden/'));
 ---
 <ListPage title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
-  description="Kontra Law Firm biträder inom tvistemål, migrationsrätt, medborgarskap, hyres- och fastighetsrätt, entreprenadrätt, familje- och arvsrätt, affärsjuridik och juridik för vårdgivare."
-  lead="Vi ger råd, förhandlar och för talan i domstol och hos myndigheter. Välj ett område för att läsa mer om hur vi kan hjälpa till."
+  description="Kontra Law Firm arbetar med tvistemål, migrationsrätt, medborgarskap, hyresrätt, kommersiell hyresrätt, fastighetsrätt, entreprenadrätt, familjerätt, arvsrätt, affärsjuridik och juridik för vårdgivare."
   path="/rattsomraden/" crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }]}>
   <section class="sec" aria-label="Rättsområden">
     <div class="wrap">
       <ul class="areas areas--one areas--desc">
-        {areas.map((a) => <li><a href={a.path}><span>{a.name}</span><span class="d">{SERVICES[a.id].audience}</span></a></li>)}
-        <li><a href="/for-vardgivare/"><span>Juridik för vårdgivare</span><span class="d">För tandläkare och tandvårdskliniker: återkrav, omprövning, avtal och bolagsfrågor</span></a></li>
+        {areas.map((a) => <li><a href={a.path}><span>{a.name}</span><span class="d">{SERVICES[a.id].lead.split('. ')[0].replace(/\.$/, '')}.</span></a></li>)}
+        <li><a href="/for-vardgivare/"><span>Vårdgivare</span><span class="d">Vi arbetar med juridiska frågor som rör privata vårdgivare, med särskild inriktning på tandläkare och tandvårdskliniker.</span></a></li>
       </ul>
     </div>
   </section>

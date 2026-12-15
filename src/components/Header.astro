@@ -5,9 +5,10 @@ interface Props { lang?: Lang; current?: string; alternates?: Partial<Record<Lan
 const { lang = 'sv', current = '', alternates = {} } = Astro.props;
 const NAV = [
   { href: '/rattsomraden/', label: 'Rättsområden' },
-  { href: '/for-vardgivare/', label: 'För vårdgivare' },
-  { href: '/kunskap-och-nyheter/', label: 'Kunskap & nyheter' },
-  { href: '/om-kontra/', label: 'Om Kontra' },
+  { href: '/for-vardgivare/', label: 'Vårdgivare' },
+  { href: '/kunskap-och-nyheter/', label: 'Aktuellt' },
+  { href: '/om-kontra/', label: 'Om oss' },
+  { href: '/kontakt/', label: 'Kontakt' },
 ];
 const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: 'sv', label: 'SV', name: 'Svenska' },
@@ -32,12 +33,11 @@ const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : 
         : l.href ? <a href={l.href} hreflang={l.code} lang={l.code} title={l.name}>{l.label}</a>
         : <span aria-disabled="true" lang={l.code} title={`${l.name}: kommer`}>{l.label}</span>}</li>)}
     </ul>
-    <a class="btn" href="/kontakt/" aria-current={current === '/kontakt/' ? 'page' : undefined}>Kontakt</a>
     <details class="hd-menu">
       <summary><span class="open">Meny</span><span class="close">Stäng</span></summary>
       <div class="hd-panel">
         <nav aria-label="Huvudmeny, mobil">
-          <ul>{[...NAV, { href: '/kontakt/', label: 'Kontakt' }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
         <p class="hd-wa"><a href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></p>
         <ul class="hd-lang" aria-label="Språk">

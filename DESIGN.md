@@ -91,3 +91,6 @@ Vit text på #2447E8 har kontrast 6,3:1 (WCAG AA). Vinrött och den varma krämf
 - Artiklar: brödtext i kolumn 1–7 (max 40 em), faktaruta i kolumn 9–12 (avgörande, lagstiftningsläge, publicering, rättskällor, relaterat).
 - Exempelartiklar markeras "Exempel, ej publicerad" och byggs bara i förhandsvisningen, aldrig i den publicerade versionen.
 - Texterna är omskrivna för att låta som en erfaren jurist: korta meningar, inga slogans, inga löften om utfall. Brottmål nämns inte.
+
+## 11. Texter (2026-12-15)
+Texterna på startsidan, rättsområdena, Vårdgivare, Aktuellt, Om oss, Kontakt och i sidfoten är byråns egna och ligger i `src/data/services.ts` respektive sidfilerna. Ändra dem inte till marknadsföringsspråk. Navigation: Rättsområden, Vårdgivare, Aktuellt, Om oss, Kontakt (Kontakt är ett vanligt menyval; ingen separat kontaktknapp i headern). Aktuellt-sektionen på startsidan visas bara när det finns publicerade, granskade artiklar.

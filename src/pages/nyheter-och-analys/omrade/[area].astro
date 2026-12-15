@@ -15,7 +15,7 @@ const path = `/nyheter-och-analys/omrade/${area.id}/`;
 ---
 <ListPage title={`${area.name}: nyheter och analys | Kontra Law Firm`} h1={`${area.name}: nyheter och analys`}
   description={`Rättsfall, lagstiftning och analyser inom ${area.name.toLowerCase()} från Kontra Law Firm.`}
-  {path} current="/kunskap-och-nyheter/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }, { name: area.name, path }]}>
+  {path} current="/kunskap-och-nyheter/" crumbs={[{ name: 'Aktuellt', path: '/kunskap-och-nyheter/' }, { name: 'Nyheter och juridiska analyser', path: '/nyheter-och-analys/' }, { name: area.name, path }]}>
   <section class="sec">
     <div class="wrap">
       <NewsEditorial {items} headingLevel={2} />

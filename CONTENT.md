@@ -104,3 +104,7 @@ Kontra Law Firm anges som organisation bakom allt innehåll. Inga namngivna för
 ## 11. Exempelinnehåll
 
 Filer med `example: true` (prefix `exempel-`) finns bara för förhandsvisningen och publiceras aldrig, oavsett status. Ta bort dem när riktiga artiklar finns.
+
+
+## Redaktionella kategorier (2026-12-15)
+Rättspraxis (`rattsfallsanalys`), Lagstiftning (`lagstiftning`), Juridiska analyser (`analys`), Myndighetspraxis (`myndighetspraxis`), Juridiska vägledningar (`vagledning` i samlingen kunskap). `nyhet` finns kvar för korta nyheter. Varje artikel ska ange rättskällor och publiceringsdatum. Inga påhittade rättsfall eller nyheter.

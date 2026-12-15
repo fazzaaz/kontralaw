@@ -23,11 +23,12 @@ export async function getGuides(lang = 'sv') {
 }
 
 export const TYPE_LABEL: Record<string, string> = {
-  rattsfallsanalys: 'Rättsfallsanalys',
+  rattsfallsanalys: 'Rättspraxis',
   lagstiftning: 'Lagstiftning',
+  analys: 'Juridisk analys',
+  myndighetspraxis: 'Myndighetspraxis',
   nyhet: 'Nyhet',
-  analys: 'Analys',
-  vagledning: 'Vägledning',
+  vagledning: 'Juridisk vägledning',
 };
 
 // Lagstiftningsprocessens steg. Föreslagen lagstiftning får aldrig framställas som gällande rätt.

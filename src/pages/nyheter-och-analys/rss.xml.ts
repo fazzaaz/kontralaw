@@ -4,7 +4,7 @@ import { getNews, newsPath } from '../../lib/content';
 export async function GET(context: { site: URL }) {
   const items = await getNews('sv');
   return rss({
-    title: 'Kontra Law Firm – Nyheter & analys',
+    title: 'Kontra Law Firm – Nyheter och juridiska analyser',
     description: 'Bevakning och analys av svensk rättsutveckling.',
     site: context.site,
     customData: '<language>sv-se</language>',

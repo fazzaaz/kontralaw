@@ -6,10 +6,10 @@ import { AREAS } from '../../data/areas';
 const news = await getNews('sv');
 const usedAreas = AREAS.filter((a) => news.some((n) => n.data.areas.includes(a.id)));
 ---
-<ListPage title="Nyheter & analys – svensk rättsutveckling | Kontra Law Firm" h1="Nyheter & analys"
-  description="Kontra Law Firm bevakar och analyserar ny rättspraxis, lagstiftning och myndighetspraxis inom tvistemål, migrationsrätt, hyresrätt, familjerätt, affärsjuridik och juridik för vårdgivare."
-  lead="Vi bevakar prejudikat, lagändringar, propositioner, utredningar och myndighetspraxis inom våra områden, och förklarar vad förändringarna betyder i praktiken."
-  path="/nyheter-och-analys/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }]}>
+<ListPage title="Nyheter och juridiska analyser | Kontra Law Firm" h1="Nyheter och juridiska analyser"
+  description="Nya rättsfall, lagändringar, lagförslag och myndighetspraxis inom tvistemål, migrationsrätt, hyresrätt, familjerätt, affärsjuridik och juridik för vårdgivare, med Kontra Law Firms analys."
+  lead="Här skriver vi om nya rättsfall, lagändringar, lagförslag och andra juridiska frågor inom våra verksamhetsområden. Vi kommenterar rättsutvecklingen och analyserar vilken betydelse nya avgöranden och regeländringar kan få i praktiken."
+  path="/nyheter-och-analys/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Aktuellt', path: '/kunskap-och-nyheter/' }, { name: 'Nyheter och juridiska analyser', path: '/nyheter-och-analys/' }]}>
   <section class="sec">
     <div class="wrap">
       {usedAreas.length > 1 && (
