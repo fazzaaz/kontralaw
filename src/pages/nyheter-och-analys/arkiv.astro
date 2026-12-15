@@ -6,11 +6,14 @@ const news = await getNews('sv');
 const years = [...new Set(news.map((n) => n.data.published?.getFullYear()).filter(Boolean))] as number[];
 ---
 <ListPage title="Arkiv – Nyheter & analys | Kontra Law Firm" h1="Arkiv" description="Samtliga publicerade nyheter och analyser från Kontra Law Firm, ordnade efter år."
-  path="/nyheter-och-analys/arkiv/" current="/nyheter-och-analys/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }, { name: 'Arkiv', path: '/nyheter-och-analys/arkiv/' }]}>
-  {years.length === 0 && <p class="empty">Arkivet är tomt tills de första artiklarna har publicerats.</p>}
+  path="/nyheter-och-analys/arkiv/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Nyheter & analys', path: '/nyheter-och-analys/' }, { name: 'Arkiv', path: '/nyheter-och-analys/arkiv/' }]}>
+  {years.length === 0 && <section class="sec"><div class="wrap"><p class="empty">Arkivet är tomt tills de första artiklarna har publicerats.</p></div></section>}
   {years.map((y) => (
-    <section style="margin-bottom:40px"><h2>{y}</h2>
-      <ul class="list">{news.filter((n) => n.data.published?.getFullYear() === y).map((n) => <li class="item"><NewsMeta entry={n} /><h3><a href={newsPath(n)}>{n.data.title}</a></h3></li>)}</ul>
+    <section class="sec">
+      <div class="wrap grid">
+        <div class="sec-head"><h2>{y}</h2></div>
+        <ul class="sec-body entries">{news.filter((n) => n.data.published?.getFullYear() === y).map((n) => <li><NewsMeta entry={n} /><h3><a href={newsPath(n)}>{n.data.title}</a></h3></li>)}</ul>
+      </div>
     </section>
   ))}
 </ListPage>

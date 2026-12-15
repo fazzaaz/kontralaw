@@ -1,30 +1,36 @@
 ---
 import ListPage from '../../components/ListPage.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
 import { SITE } from '../../data/site';
 ---
 <ListPage pageType="AboutPage" title="Om Kontra Law Firm – juristbyrå i Stockholm" h1="Om Kontra"
-  description="Kontra Law Firm är en juristbyrå i Stockholm som arbetar med svensk rätt för privatpersoner, företag och vårdgivare."
-  lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi biträder privatpersoner, företag och vårdgivare i frågor enligt svensk rätt."
+  description="Kontra Law Firm är en juristbyrå i Stockholm som ger juridisk rådgivning och företräder privatpersoner, företag och vårdgivare enligt svensk rätt."
+  lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi ger juridisk rådgivning och företräder privatpersoner, företag och vårdgivare i förhandlingar, hos myndigheter och i domstol."
   path="/om-kontra/" crumbs={[{ name: 'Om Kontra', path: '/om-kontra/' }]}>
-  <div class="split surface">
-    <div class="prose">
-      <h2>Så arbetar vi</h2>
-      <p>Vi ger konkreta råd utifrån gällande rätt och de rättskällor som styr ditt ärende. Vi förklarar vad som gäller, vilka alternativ som finns och vilka risker de innebär.</p>
-      <p>Genom <a href="/nyheter-och-analys/">Nyheter &amp; analys</a> bevakar vi rättsutvecklingen inom våra områden, och i <a href="/juridisk-kunskap/">Juridisk kunskap</a> besvarar vi vanliga juridiska frågor.</p>
-      <h2>Språk</h2>
-      <p>Vi tar emot ärenden på svenska, engelska och arabiska.</p>
-      <h2>Vad vi inte gör</h2>
-      <p>Vi åtar oss inte brottmål.</p>
+  <section class="sec" aria-labelledby="h-how">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-how">Så arbetar vi</h2></div>
+      <div class="sec-body prose">
+        <p>Vi börjar med att förstå vad du vill uppnå. Sedan går vi igenom vad som gäller rättsligt, vilka vägar som finns och vad de kostar i tid, pengar och risk. Du ska veta var du står innan du fattar beslut.</p>
+        <p>Vi följer rättsutvecklingen inom våra områden och skriver om den under <a class="tl" href="/nyheter-och-analys/">Nyheter &amp; analys</a>. Under <a class="tl" href="/juridisk-kunskap/">Juridisk kunskap</a> besvarar vi vanliga frågor.</p>
+      </div>
     </div>
-    <div>
-      <h2 style="font-size:1.4rem">Företagsuppgifter</h2>
-      <ul class="plain">
-        <li><strong>Namn</strong><span>{SITE.name}</span></li>
-        <li><strong>Organisationsnummer</strong><span>{SITE.orgNumber}</span></li>
-        <li><strong>Adress</strong><span>{SITE.address.careOf}, {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</span></li>
-        <li><strong>Telefon</strong><span><a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a></span></li>
-        <li><strong>E-post</strong><span><a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a></span></li>
-      </ul>
+  </section>
+  <section class="sec" aria-labelledby="h-lang">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-lang">Språk</h2></div>
+      <div class="sec-body prose"><p>Vi tar emot ärenden på svenska, engelska och arabiska.</p></div>
     </div>
-  </div>
+  </section>
+  <section class="sec" aria-labelledby="h-facts">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-facts">Företagsuppgifter</h2></div>
+      <dl class="sec-body facts facts--rows">
+        <div><dt>Namn</dt><dd>{SITE.name}</dd></div>
+        <div><dt>Organisationsnummer</dt><dd>{SITE.orgNumber}</dd></div>
+        <div><dt>Adress</dt><dd>{SITE.address.careOf}, {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <ContactBlock />
 </ListPage>

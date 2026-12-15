@@ -2,9 +2,14 @@
 import ListPage from '../../components/ListPage.astro';
 ---
 <ListPage title="Kunskap & nyheter | Kontra Law Firm" h1="Kunskap & nyheter" description="Nyheter och analyser av svensk rättsutveckling samt juridiska vägledningar från Kontra Law Firm."
+  lead="Här samlar vi det vi skriver: analyser av ny rättspraxis och lagstiftning, och vägledningar i vanliga juridiska frågor."
   path="/kunskap-och-nyheter/" crumbs={[{ name: 'Kunskap & nyheter', path: '/kunskap-och-nyheter/' }]}>
-  <div class="editorial">
-    <div class="feature"><h3><a href="/nyheter-och-analys/">Nyheter &amp; analys</a></h3><p>Aktuell rättsutveckling: nya avgöranden, lagstiftning, förarbeten och myndighetspraxis, med Kontras analys.</p></div>
-    <div class="feature"><h3><a href="/juridisk-kunskap/">Juridisk kunskap</a></h3><p>Beständiga vägledningar och svar på konkreta juridiska frågor.</p></div>
-  </div>
+  <section class="sec">
+    <div class="wrap grid">
+      <div class="sec-body sec-body--full areas areas--one areas--desc areas--big">
+        <a href="/nyheter-och-analys/"><span>Nyheter &amp; analys</span><span class="d">Nya avgöranden, lagändringar, förarbeten och myndighetspraxis, med vår bedömning av vad de betyder i praktiken.</span></a>
+        <a href="/juridisk-kunskap/"><span>Juridisk kunskap</span><span class="d">Vägledningar och svar på konkreta juridiska frågor. Varje text anger när den senast granskades.</span></a>
+      </div>
+    </div>
+  </section>
 </ListPage>

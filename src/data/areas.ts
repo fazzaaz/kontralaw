@@ -3,7 +3,7 @@
 export type Area = { id: string; name: string; group: string; path: string };
 
 export const GROUPS = [
-  'Tvister och civilrätt',
+  'Tvister',
   'Migration och medborgarskap',
   'Fastighet, hyra och entreprenad',
   'Familj och arv',
@@ -12,16 +12,16 @@ export const GROUPS = [
 ] as const;
 
 export const GROUP_INTRO: Record<string, string> = {
-  'Tvister och civilrätt': 'Från förhandling och förlikning till ombud i domstol och skiljeförfarande.',
+  'Tvister': 'Förhandling, förlikning och processföring i domstol och skiljeförfarande.',
   'Migration och medborgarskap': 'Uppehållstillstånd, familjeåterförening, medborgarskap och överklaganden.',
   'Fastighet, hyra och entreprenad': 'Bostads- och lokalhyra, fastighetsköp och bygg- och entreprenadtvister.',
   'Familj och arv': 'Bodelning, vårdnad, testamente och arvskifte.',
   'Affärsjuridik': 'Avtal, bolagsfrågor och kommersiella tvister för företag.',
-  'Vårdgivare och tandvård': 'Återkrav från Försäkringskassan, tandvårdsstöd och tillsyn.',
+  'Vårdgivare och tandvård': 'Återkrav från Försäkringskassan, omprövning, överklaganden och avtal.',
 };
 
 export const AREAS: Area[] = [
-  { id: 'tvistemal', name: 'Tvistemål och civilrätt', group: 'Tvister och civilrätt', path: '/rattsomraden/tvistemal/' },
+  { id: 'tvistemal', name: 'Tvistemål och tvistelösning', group: 'Tvister', path: '/rattsomraden/tvistemal/' },
   { id: 'migrationsratt', name: 'Migrationsrätt', group: 'Migration och medborgarskap', path: '/rattsomraden/migrationsratt/' },
   { id: 'medborgarskap', name: 'Medborgarskap', group: 'Migration och medborgarskap', path: '/rattsomraden/medborgarskap/' },
   { id: 'hyresratt', name: 'Hyresrätt', group: 'Fastighet, hyra och entreprenad', path: '/rattsomraden/hyresratt/' },

@@ -1,27 +1,51 @@
 ---
-import { NAV } from '../data/nav';
 import { SITE } from '../data/site';
-const { current = '' } = Astro.props as { current?: string };
+type Lang = 'sv' | 'en' | 'ar';
+interface Props { lang?: Lang; current?: string; alternates?: Partial<Record<Lang, string>> }
+const { lang = 'sv', current = '', alternates = {} } = Astro.props;
+const NAV = [
+  { href: '/rattsomraden/', label: 'Rättsområden' },
+  { href: '/for-vardgivare/', label: 'För vårdgivare' },
+  { href: '/kunskap-och-nyheter/', label: 'Kunskap & nyheter' },
+  { href: '/om-kontra/', label: 'Om Kontra' },
+];
+const LANGS: { code: Lang; label: string; name: string }[] = [
+  { code: 'sv', label: 'SV', name: 'Svenska' },
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'ar', label: 'AR', name: 'العربية' },
+];
+// Språklänkar visas bara när sidan finns på språket. Övriga visas nedtonade och utan länk.
+const isActive = (href: string) => !!current && (current.startsWith(href) || (href === '/kunskap-och-nyheter/' && /^\/(nyheter-och-analys|juridisk-kunskap)\//.test(current)));
+const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : alternates[l.code] }));
 ---
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Kontra Law Firm, till startsidan">
-      <img src={SITE.logo} alt="Kontra Law Firm" width="132" height="45" />
+<header class="hd">
+  <div class="wrap hd-bar">
+    <a class="hd-logo" href="/" aria-label={`${SITE.name}, startsida`}>
+      <img src="/brand/official/kontra-logo-horisontell.svg" alt={SITE.name} width="806" height="204" />
     </a>
-    <nav aria-label="Huvudmeny">
-      <ul class="menu">
-        {NAV.map((item) => (
-          <li class:list={[{ 'has-sub': item.children }]}>
-            <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-            {item.children && (
-              <ul class="sub">
-                {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
+    <nav class="hd-nav" aria-label="Huvudmeny">
+      <ul>{NAV.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
     </nav>
-    <a class="btn head-cta" href="/kontakt/">Kontakta oss</a>
+    <ul class="hd-lang" aria-label="Språk">
+      {langLinks.map((l) => <li>{l.code === lang
+        ? <span aria-current="true" lang={l.code} title={l.name}>{l.label}</span>
+        : l.href ? <a href={l.href} hreflang={l.code} lang={l.code} title={l.name}>{l.label}</a>
+        : <span aria-disabled="true" lang={l.code} title={`${l.name}: kommer`}>{l.label}</span>}</li>)}
+    </ul>
+    <a class="btn" href="/kontakt/" aria-current={current === '/kontakt/' ? 'page' : undefined}>Kontakt</a>
+    <details class="hd-menu">
+      <summary><span class="open">Meny</span><span class="close">Stäng</span></summary>
+      <div class="hd-panel">
+        <nav aria-label="Huvudmeny, mobil">
+          <ul>{[...NAV, { href: '/kontakt/', label: 'Kontakt' }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <ul class="hd-lang" aria-label="Språk">
+          {langLinks.map((l) => <li>{l.code === lang
+            ? <span aria-current="true" lang={l.code}>{l.label}</span>
+            : l.href ? <a href={l.href} hreflang={l.code} lang={l.code}>{l.label}</a>
+            : <span aria-disabled="true" lang={l.code}>{l.label}</span>}</li>)}
+        </ul>
+      </div>
+    </details>
   </div>
 </header>

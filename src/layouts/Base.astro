@@ -1,22 +1,18 @@
 ---
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/instrument-serif/latin-ext-400.css';
-import '@fontsource-variable/inter';
-import '../styles/global.css';
+// Gemensam layout för hela webbplatsen (designsystem v4, se DESIGN.md).
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/site.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { PREVIEW } from '../data/site';
-
+import { PREVIEW, STAGING } from '../data/site';
 type Props = import('../components/Seo.astro').Props & { current?: string };
 const props = Astro.props;
 const lang = props.lang ?? 'sv';
-const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 <!doctype html>
-<html lang={lang} dir={dir}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,19 +20,16 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <link rel="icon" href="/brand/official/09_Favicon_512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/brand/official/09_Favicon_512.png" />
-    <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter & analys" href="/nyheter-och-analys/rss.xml" />
+    <meta name="theme-color" content="#F8F7F4" />
     {/* Verifieringstaggar för Search Console och Bing Webmaster Tools läggs här när de finns. */}
-    {cfToken && !PREVIEW && (
-      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
-    )}
+    <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter & analys" href="/nyheter-och-analys/rss.xml" />
+    {cfToken && !PREVIEW && !STAGING && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
   </head>
   <body>
     <a class="skip" href="#main">Hoppa till innehållet</a>
-    {PREVIEW && <div class="preview-bar" role="note">Förhandsvisning. Innehållet är inte publicerat och indexeras inte. Exempelartiklar är märkta.</div>}
-    <Header current={props.current} />
-    <main id="main">
-      <slot />
-    </main>
+    {PREVIEW ? <p class="dev-note">Förhandsvisning med opublicerat innehåll. Exempelartiklar är märkta. Indexeras inte.</p> : STAGING && <p class="dev-note">Utvecklingsversion. Sidan indexeras inte av sökmotorer.</p>}
+    <Header lang={lang} current={props.current} alternates={props.alternates} />
+    <main id="main"><slot /></main>
     <Footer />
   </body>
 </html>

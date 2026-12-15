@@ -6,9 +6,13 @@ const guides = await getGuides('sv');
 ---
 <ListPage title="Juridisk kunskap – vägledningar och svar | Kontra Law Firm" h1="Juridisk kunskap"
   description="Vägledningar och svar på vanliga juridiska frågor enligt svensk rätt, från Kontra Law Firm."
-  lead="Beständiga vägledningar och svar på konkreta juridiska frågor enligt svensk rätt. Varje vägledning anger när den senast granskades."
-  path="/juridisk-kunskap/" crumbs={[{ name: 'Juridisk kunskap', path: '/juridisk-kunskap/' }]}>
-  {guides.length ? (
-    <ul class="list">{guides.map((g) => <li class="item"><NewsMeta entry={g} /><h2 style="font-size:1.25rem"><a href={guidePath(g)}>{g.data.question ?? g.data.title}</a></h2><p>{g.data.lead}</p></li>)}</ul>
-  ) : <p class="empty">Vägledningar publiceras här efter juridisk granskning.</p>}
+  lead="Vägledningar och svar på konkreta juridiska frågor enligt svensk rätt. Varje text anger när den senast granskades."
+  path="/juridisk-kunskap/" current="/kunskap-och-nyheter/" crumbs={[{ name: 'Juridisk kunskap', path: '/juridisk-kunskap/' }]}>
+  <section class="sec">
+    <div class="wrap">
+      {guides.length ? (
+        <ul class="entries entries--wide">{guides.map((g) => <li><article><NewsMeta entry={g} /><h2><a href={guidePath(g)}>{g.data.question ?? g.data.title}</a></h2><p class="ingress">{g.data.lead}</p></article></li>)}</ul>
+      ) : <p class="empty">Vägledningarna publiceras här när de har granskats juridiskt.</p>}
+    </div>
+  </section>
 </ListPage>

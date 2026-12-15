@@ -1,7 +1,7 @@
 # Kontra Law Firm – designsystem v4
 
 Gren: `design-v4`. Tidigare versioner sparade: `design-v3-arkiv` (v3), `design-v2-arkiv` (v2).
-Gäller just nu endast startsidan. Övriga sidor använder fortfarande `Base.astro`/`global.css` och flyttas över först när startsidan är godkänd på desktop och mobil.
+Gäller hela webbplatsen sedan 2026-12-15 (layout `src/layouts/Base.astro`, stilar `src/styles/site.css`). Återställningspunkt före helomarbetningen: grenen `arkiv-fore-helomarbetning`.
 
 ## 1. Varför v3 såg AI-genererad ut (granskat i webbläsare)
 - Jättestor, tunn grotesk med punkt efter varje ord ("Rådgivning. Företrädande. Tvistelösning.") – ett vanligt minimalist-mallgrepp.
@@ -59,11 +59,12 @@ Ingen marinblå, inga gradienter, inga transparenta glasytor.
 - **Bilder:** inga i denna version. Bättre utan bilder än med generiska. Om licensierade fotografier tas fram: rakkantade, fullbredd eller sex kolumner, inga filter.
 - **Logotyp:** officiella filer i `public/brand/official/`, oförändrade. Horisontell logga i headern (40 px hög, 28 px mobil), ordmärket i sidfoten. Logotypen läggs bara på ljus bakgrund eftersom det inte finns någon godkänd ljus variant. Den speglas aldrig i RTL.
 
-## 7. Header och hero – två koncept
+## 7. Header och hero – tre riktningar
 - **A. Vinrött fält** (vald). Ljus header med loggan till vänster, menyn till höger. Under den ett fullbrett, rakkantat vinrött fält som fyller första skärmen: stor rubrik högst upp, ingress och knapp längst ned.
 - **B. Centrerad textyta.** Allt ljust. Meny till vänster, logga centrerad, språk och kontakt till höger. Rubrik, ingress och knapp centrerade mitt på skärmen.
+- **C. Index.** Ljus första skärm med rubrik och ingress till vänster och de tio rättsområdena som en lista till höger. Mycket funktionellt, men dubblerar sektion 2 och saknar varumärkesfärg. Skärmbilder: `granskning/v4/`.
 
-**Varför A:** B är korrekt men ser ut som tusen andra minimalistiska sajter, Legora-klonen inräknad; identiteten bärs bara av loggan. A gör varumärkets vinröda till den första upplevelsen, utan dekor: ingen symbol, inget kort, ingen gradient. Kompositionen (rubrik upptill, ingress nedtill) ger spänning utan extra element och fungerar likadant i RTL. Risken med A är att en stor färgyta kan kännas tung; den hålls därför till första skärmen och följs direkt av ljusa sektioner.
+**Varför A:** C är tydlig men ger samma innehåll två gånger och känns som en katalog. B är korrekt men ser ut som tusen andra minimalistiska sajter, Legora-klonen inräknad; identiteten bärs bara av loggan. A gör varumärkets vinröda till den första upplevelsen, utan dekor: ingen symbol, inget kort, ingen gradient. Kompositionen (rubrik upptill, ingress nedtill) ger spänning utan extra element och fungerar likadant i RTL. Risken med A är att en stor färgyta kan kännas tung; den hålls därför till första skärmen och följs direkt av ljusa sektioner.
 
 ## 8. Startsidans sektioner
 1. Hero. 2. Rättsområden (10 länkar). 3. För vårdgivare (ljus varumärkesyta, återkrav prioriterat, länk till landningssidan om återkrav). 4. Nyheter & analys (visar bara publicerade, verkliga artiklar; i dag ett kort besked om att analyser publiceras efter granskning). 5. Kontakt (klickbart telefonnummer och e-post, inget formulär).
@@ -73,3 +74,10 @@ Ingen marinblå, inga gradienter, inga transparenta glasytor.
 - Fullmakt för nedladdning: förberedd i `src/data/downloads.ts`. Visas först när en juridiskt godkänd fil läggs i `public/dokument/`.
 - Engelska och arabiska: språkväljaren visar EN/AR nedtonade tills sidorna finns och är granskade.
 - Kontaktformulär: används inte. Kräver säker lösning innan det övervägs.
+
+## 10. Undersidor
+- Alla undersidor använder samma byggstenar: `PageHead` (brödsmulor, H1, ingress), sektioner med rubrik i kolumn 1–4 och innehåll i kolumn 6–12, radlistor (`.rows`, `.entries`) och `ContactBlock` längst ned.
+- Rättsområden visas som en lista med område och målgrupp, utan kort och utan gruppindelning.
+- Artiklar: brödtext i kolumn 1–7 (max 40 em), faktaruta i kolumn 9–12 (avgörande, lagstiftningsläge, publicering, rättskällor, relaterat).
+- Exempelartiklar markeras "Exempel, ej publicerad" och byggs bara i förhandsvisningen, aldrig i den publicerade versionen.
+- Texterna är omskrivna för att låta som en erfaren jurist: korta meningar, inga slogans, inga löften om utfall. Brottmål nämns inte.

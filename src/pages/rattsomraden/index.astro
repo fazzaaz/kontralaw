@@ -1,18 +1,21 @@
 ---
 import ListPage from '../../components/ListPage.astro';
-import { AREAS, GROUPS, GROUP_INTRO } from '../../data/areas';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { AREAS } from '../../data/areas';
+import { SERVICES } from '../../data/services';
+const areas = AREAS.filter((a) => a.path.startsWith('/rattsomraden/'));
 ---
 <ListPage title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
-  description="Kontra Law Firm biträder inom tvistemål, migrationsrätt, medborgarskap, hyres- och fastighetsrätt, entreprenadrätt, familje- och arvsrätt, affärsjuridik och vårdgivarjuridik."
-  lead="Vi arbetar med svensk rätt inom följande områden. Brottmål ingår inte i vår verksamhet."
+  description="Kontra Law Firm biträder inom tvistemål, migrationsrätt, medborgarskap, hyres- och fastighetsrätt, entreprenadrätt, familje- och arvsrätt, affärsjuridik och juridik för vårdgivare."
+  lead="Vi ger råd, förhandlar och för talan i domstol och hos myndigheter. Välj ett område för att läsa mer om hur vi kan hjälpa till."
   path="/rattsomraden/" crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }]}>
-  <div class="bento">
-    {GROUPS.map((g, i) => (
-      <article class={i === 5 ? 'tile full dark' : i === 0 ? 'tile wide sand' : i === 1 ? 'tile wide' : 'tile'}>
-        <h2 style="font-size:clamp(1.5rem,2.2vw,1.9rem)">{g}</h2>
-        <p>{GROUP_INTRO[g]}</p>
-        <ul>{AREAS.filter((a) => a.group === g).map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul>
-      </article>
-    ))}
-  </div>
+  <section class="sec" aria-label="Rättsområden">
+    <div class="wrap">
+      <ul class="areas areas--one areas--desc">
+        {areas.map((a) => <li><a href={a.path}><span>{a.name}</span><span class="d">{SERVICES[a.id].audience}</span></a></li>)}
+        <li><a href="/for-vardgivare/"><span>Juridik för vårdgivare</span><span class="d">För tandläkare och tandvårdskliniker: återkrav, omprövning, avtal och bolagsfrågor</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <ContactBlock />
 </ListPage>

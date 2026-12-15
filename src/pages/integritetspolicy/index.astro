@@ -1,12 +1,6 @@
 ---
 // Platshållare. Integritetspolicyn ska skrivas och godkännas av byrån innan lansering.
-import Layout from '../../layouts/Site.astro';
+import ListPage from '../../components/ListPage.astro';
 ---
-<Layout title="Integritetspolicy – Kontra Law Firm" description="Kontra Law Firms integritetspolicy." path="/integritetspolicy/" noindex>
-  <section class="sec">
-    <div class="wrap grid">
-      <div class="sec-head"><h1 style="font-size:var(--t-h2);line-height:1.04">Integritetspolicy</h1></div>
-      <div class="sec-body"><p>Integritetspolicyn publiceras innan webbplatsen lanseras.</p></div>
-    </div>
-  </section>
-</Layout>
+<ListPage title="Integritetspolicy – Kontra Law Firm" h1="Integritetspolicy" description="Kontra Law Firms integritetspolicy." path="/integritetspolicy/" noindex
+  lead="Integritetspolicyn publiceras innan webbplatsen lanseras." crumbs={[{ name: 'Integritetspolicy', path: '/integritetspolicy/' }]} />

@@ -2,6 +2,7 @@
 // Gemensam artikelmall för Nyheter & analys och Juridisk kunskap.
 import Base from './Base.astro';
 import NewsMeta from '../components/NewsMeta.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 import { SITE, PREVIEW } from '../data/site';
 import { areaById } from '../data/areas';
 import { STAGE_LABEL, STATUS_LABEL, formatDate, isoDate, newsPath, guidePath, type News, type Guide } from '../lib/content';
@@ -47,31 +48,30 @@ const jsonLd = graph(
 );
 ---
 <Base {title} description={d.description} {path} lang={d.lang} {alternates} ogType="article" {jsonLd}
-  published={isoDate(d.published)} modified={isoDate(d.updated ?? d.published)} current={section.path}>
-  <article class="article">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Brödsmulor">
-        <ol><li><a href="/">Start</a></li><li><a href={section.path}>{section.name}</a></li><li aria-current="page">{d.title}</li></ol>
-      </nav>
-      <header class="art-head">
+  published={isoDate(d.published)} modified={isoDate(d.updated ?? d.published)} current="/kunskap-och-nyheter/">
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Brödsmulor">
+          <ol><li><a href="/">Start</a></li><li><a href={section.path}>{section.name}</a></li><li><span aria-current="page">{d.title}</span></li></ol>
+        </nav>
         <NewsMeta entry={entry} />
         <h1>{d.title}</h1>
         <p class="lead">{d.lead}</p>
-      </header>
-      <div class="art-grid">
-        <div>
+      </div>
+    </header>
+    <div class="sec art">
+      <div class="wrap grid">
+        <div class="art-main">
           {PREVIEW && d.status !== 'publicerad' && <p class="notice">Status: {STATUS_LABEL[d.status]}. Sidan är inte publicerad{d.example ? ' och innehåller exempeltext' : ''}.</p>}
           {stage && !stage.inForce && <p class="notice" role="note"><strong>{stage.label}.</strong> {stage.note}</p>}
           {d.shortAnswer && (
             <section class="answer" aria-labelledby="kort-svar"><h2 id="kort-svar">Kort svar</h2><p>{d.shortAnswer}</p></section>
           )}
           <div class="prose"><slot /></div>
-          <section class="answer" style="margin-top:48px" aria-labelledby="kontakt">
-            <h2 id="kontakt">Behöver du hjälp i en liknande fråga?</h2>
-            <p>Kontakta {SITE.name} på <a href={`tel:${SITE.phoneE164}`} class="nowrap" data-track="phone">{SITE.phoneDisplay}</a> eller <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>. Informationen i artikeln är allmän och ersätter inte rådgivning i ett enskilt ärende.</p>
-          </section>
+          <p class="art-disclaimer">Artikeln är allmän information och ersätter inte rådgivning i ett enskilt ärende.</p>
         </div>
-        <aside class="side" aria-label="Fakta om artikeln">
+        <aside class="art-side" aria-label="Fakta om artikeln">
           {d.type === 'rattsfallsanalys' && (
             <section><h2>Avgörandet</h2><dl>
               <dt>Domstol</dt><dd>{d.court ?? 'Anges vid publicering'}</dd>
@@ -86,23 +86,24 @@ const jsonLd = graph(
               <dt>Ikraftträdande</dt><dd>{d.entryIntoForce ? formatDate(d.entryIntoForce) : 'Inte bestämt'}</dd>
             </dl></section>
           )}
-          <section><h2>Publiceringshistorik</h2><dl>
+          <section><h2>Publicering</h2><dl>
             <dt>Publicerad</dt><dd>{d.published ? <time datetime={isoDate(d.published)}>{formatDate(d.published)}</time> : 'Ej publicerad'}</dd>
             {d.updated && <><dt>Uppdaterad</dt><dd><time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></dd></>}
-            {d.legalReview && <><dt>Granskad</dt><dd><time datetime={isoDate(d.legalReview)}>{formatDate(d.legalReview)}</time></dd></>}
+            {d.legalReview && <><dt>Senast granskad</dt><dd><time datetime={isoDate(d.legalReview)}>{formatDate(d.legalReview)}</time></dd></>}
             <dt>Av</dt><dd>{SITE.name}</dd>
           </dl></section>
-          <section class="sources"><h2>Primära rättskällor</h2>
-            {d.sources.length ? <ul>{d.sources.map((s: any) => <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}<br /><span class="muted">{s.issuer}</span></li>)}</ul> : <p class="muted">Anges vid publicering.</p>}
+          <section><h2>Rättskällor</h2>
+            {d.sources.length ? <ul>{d.sources.map((s: any) => <li>{s.url ? <a class="tl" href={s.url} rel="noopener">{s.title}</a> : s.title}<br /><span class="muted">{s.issuer}</span></li>)}</ul> : <p class="muted">Anges vid publicering.</p>}
           </section>
           {d.relatedServices.length > 0 && (
-            <section><h2>Relaterade tjänster</h2><ul>{d.relatedServices.map((id: string) => { const a = areaById(id); return a && <li><a href={a.path}>{a.name}</a></li>; })}</ul></section>
+            <section><h2>Relaterade rättsområden</h2><ul>{d.relatedServices.map((id: string) => { const a = areaById(id); return a && <li><a class="tl" href={a.path}>{a.name}</a></li>; })}</ul></section>
           )}
           {related.length > 0 && (
-            <section><h2>Relaterade artiklar</h2><ul>{related.map((r) => <li><a href={r.collection === 'nyheter' ? newsPath(r as News) : guidePath(r as Guide)}>{r.data.title}</a></li>)}</ul></section>
+            <section><h2>Läs också</h2><ul>{related.map((r) => <li><a class="tl" href={r.collection === 'nyheter' ? newsPath(r as News) : guidePath(r as Guide)}>{r.data.title}</a></li>)}</ul></section>
           )}
         </aside>
       </div>
     </div>
   </article>
+  <ContactBlock heading="Frågor i ett liknande ärende?" />
 </Base>

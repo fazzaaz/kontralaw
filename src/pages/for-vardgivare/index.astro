@@ -1,16 +1,34 @@
 ---
 import ServicePage from '../../components/ServicePage.astro';
+import { FULLMAKT } from '../../data/downloads';
 ---
-<ServicePage title="Jurist för vårdgivare och tandläkare – Stockholm | Kontra Law Firm" h1="För vårdgivare"
-  description="Kontra Law Firm biträder vårdgivare och tandvårdskliniker i frågor om ersättning, återkrav från Försäkringskassan, tillsyn och avtal."
-  path="/for-vardgivare/" serviceName="Vårdgivarjuridik"
-  lead="Vårdgivare verkar under särskilda regler om ersättning, tillsyn och dokumentation. Vi biträder tandvårdskliniker och andra vårdgivare när myndigheter granskar verksamheten, när ersättning krävs tillbaka och i verksamhetens avtal."
-  help={['Återkrav från Försäkringskassan inom tandvården', 'Frågor om statligt tandvårdsstöd', 'Tillsynsärenden hos Inspektionen för vård och omsorg (IVO)', 'Lokalhyresavtal och andra kommersiella avtal för kliniker']}
-  audience="Tandläkare, tandvårdskliniker och andra vårdgivare"
+<ServicePage title="Jurist för vårdgivare och tandläkare – Stockholm | Kontra Law Firm" h1="Juridik för vårdgivare och tandläkare."
+  description="Kontra Law Firm biträder vårdgivare och tandvårdskliniker vid återkrav från Försäkringskassan, omprövning och överklaganden, avtal, bolagsfrågor, personalfrågor och tvister."
+  path="/for-vardgivare/" serviceName="Juridik för vårdgivare" helpHeading="Vi biträder även med"
+  lead="Vi bistår vårdgivare och tandvårdskliniker med juridisk rådgivning och företrädande i frågor som rör återkrav, avtal, bolagsstruktur, personal och tvister."
+  help={['Fullmakt och juridiskt företrädande', 'Upprättande och granskning av avtal', 'Bolagsupplägg', 'Personalfrågor', 'Löpande juridisk rådgivning', 'Företrädande vid tvist']}
+  audience="För tandläkare, tandvårdskliniker och andra vårdgivare"
   areaIds={['vardgivarjuridik', 'tandvardsjuridik', 'aterkrav-tandvard']}
   crumbs={[{ name: 'För vårdgivare', path: '/for-vardgivare/' }]}>
-  <ul class="plain" style="margin-top:24px">
-    <li><strong><a href="/for-vardgivare/aterkrav/">Återkrav från Försäkringskassan</a></strong><span>Granskning av beslut, omprövning och överklagande.</span></li>
-    <li><strong><a href="/for-vardgivare/tandvard/">Tandvårdsjuridik</a></strong><span>Statligt tandvårdsstöd och ersättningsfrågor.</span></li>
-  </ul>
+  <section slot="before" class="sec care" aria-labelledby="h-prio">
+    <div class="wrap grid">
+      <div class="sec-head">
+        <h2 id="h-prio">Återkrav, omprövning och överklaganden</h2>
+      </div>
+      <div class="sec-body prose">
+        <p>När Försäkringskassan kräver tillbaka tandvårdsersättning är det ofta stora belopp och korta frister. Vi går igenom beslutet och underlaget, bedömer om kravet håller och begär omprövning. Står Försäkringskassan fast vid beslutet företräder vi kliniken vid överklagande till förvaltningsrätten.</p>
+        <p><a class="tl" href="/for-vardgivare/aterkrav/">Läs mer om återkrav inom tandvården</a></p>
+        {FULLMAKT && <p><a class="tl" href={FULLMAKT.href} download>{FULLMAKT.label}</a> ({FULLMAKT.size})</p>}
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h-long">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-long">En jurist som känner verksamheten</h2></div>
+      <div class="sec-body prose">
+        <p>Många frågor i en klinik hänger ihop: avtalet med en ny tandläkare, bolagsformen, lokalhyran och dokumentationen inför en granskning. Därför arbetar vi gärna långsiktigt med de kliniker vi företräder, så att råden bygger på kunskap om just er verksamhet.</p>
+        <p><a class="tl" href="/for-vardgivare/tandvard/">Tandvårdsjuridik</a></p>
+      </div>
+    </div>
+  </section>
 </ServicePage>

@@ -1,38 +1,42 @@
 ---
 import { SITE } from '../data/site';
-import { NAV } from '../data/nav';
-import { AREAS } from '../data/areas';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="wrap cols">
-    <div>
-      <img src={SITE.logo} alt="Kontra Law Firm" width="141" height="48" class="foot-logo" />
-      <address>
-        <span>{SITE.name}</span><br />
-        <span>
-          {SITE.address.careOf}, <span>{SITE.address.street}</span><br />
-          <span>{SITE.address.postalCode}</span> <span>{SITE.address.city}</span>
-        </span><br />
-        <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a><br />
-        <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a><br />
-        Org.nr {SITE.orgNumber}
-      </address>
+<footer class="ft">
+  <div class="wrap">
+    <div class="grid ft-grid">
+      <a class="ft-logo" href="/" aria-label={`${SITE.name}, startsida`}>
+        <img src="/brand/official/kontra-ordmarke.svg" alt={SITE.name} width="150" height="45" loading="lazy" />
+      </a>
+      <div class="ft-col">
+        <p class="h">Webbplats</p>
+        <ul>
+          <li><a href="/rattsomraden/">Rättsområden</a></li>
+          <li><a href="/for-vardgivare/">För vårdgivare</a></li>
+          <li><a href="/kunskap-och-nyheter/">Kunskap &amp; nyheter</a></li>
+          <li><a href="/om-kontra/">Om Kontra</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <p class="h">Kontakt</p>
+        <ul>
+          <li><a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <p class="h">Adress</p>
+        <p>{SITE.name}<br />{SITE.address.careOf}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
+      </div>
+      <div class="ft-col">
+        <p class="h">Språk</p>
+        <ul><li><a href="/" lang="sv">Svenska</a></li><li><span class="off" lang="en" title="Kommer">English</span></li><li><span class="off" lang="ar" title="Kommer">العربية</span></li></ul>
+      </div>
     </div>
-    <nav aria-label="Sidfot">
-      <h2 class="foot-h">Webbplatsen</h2>
-      <ul>
-        {NAV.flatMap((n) => [n, ...(n.children ?? [])]).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-      </ul>
-    </nav>
-    <nav aria-label="Rättsområden">
-      <h2 class="foot-h">Rättsområden</h2>
-      <ul>
-        {AREAS.slice(0, 10).map((a) => <li><a href={a.path}>{a.name}</a></li>)}
-      </ul>
-    </nav>
-  </div>
-  <div class="wrap legal">
-    <p>© {year} {SITE.name}. Informationen på webbplatsen är allmän och utgör inte juridisk rådgivning i ett enskilt ärende.</p>
+    <div class="ft-bottom">
+      <span>© {year} {SITE.name} · Org.nr {SITE.orgNumber}</span>
+      <a href="/integritetspolicy/">Integritetspolicy</a>
+    </div>
   </div>
 </footer>
