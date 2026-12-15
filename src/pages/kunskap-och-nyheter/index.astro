@@ -1,7 +1,8 @@
 ---
 import ListPage from '../../components/ListPage.astro';
+import { PHOTOS } from '../../data/photos';
 ---
-<ListPage title="Aktuellt – nyheter, juridiska analyser och vägledningar | Kontra Law Firm" h1="Aktuellt" description="Nyheter och juridiska analyser om nya rättsfall, lagändringar och lagförslag samt juridiska vägledningar från Kontra Law Firm."
+<ListPage photo={PHOTOS.news} title="Aktuellt – nyheter, juridiska analyser och vägledningar | Kontra Law Firm" h1="Aktuellt" description="Nyheter och juridiska analyser om nya rättsfall, lagändringar och lagförslag samt juridiska vägledningar från Kontra Law Firm."
   path="/kunskap-och-nyheter/" crumbs={[{ name: 'Aktuellt', path: '/kunskap-och-nyheter/' }]}>
   <section class="sec">
     <div class="wrap grid">

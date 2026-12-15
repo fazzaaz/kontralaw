@@ -9,6 +9,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirect
 for (const file of walk('dist')) {
   if (!/\.(html|css)$/.test(file)) continue;
   let t = readFileSync(file, 'utf8');
+  t = t.replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|, )\/(?!\/)/g, `$1${base}/`)}"`);
   t = t.replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`).replace(/url\(\/_astro\//g, `url(${base}/_astro/`);
   writeFileSync(file, t);
 }

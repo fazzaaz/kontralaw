@@ -1,8 +1,9 @@
 ---
 import ListPage from '../../components/ListPage.astro';
+import { PHOTOS } from '../../data/photos';
 import { SITE, whatsappHref } from '../../data/site';
 ---
-<ListPage pageType="ContactPage" title="Kontakt – Kontra Law Firm, juristbyrå i Stockholm" h1="Kontakt"
+<ListPage photo={PHOTOS.contact} pageType="ContactPage" title="Kontakt – Kontra Law Firm, juristbyrå i Stockholm" h1="Kontakt"
   description="Kontakta Kontra Law Firm i Stockholm per telefon 073-521 52 66, e-post info@kontralaw.com eller WhatsApp. c/o Places, Fridhemsgatan 45, 112 46 Stockholm."
   lead="Du är välkommen att kontakta oss per telefon, e-post eller WhatsApp."
   path="/kontakt/" crumbs={[{ name: 'Kontakt', path: '/kontakt/' }]}>

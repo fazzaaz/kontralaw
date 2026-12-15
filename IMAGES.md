@@ -1,12 +1,15 @@
 # Bildkällor och licenser
 
-Alla fotografier på webbplatsen är fria att använda enligt [Unsplash License](https://unsplash.com/license): kommersiell användning är tillåten och attribution krävs inte. Bilderna visas i gråskala och levereras från Unsplash bildserver i AVIF/WebP med responsiva storlekar (se `src/data/photos.ts`).
+Alla fotografier är valda av byrån och fria att använda enligt [Unsplash License](https://unsplash.com/license): kommersiell användning är tillåten och attribution krävs inte. Originalen är beskurna, omgjorda till gråskala och sparade som WebP i 480–2000 px bredd i `public/img/` (data i `src/data/photos.ts`).
 
-| Användning | Fotograf | Källa |
-|---|---|---|
-| Startsidans hero | Florian Schmid | https://unsplash.com/photos/white-concrete-wall-yDgg69ofPO8 |
-| Startsidans vårdgivarsektion | Rubén García | https://unsplash.com/photos/photography-of-white-concrete-stairs-R-wQExeiGrc |
-| Vårdgivarsidans sidhuvud | Luis de Leon | https://unsplash.com/photos/a-black-and-white-photo-of-concrete-blocks-ZRw1-O_RZ9g |
-| Om oss | Luca | https://unsplash.com/photos/a-tall-building-with-many-windows-aWx4re7N3zA |
+| Användning | Fil | Fotograf | Källa |
+|---|---|---|---|
+| Startsidans hero | hero-pelare | Margaret Giatras | https://unsplash.com/photos/eBc5uFv_9aw |
+| Startsidans vårdgivarsektion | vard-gang | Anthony Tyrrell | https://unsplash.com/photos/Bl-LiSJOnlY |
+| Vårdgivarsidans sidhuvud | vardgivare-rum | Nastuh Abootalebi (original i färg, visas i gråskala) | https://unsplash.com/photos/eHD8Y1Znfpk |
+| Om oss | om-mote | Charles Deluvio | https://unsplash.com/photos/Lks7vei-eAg |
+| Rättsområden | omraden-kolonner | Sebastian Schuster | https://unsplash.com/photos/iWcqIy4mllQ |
+| Kontakt | kontakt-overgang | Ryoji Iwata | https://unsplash.com/photos/wUZjnOv7t0g |
+| Aktuellt | aktuellt-golv | Haberdoedas | https://unsplash.com/photos/7XSmv0LDaSg |
 
-Regler: varje fotografi används på ett ställe. Inga domarklubbor, vågskålar, handskakningar, kostymklädda personer eller AI-genererade bilder. Bilder i artiklar anges i artikelns metadata (`image`) med fotograf och källa.
+Regler: varje fotografi används på ett ställe, alltid i svartvitt. Inga AI-genererade bilder. Bilder i artiklar anges i artikelns metadata (`image`) med fotograf och källa.

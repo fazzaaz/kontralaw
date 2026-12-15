@@ -1,11 +1,12 @@
 ---
 import ListPage from '../../components/ListPage.astro';
+import { PHOTOS } from '../../data/photos';
 import ContactBlock from '../../components/ContactBlock.astro';
 import { AREAS } from '../../data/areas';
 import { SERVICES } from '../../data/services';
 const areas = AREAS.filter((a) => a.path.startsWith('/rattsomraden/'));
 ---
-<ListPage title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
+<ListPage photo={PHOTOS.areas} title="Rättsområden – juristbyrå i Stockholm | Kontra Law Firm" h1="Rättsområden"
   description="Kontra Law Firm arbetar med tvistemål, migrationsrätt, medborgarskap, hyresrätt, kommersiell hyresrätt, fastighetsrätt, entreprenadrätt, familjerätt, arvsrätt, affärsjuridik och juridik för vårdgivare."
   path="/rattsomraden/" crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }]}>
   <section class="sec" aria-label="Rättsområden">
