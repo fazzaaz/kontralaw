@@ -277,6 +277,7 @@ p { text-wrap: pretty; }
 .ft-k { display: block; width: 34px; }
 .ft-k img { width: 34px; height: auto; }
 .ft-tag { margin-top: 16px; color: var(--muted); }
+.ft-est { margin-top: 8px; color: var(--muted); font-size: 13px; letter-spacing: .04em; }
 .ft-col { grid-column: span 2; }
 .ft-col--w { grid-column: span 3; }
 .ft-col li + li { margin-top: 6px; }

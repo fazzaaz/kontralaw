@@ -4,6 +4,7 @@ export const SITE = {
   name: 'Kontra Law Firm',
   shortName: 'Kontra',
   orgNumber: '556864-4974',
+  founded: 2011,
   phoneDisplay: '073-521 52 66',
   phoneE164: '+46735215266',
   email: 'info@kontralaw.com',

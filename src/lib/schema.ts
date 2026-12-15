@@ -10,6 +10,7 @@ export function organization() {
     '@id': ORG_ID,
     name: SITE.name,
     alternateName: SITE.shortName,
+    foundingDate: String(SITE.founded),
     url: `${SITE.url}/`,
     logo: { '@type': 'ImageObject', url: `${SITE.url}${SITE.logoPng}` },
     image: `${SITE.url}${SITE.logoPng}`,
