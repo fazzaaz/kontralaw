@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Base.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import Photo from '../components/Photo.astro';
+import { PHOTOS } from '../data/photos';
 import { SITE, whatsappHref } from '../data/site';
 import { AREAS, areaById } from '../data/areas';
-import { getNews, newsPath, formatDate, isoDate } from '../lib/content';
+import { getNews, newsPath, formatDate, isoDate, TYPE_LABEL } from '../lib/content';
 import { graph, organization, website, webPage } from '../lib/schema';
 
 const title = 'Kontra Law Firm – juristbyrå i Stockholm';
@@ -18,39 +20,34 @@ const CARE = ['Återkrav från Försäkringskassan', 'Omprövning och överklaga
 ---
 <Layout {title} {description} path="/" alternates={{ sv: '/' }} {jsonLd} current="/">
   <section class="hero" aria-labelledby="h1">
-    <div class="hero-text">
-      <h1 id="h1">Juristbyrå i&nbsp;Stockholm</h1>
-      <div class="hero-foot">
-        <p>Kontra Law Firm hjälper privatpersoner, företag och vårdgivare med juridiska frågor. Vi ger råd, upprättar avtal och företräder våra klienter i förhandlingar, hos myndigheter och i domstol.</p>
-        <div class="hero-actions">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="h1">Juristbyrå i&nbsp;Stockholm</h1>
+        <p class="hero-lead">Kontra Law Firm hjälper privatpersoner, företag och vårdgivare med juridiska frågor. Vi ger råd, upprättar avtal och företräder våra klienter i förhandlingar, hos myndigheter och i domstol.</p>
+        <div class="actions">
           <a class="btn" href="/kontakt/">Kontakta oss</a>
           <a class="btn btn--line" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
         </div>
       </div>
-    </div>
-    <div class="hero-field" aria-hidden="true">
-      <img src="/brand/official/kontra-k-symbol.svg" alt="" width="136" height="123" />
+      <Photo class="hero-photo" photo={PHOTOS.hero} ar="5:4" sizes="(max-width: 960px) 100vw, 56vw" eager />
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-areas">
+  <section class="sec sec--areas" aria-labelledby="h-areas">
     <div class="wrap grid">
       <div class="sec-head"><h2 id="h-areas">Våra rättsområden</h2></div>
-      <div class="sec-body">
-        <ul class="areas">{areas.map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul>
-      </div>
+      <ul class="sec-body index">{areas.map((a) => <li><a href={a.path}><span>{a.name}</span><span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
     </div>
   </section>
 
-  <section class="care sec" aria-labelledby="h-care">
-    <div class="wrap grid">
-      <div class="sec-head">
+  <section class="care" aria-labelledby="h-care">
+    <div class="wrap grid care-grid">
+      <Photo class="care-photo" photo={PHOTOS.care} ar="4:5" sizes="(max-width: 960px) 100vw, 40vw" />
+      <div class="care-body">
         <h2 id="h-care">Juridik för tandläkare och vårdgivare</h2>
-      </div>
-      <div class="sec-body">
         <p class="care-intro">Vi bistår tandläkare, klinikägare och andra vårdgivare i juridiska frågor som rör verksamheten. Du kan anlita oss för ett enskilt ärende eller för löpande rådgivning.</p>
-        <ul class="rows rows--after">{CARE.map((o) => <li>{o}</li>)}</ul>
-        <p class="care-more"><a class="btn btn--white" href="/for-vardgivare/">Läs mer</a></p>
+        <ul class="rows">{CARE.map((o) => <li>{o}</li>)}</ul>
+        <div class="actions"><a class="btn" href="/for-vardgivare/">Läs mer</a></div>
       </div>
     </div>
   </section>
@@ -62,10 +59,10 @@ const CARE = ['Återkrav från Försäkringskassan', 'Omprövning och överklaga
           <div class="sec-head"><h2 id="h-news">Aktuellt</h2></div>
           <p class="sec-body news-intro">Vi följer rättsutvecklingen och skriver om nya rättsfall, lagändringar och andra juridiska frågor inom våra verksamhetsområden.</p>
         </div>
-        <ul class="news">
+        <ul class="entries entries--wide">
           {news.map((n) => (
             <li><article>
-              <p class="meta"><time datetime={isoDate(n.data.published)}>{formatDate(n.data.published)}</time><span>{areaById(n.data.areas[0])?.name}</span></p>
+              <p class="meta"><time datetime={isoDate(n.data.published)}>{formatDate(n.data.published)}</time><span>{TYPE_LABEL[n.data.type]}</span><span>{areaById(n.data.areas[0])?.name}</span></p>
               <h3><a href={newsPath(n)}>{n.data.title}</a></h3>
               <p class="ingress">{n.data.lead}</p>
             </article></li>

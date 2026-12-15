@@ -17,6 +17,7 @@ const LANGS: { code: Lang; label: string; name: string }[] = [
 ];
 // Språklänkar visas bara när sidan finns på språket. Övriga visas nedtonade och utan länk.
 const isActive = (href: string) => !!current && (current.startsWith(href) || (href === '/kunskap-och-nyheter/' && /^\/(nyheter-och-analys|juridisk-kunskap)\//.test(current)));
+const showLangs = Object.values(alternates).filter(Boolean).length > 1;
 const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : alternates[l.code] }));
 ---
 <header class="hd">
@@ -27,12 +28,12 @@ const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : 
     <nav class="hd-nav" aria-label="Huvudmeny">
       <ul>{NAV.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
     </nav>
-    <ul class="hd-lang" aria-label="Språk">
+    {showLangs && <ul class="hd-lang" aria-label="Språk">
       {langLinks.map((l) => <li>{l.code === lang
         ? <span aria-current="true" lang={l.code} title={l.name}>{l.label}</span>
         : l.href ? <a href={l.href} hreflang={l.code} lang={l.code} title={l.name}>{l.label}</a>
-        : <span aria-disabled="true" lang={l.code} title={`${l.name}: kommer`}>{l.label}</span>}</li>)}
-    </ul>
+        : null}</li>)}
+    </ul>}
     <details class="hd-menu">
       <summary><span class="open">Meny</span><span class="close">Stäng</span></summary>
       <div class="hd-panel">
@@ -40,12 +41,12 @@ const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : 
           <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
         <p class="hd-wa"><a href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></p>
-        <ul class="hd-lang" aria-label="Språk">
+        {showLangs && <ul class="hd-lang" aria-label="Språk">
           {langLinks.map((l) => <li>{l.code === lang
             ? <span aria-current="true" lang={l.code}>{l.label}</span>
             : l.href ? <a href={l.href} hreflang={l.code} lang={l.code}>{l.label}</a>
-            : <span aria-disabled="true" lang={l.code}>{l.label}</span>}</li>)}
-        </ul>
+            : null}</li>)}
+        </ul>}
       </div>
     </details>
   </div>

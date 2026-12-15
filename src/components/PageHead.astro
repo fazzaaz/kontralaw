@@ -1,15 +1,22 @@
 ---
-// Sidhuvud för undersidor: brödsmulor, H1 och ingress.
-interface Props { trail: { name: string; path: string }[]; h1: string; lead?: string }
-const { trail, h1, lead } = Astro.props;
+// Sidhuvud för undersidor: brödsmulor, H1, ingress och valfritt fotografi.
+import Photo from './Photo.astro';
+import type { Photo as P } from '../data/photos';
+interface Props { trail: { name: string; path: string }[]; h1: string; lead?: string; photo?: P }
+const { trail, h1, lead, photo } = Astro.props;
 ---
-<header class="page-head">
+<header class:list={['page-head', { 'page-head--photo': !!photo }]}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Brödsmulor">
-      <ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
-    </nav>
-    <h1>{h1}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+        <ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
+      </nav>
+  </div>
+  <div class="wrap page-head-grid">
+    <div class="page-head-text">
+      <h1>{h1}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {photo && <Photo class="page-head-photo" photo={photo} ar="4:3" sizes="(max-width: 960px) 100vw, 42vw" eager />}
   </div>
 </header>

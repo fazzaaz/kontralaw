@@ -2,6 +2,7 @@
 import ServicePage from '../../components/ServicePage.astro';
 import { FULLMAKT } from '../../data/downloads';
 import { whatsappHref } from '../../data/site';
+import { PHOTOS } from '../../data/photos';
 const sections = [
   { id: 'avtal', h2: 'Avtal', paras: ['Vi upprättar, granskar och förhandlar avtal som rör klinikens verksamhet.', 'Det kan exempelvis handla om:'], list: ['Anställningsavtal', 'Konsultavtal', 'Samarbetsavtal', 'Aktieägaravtal', 'Lokalhyresavtal', 'Leverantörsavtal'] },
   { id: 'bolag', h2: 'Bolags- och ägarfrågor', paras: ['Vi erbjuder juridisk rådgivning vid etablering och utveckling av verksamheten.', 'Vi bistår i frågor om bolagsstruktur, ägarförhållanden, förändringar i ägandet och avtal mellan delägare.'] },
@@ -12,13 +13,13 @@ const sections = [
 ---
 <ServicePage title="Jurist för tandläkare och vårdgivare – Stockholm | Kontra Law Firm" h1="Juridisk rådgivning för tandläkare och vårdgivare"
   description="Kontra Law Firm arbetar med juridiska frågor för privata vårdgivare, med särskild inriktning på tandläkare och tandvårdskliniker: återkrav, avtal, bolagsfrågor, arbetsrätt och tvister."
-  path="/for-vardgivare/" serviceName="Juridik för vårdgivare"
+  photo={PHOTOS.careHead} path="/for-vardgivare/" serviceName="Juridik för vårdgivare"
   lead="Vi arbetar med juridiska frågor som rör privata vårdgivare, med särskild inriktning på tandläkare och tandvårdskliniker."
   body={['Vi hjälper klinikägare med juridiska frågor i den dagliga verksamheten och företräder vårdgivare vid myndighetsärenden och tvister.', 'Du kan anlita oss i ett enskilt ärende eller för löpande rådgivning.']}
   {sections}
   areaIds={['vardgivarjuridik', 'tandvardsjuridik', 'aterkrav-tandvard']}
   crumbs={[{ name: 'Vårdgivare', path: '/for-vardgivare/' }]}>
-  <section slot="before" class="sec care" aria-labelledby="h-aterkrav">
+  <section slot="before" class="sec sec--dark" aria-labelledby="h-aterkrav">
     <div class="wrap grid">
       <div class="sec-head">
         <h2 id="h-aterkrav">Återkrav från Försäkringskassan</h2>

@@ -10,6 +10,7 @@ import { graph, organization, webPage, breadcrumbs, ORG_ID } from '../lib/schema
 
 export type Section = { id: string; h2: string; paras?: string[]; list?: string[]; after?: string[] };
 interface Props {
+  photo?: import('../data/photos').Photo;
   title: string; h1: string; description: string; path: string; lead: string; body?: string[];
   sections?: Section[]; areaIds: string[];
   crumbs: { name: string; path: string }[]; serviceName: string; current?: string;
@@ -26,12 +27,12 @@ const jsonLd = graph(
 );
 ---
 <Base title={p.title} description={p.description} path={p.path} alternates={{ sv: p.path }} {jsonLd} current={p.current ?? p.path}>
-  <PageHead {trail} h1={p.h1} lead={p.lead}>
+  <PageHead {trail} h1={p.h1} lead={p.lead} photo={p.photo}>
     {p.body?.map((t) => <p class="lead lead--more">{t}</p>)}
   </PageHead>
   <slot name="before" />
   {p.sections?.map((s) => (
-    <section class="sec" aria-labelledby={`h-${s.id}`}>
+    <section class="sec sec--compact" aria-labelledby={`h-${s.id}`}>
       <div class="wrap grid">
         <div class="sec-head"><h2 id={`h-${s.id}`}>{s.h2}</h2></div>
         <div class="sec-body">

@@ -6,10 +6,10 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="grid ft-grid">
       <div class="ft-logo">
-        <a href="/" aria-label={`${SITE.name}, startsida`}>
-          <img src="/brand/official/kontra-ordmarke.svg" alt={SITE.name} width="150" height="45" loading="lazy" />
+        <a class="ft-k" href="/" aria-label={`${SITE.name}, startsida`}>
+          <img src="/brand/official/kontra-k-symbol.svg" alt="" width="136" height="123" loading="lazy" />
         </a>
-        <p class="ft-tag">Juristbyrå i Stockholm</p>
+        <p class="ft-tag">{SITE.name}<br />Juristbyrå i Stockholm</p>
       </div>
       <nav class="ft-col" aria-label="Sidfot">
         <ul>
@@ -20,18 +20,15 @@ const year = new Date().getFullYear();
           <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
       </nav>
-      <div class="ft-col">
+      <div class="ft-col ft-col--w">
         <ul>
           <li><a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><a href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
         </ul>
       </div>
-      <div class="ft-col">
+      <div class="ft-col ft-col--w">
         <p>{SITE.name}<br />{SITE.address.careOf}, {SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}<br />Org.nr {SITE.orgNumber}</p>
-      </div>
-      <div class="ft-col">
-        <ul aria-label="Språk"><li><a href="/" lang="sv" aria-current="true">Svenska</a></li><li><span class="off" lang="en" title="Kommer">English</span></li><li><span class="off" lang="ar" title="Kommer">العربية</span></li></ul>
       </div>
     </div>
     <div class="ft-bottom">

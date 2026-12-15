@@ -1,0 +1,10 @@
+---
+import { photoSrc, type Photo } from '../data/photos';
+interface Props { photo: Photo; ar: string; sizes: string; eager?: boolean; class?: string }
+const { photo, ar, sizes, eager = false, class: cls } = Astro.props;
+const s = photoSrc(photo, ar);
+---
+<figure class:list={['photo', cls]}>
+  <img src={s.src} srcset={s.srcset} {sizes} width={s.width} height={s.height} alt={photo.alt}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+</figure>

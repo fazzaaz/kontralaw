@@ -32,6 +32,8 @@ const base = z.object({
   status,
   // Endast faktiska, granskade motsvarigheter på andra språk (styr hreflang).
   translations: z.object({ sv: z.string(), en: z.string(), ar: z.string() }).partial().default({}),
+  // Valfritt svartvitt fotografi (Unsplash-id, alt-text, fotograf, källa). Se IMAGES.md.
+  image: z.object({ id: z.string(), alt: z.string(), author: z.string(), page: z.string().url(), w: z.number().default(6000), h: z.number().default(4000) }).optional(),
   featured: z.boolean().default(false),
   example: z.boolean().default(false), // exempelinnehåll för förhandsvisningen, publiceras aldrig
 });

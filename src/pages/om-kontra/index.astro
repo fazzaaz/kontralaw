@@ -1,11 +1,12 @@
 ---
 import ListPage from '../../components/ListPage.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
+import { PHOTOS } from '../../data/photos';
 ---
 <ListPage pageType="AboutPage" title="Om oss – Kontra Law Firm, juristbyrå i Stockholm" h1="Om oss"
   description="Kontra Law Firm är en juristbyrå i Stockholm som arbetar med privatpersoner, företag och vårdgivare inom flera civilrättsliga och förvaltningsrättsliga områden."
   lead="Kontra Law Firm är en juristbyrå i Stockholm. Vi arbetar med privatpersoner, företag och vårdgivare inom flera civilrättsliga och förvaltningsrättsliga områden."
-  path="/om-kontra/" crumbs={[{ name: 'Om oss', path: '/om-kontra/' }]}>
+  photo={PHOTOS.about} path="/om-kontra/" crumbs={[{ name: 'Om oss', path: '/om-kontra/' }]}>
   <section class="sec" aria-labelledby="h-uppdrag">
     <div class="wrap grid">
       <div class="sec-head"><h2 id="h-uppdrag">Uppdrag</h2></div>

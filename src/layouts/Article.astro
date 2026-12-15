@@ -3,6 +3,7 @@
 import Base from './Base.astro';
 import NewsMeta from '../components/NewsMeta.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import Photo from '../components/Photo.astro';
 import { SITE, PREVIEW } from '../data/site';
 import { areaById } from '../data/areas';
 import { STAGE_LABEL, STATUS_LABEL, formatDate, isoDate, newsPath, guidePath, type News, type Guide } from '../lib/content';
@@ -60,6 +61,7 @@ const jsonLd = graph(
         <p class="lead">{d.lead}</p>
       </div>
     </header>
+    {d.image && <div class="wrap art-photo"><Photo photo={d.image} ar="16:9" sizes="(max-width: 1440px) 100vw, 1360px" eager /><p class="credit">Foto: {d.image.author} / Unsplash</p></div>}
     <div class="sec art">
       <div class="wrap grid">
         <div class="art-main">
