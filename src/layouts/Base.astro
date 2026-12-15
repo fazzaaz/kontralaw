@@ -1,6 +1,6 @@
 ---
 // Gemensam layout för hela webbplatsen (designsystem v4, se DESIGN.md).
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/instrument-sans';
 import '../styles/site.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
@@ -20,7 +20,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <link rel="icon" href="/brand/official/09_Favicon_512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/brand/official/09_Favicon_512.png" />
-    <meta name="theme-color" content="#F8F7F4" />
+    <meta name="theme-color" content="#FFFFFF" />
     {/* Verifieringstaggar för Search Console och Bing Webmaster Tools läggs här när de finns. */}
     <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter & analys" href="/nyheter-och-analys/rss.xml" />
     {cfToken && !PREVIEW && !STAGING && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}

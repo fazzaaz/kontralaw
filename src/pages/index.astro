@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Base.astro';
-import { SITE } from '../data/site';
+import { SITE, whatsappHref } from '../data/site';
 import { AREAS, areaById } from '../data/areas';
 import { FULLMAKT } from '../data/downloads';
 import { getNews, newsPath, formatDate, isoDate } from '../lib/content';
@@ -39,12 +39,15 @@ const OFFERS = [
 ---
 <Layout {title} {description} path="/" alternates={{ sv: '/' }} {jsonLd}>
   <section class="hero" aria-labelledby="h1">
-    <div class="wrap">
+    <div class="hero-text">
       <h1 id="h1">Juridisk rådgivning och företrädande.</h1>
       <div class="hero-foot">
         <p>Kontra Law Firm är en juristbyrå i Stockholm. Vi bistår privatpersoner, företag och vårdgivare med juridisk rådgivning, förhandlingar och rättsliga processer.</p>
-        <a class="btn btn--light" href="/kontakt/">Kontakta oss</a>
+        <a class="btn" href="/kontakt/">Kontakta oss</a>
       </div>
+    </div>
+    <div class="hero-field" aria-hidden="true">
+      <img src="/brand/official/kontra-k-symbol.svg" alt="" width="136" height="123" />
     </div>
   </section>
 
@@ -106,21 +109,22 @@ const OFFERS = [
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-contact">
+  <section class="sec sec--tint" aria-labelledby="h-contact">
     <div class="wrap grid">
       <div class="sec-head">
         <h2 id="h-contact">Kontakt</h2>
-        <p>Ring eller skriv kort vad saken gäller, så återkommer vi.</p>
+        <p>Ring, mejla eller skriv på WhatsApp och berätta kort vad saken gäller.</p>
       </div>
       <div class="contact-main">
         <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
         <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
+        <a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
       </div>
       <div class="contact-meta">
         <p>{SITE.name}<br />{SITE.address.careOf}, {SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
         <p>Org.nr {SITE.orgNumber}</p>
       </div>
-      <p class="contact-note">Skicka inte patientuppgifter, känsliga personuppgifter eller handlingar i ärendet med e-post innan vi har kommit överens om hur de ska överlämnas.</p>
+      <p class="contact-note">Skicka inte patientuppgifter, känsliga personuppgifter eller juridiska handlingar via e-post eller WhatsApp innan vi har kommit överens om hur de ska överlämnas.</p>
     </div>
   </section>
 </Layout>

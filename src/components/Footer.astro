@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, whatsappHref } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
@@ -23,6 +23,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></li>
         </ul>
       </div>
       <div class="ft-col">

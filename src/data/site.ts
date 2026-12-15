@@ -16,9 +16,23 @@ export const SITE = {
   },
   // Språk som byrån arbetar på. Bekräftas av Kontra före lansering.
   languages: ['sv', 'en', 'ar'],
-  logo: '/brand/kontra-law-firm.svg',
-  logoPng: '/brand/kontra-law-firm.png',
+  logo: '/brand/official/kontra-ordmarke.svg',
+  logoPng: '/brand/official/kontra-ordmarke.png',
+  // WhatsApp: vanlig direktlänk, ingen extern widget. Besökaren skickar själv meddelandet.
+  whatsapp: 'https://wa.me/46735215266',
 } as const;
+
+// Förifyllda, korta meddelanden. Inga personuppgifter skickas med länken.
+export const WHATSAPP_MESSAGE = {
+  sv: 'Hej! Jag skulle vilja ha hjälp med en juridisk fråga.',
+  en: 'Hello, I would like help with a legal matter.',
+  ar: 'مرحبًا، أرغب في الحصول على مساعدة في مسألة قانونية.',
+} as const;
+
+export const WHATSAPP_LABEL = { sv: 'Skriv på WhatsApp', en: 'Message us on WhatsApp', ar: 'راسلنا عبر واتساب' } as const;
+
+export const whatsappHref = (lang: keyof typeof WHATSAPP_MESSAGE = 'sv') =>
+  `${SITE.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE[lang])}`;
 
 export const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
 // Tillfällig adress (t.ex. github.io) innan kontralaw.com är kopplad: inte indexerbar.

@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, whatsappHref } from '../data/site';
 type Lang = 'sv' | 'en' | 'ar';
 interface Props { lang?: Lang; current?: string; alternates?: Partial<Record<Lang, string>> }
 const { lang = 'sv', current = '', alternates = {} } = Astro.props;
@@ -39,6 +39,7 @@ const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : 
         <nav aria-label="Huvudmeny, mobil">
           <ul>{[...NAV, { href: '/kontakt/', label: 'Kontakt' }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
+        <p class="hd-wa"><a href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></p>
         <ul class="hd-lang" aria-label="Språk">
           {langLinks.map((l) => <li>{l.code === lang
             ? <span aria-current="true" lang={l.code}>{l.label}</span>

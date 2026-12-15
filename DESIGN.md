@@ -20,21 +20,22 @@ Gäller hela webbplatsen sedan 2026-12-15 (layout `src/layouts/Base.astro`, stil
 - Mobil: samma ordning, rubriken 34 px, sidmarginal 15–16 px, sidfoten blir dragspel.
 Vi lånar principerna (en typsnittsfamilj, låg vikt, mycket luft, få element), inte deras SaaS-uttryck (produktbilder, 3D, karuseller, pillerknappar).
 
-## 3. Färger
-| Token | HEX | Användning | Motivering |
-|---|---|---|---|
-| `--paper` | #F8F7F4 | Bakgrund | Varm, nästan vit; mindre bländande än ren vit, nära Legoras #FAFAF9 men inte beige. |
-| `--ink` | #191614 | Text, linjer, knapp | Logotypens egen färg, så text och logga har exakt samma svärta. |
-| `--muted` | #69635C | Sekundär text | 5,6:1 mot paper (WCAG AA). |
-| `--rule` | #DCD8D1 | Radlinjer i listor | Syns men konkurrerar inte. |
-| `--wine` | #4C0E20 | Hero, hover, prioriterad rubrik | Varumärkets vinröda. Bär identiteten; används på en stor yta i stället för i många små detaljer. |
-| `--cream` | #F5EAE1 | Text på vinrött, vårdgivarsektionen | Varumärkets ljusa färg. 12:1 mot vinrött. |
-Ingen marinblå, inga gradienter, inga transparenta glasytor.
+## 3. Färger (ny palett 2026-12-15, ersätter den vinröda)
+| Token | HEX | Användning |
+|---|---|---|
+| `--paper` | #FFFFFF | Dominerande bakgrund |
+| `--paper-2` | #F3F5F9 | Sidhuvuden på undersidor, kontaktsektioner |
+| `--sky` | #DCE5F5 | Herofältet med K-symbolen |
+| `--blue` | #2447E8 | Knappar, länkar, linjen överst i listor, vårdgivarsektionen, WhatsApp-länken |
+| `--ink` | #17191F | Text |
+| `--muted` | #5B6170 | Sekundär text (6,3:1 mot vitt) |
+| `--rule` | #E3E7EE | Radlinjer |
+Vit text på #2447E8 har kontrast 6,3:1 (WCAG AA). Vinrött och den varma krämfärgen används inte längre.
 
 ## 4. Typografi
-- **Schibsted Grotesk** (variabel, SIL OFL, fontsource). Skandinavisk tidningsgrotesk: varmare och mer textnära än Inter, öppna former nära Legoras egen grotesk. Kontrasterar mot logotypens antikva utan att konkurrera.
-- **IBM Plex Sans Arabic** (OFL) för arabiska, samma låga kontrast och lugna rytm. Installerad, kopplas in när den arabiska versionen byggs.
-- En vikt, 400. Ingen kursiv, inga versaletiketter.
+- **Instrument Sans** (variabel, SIL OFL). Svalare och stramare än Schibsted Grotesk, med något smalare proportioner som gör stora rubriker täta och internationella. Vikt 400.
+- **IBM Plex Sans Arabic** (OFL) för arabiska.
+- Skalan i tabellen nedan är oförändrad.
 
 | Stil | Storlek | Radavstånd | Spärrning |
 |---|---|---|---|
@@ -43,7 +44,16 @@ Ingen marinblå, inga gradienter, inga transparenta glasytor.
 | H3 / listposter | clamp(22 → 28 px) | 1,2 | −1,2 % |
 | Ingress | clamp(18 → 21 px) | 1,5 | 0 |
 | Brödtext | 17 px | 1,55 | 0 |
-| Liten | 15 px | 1,45 | 0 |
+
+## 4b. Komposition
+- Startsidans hero är delad: vit textyta (7/12) och ett ljusblått fält (5/12) med den officiella K-symbolen och en smal blå kant i nederkant. På mobil blir fältet ett band under texten.
+- Vårdgivarsektionen är en hel blå yta med vit text, den enda stora färgytan efter herot.
+- Undersidornas sidhuvud ligger på #F3F5F9 och kontaktsektionerna likaså, så att sidorna får en tydlig början och ett tydligt slut.
+
+## 4c. WhatsApp
+- Vanlig direktlänk till https://wa.me/46735215266 med ett kort förifyllt meddelande (sv/en/ar i `src/data/site.ts`). Ingen widget, ingen popup, ingen grön knapp.
+- Formulering: "Skriv på WhatsApp". Finns i startsidans kontaktsektion, på kontaktsidan, i sidfoten, i mobilmenyn och i kontaktblocket på alla tjänstesidor, vårdgivarsidor och artiklar.
+- Bredvid står att känsliga uppgifter, patientuppgifter och juridiska handlingar inte ska skickas via e-post eller WhatsApp innan en överföringsmetod är överenskommen.
 
 ## 5. Grid, marginaler och rytm
 - 12 kolumner, max innehållsbredd 1360 px, gutter 24 px (16 px mobil).
