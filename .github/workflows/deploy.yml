@@ -30,8 +30,11 @@ jobs:
       - run: npm ci
       - name: Bygg
         env:
-          # Utan egen domän ligger sajten under /kontralaw/ och ska inte indexeras.
-          PUBLIC_STAGING: ${{ steps.pages.outputs.base_path != '' && '1' || '' }}
+          # Sajten indexeras inte förrän Kontra har beslutat om lansering.
+          # Noindex och robots Disallow gäller även på kontralaw.com tills repo-variabeln
+          # SITE_LAUNCHED sätts till 1 (Settings > Secrets and variables > Actions > Variables).
+          # Att koppla den egna domänen slår alltså inte på indexering av sig själv.
+          PUBLIC_STAGING: ${{ vars.SITE_LAUNCHED != '1' && '1' || '' }}
           PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
         run: npm run build
       - name: Anpassa länkar till undersökväg
