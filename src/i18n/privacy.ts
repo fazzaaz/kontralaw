@@ -14,7 +14,7 @@ export const PRIVACY: Record<Lang, [string, Block[]][]> = {
     ['Vilka får del av uppgifterna?', ['Vi lämnar bara ut uppgifter när det behövs. Mottagare kan vara domstolar, myndigheter, motparter och ombud i ärendet, samt leverantörer av IT, e-post och bokföring. Vi säljer aldrig personuppgifter.']],
     ['WhatsApp', ['Om du skriver till oss på WhatsApp behandlas dina uppgifter även av WhatsApp enligt deras egna villkor. Vill du inte använda WhatsApp kan du ringa eller skicka e-post.']],
     ['Webbplatsen', ['Webbplatsen använder inga kakor, ingen besöksstatistik och inga formulär. Den drivs hos GitHub, som registrerar besökares IP-adresser av säkerhetsskäl.']],
-    ['Behandlas uppgifter utanför EU?', ['GitHub och WhatsApp ingår i koncerner med säte i USA, så uppgifter kan behandlas där. När vi själva för över uppgifter till ett land utanför EU och EES ser vi till att det finns stöd för det i dataskyddsförordningen, till exempel ett beslut om adekvat skyddsnivå eller EU-kommissionens standardavtalsklausuler.']],
+    ['Behandlas uppgifter utanför EU?', ['Vår e-post hanteras av Google. Google, GitHub och WhatsApp ingår i koncerner med säte i USA, så uppgifter kan behandlas där. När vi själva för över uppgifter till ett land utanför EU och EES ser vi till att det finns stöd för det i dataskyddsförordningen, till exempel ett beslut om adekvat skyddsnivå eller EU-kommissionens standardavtalsklausuler.']],
     ['Hur länge sparar vi uppgifterna?', [{ list: [
       ['Förfrågningar som inte leder till uppdrag:', 'högst tolv månader.'],
       ['Ärendehandlingar:', 'tio år efter att uppdraget har avslutats, för att kunna hantera eventuella rättsliga anspråk.'],
@@ -37,7 +37,7 @@ export const PRIVACY: Record<Lang, [string, Block[]][]> = {
     ['Who receives the data?', ['We only share data when it is necessary. Recipients may be courts, public authorities, opposing parties and representatives in the matter, as well as providers of IT, email and accounting services. We never sell personal data.']],
     ['WhatsApp', ['If you write to us on WhatsApp, your data is also processed by WhatsApp under its own terms. If you prefer not to use WhatsApp, you can call or email us.']],
     ['The website', ['The website uses no cookies, no visitor statistics and no forms. It is hosted by GitHub, which logs visitors’ IP addresses for security purposes.']],
-    ['Is data processed outside the EU?', ['GitHub and WhatsApp belong to groups based in the United States, so data may be processed there. When we ourselves transfer data to a country outside the EU and the EEA, we make sure that the transfer is permitted under the GDPR, for example through an adequacy decision or the European Commission’s standard contractual clauses.']],
+    ['Is data processed outside the EU?', ['Our email is handled by Google. Google, GitHub and WhatsApp belong to groups based in the United States, so data may be processed there. When we ourselves transfer data to a country outside the EU and the EEA, we make sure that the transfer is permitted under the GDPR, for example through an adequacy decision or the European Commission’s standard contractual clauses.']],
     ['How long do we keep the data?', [{ list: [
       ['Enquiries that do not lead to an assignment:', 'no more than twelve months.'],
       ['Case documents:', 'ten years after the assignment has ended, so that we can deal with any legal claims.'],
@@ -60,7 +60,7 @@ export const PRIVACY: Record<Lang, [string, Block[]][]> = {
     ['من يطّلع على البيانات؟', ['لا نشارك البيانات إلا عند الضرورة. قد يكون المتلقون محاكم أو سلطات أو أطرافًا مقابلة وممثلين في القضية، وكذلك مزودي خدمات تقنية المعلومات والبريد الإلكتروني والمحاسبة. لا نبيع البيانات الشخصية أبدًا.']],
     ['واتساب', ['إذا كتبت إلينا عبر واتساب، فإن واتساب تعالج بياناتك أيضًا وفقًا لشروطها الخاصة. إذا كنت لا ترغب في استخدام واتساب، يمكنك الاتصال بنا هاتفيًا أو إرسال بريد إلكتروني.']],
     ['الموقع الإلكتروني', ['لا يستخدم الموقع ملفات تعريف الارتباط ولا إحصاءات الزوار ولا النماذج. يُستضاف الموقع لدى GitHub التي تسجل عناوين IP الخاصة بالزوار لأسباب أمنية.']],
-    ['هل تُعالج البيانات خارج الاتحاد الأوروبي؟', ['تنتمي GitHub وواتساب إلى مجموعتين مقرهما الولايات المتحدة، ولذلك قد تُعالج البيانات هناك. عندما ننقل نحن بيانات إلى بلد خارج الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية، نتأكد من وجود أساس لذلك في اللائحة العامة لحماية البيانات، مثل قرار بشأن كفاية مستوى الحماية أو البنود التعاقدية القياسية للمفوضية الأوروبية.']],
+    ['هل تُعالج البيانات خارج الاتحاد الأوروبي؟', ['تتولى Google تشغيل بريدنا الإلكتروني. تنتمي Google وGitHub وواتساب إلى مجموعات مقرها الولايات المتحدة، ولذلك قد تُعالج البيانات هناك. عندما ننقل نحن بيانات إلى بلد خارج الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية، نتأكد من وجود أساس لذلك في اللائحة العامة لحماية البيانات، مثل قرار بشأن كفاية مستوى الحماية أو البنود التعاقدية القياسية للمفوضية الأوروبية.']],
     ['كم من الوقت نحتفظ بالبيانات؟', [{ list: [
       ['الاستفسارات التي لا تؤدي إلى توكيل:', 'اثنا عشر شهرًا كحد أقصى.'],
       ['وثائق القضايا:', 'عشر سنوات بعد انتهاء المهمة، لكي نتمكن من التعامل مع أي مطالبات قانونية.'],
@@ -83,7 +83,7 @@ export const PRIVACY: Record<Lang, [string, Block[]][]> = {
     ['چه کسانی داده‌ها را دریافت می‌کنند؟', ['داده‌ها را فقط در صورت لزوم در اختیار دیگران می‌گذاریم. دریافت‌کنندگان ممکن است دادگاه‌ها، مراجع دولتی، طرف‌های مقابل و نمایندگان در پرونده و همچنین ارائه‌دهندگان خدمات فناوری اطلاعات، ایمیل و حسابداری باشند. ما هرگز داده‌های شخصی را نمی‌فروشیم.']],
     ['واتساپ', ['اگر در واتساپ به ما پیام دهید، واتساپ نیز داده‌های شما را طبق شرایط خود پردازش می‌کند. اگر نمی‌خواهید از واتساپ استفاده کنید، می‌توانید تلفن بزنید یا ایمیل بفرستید.']],
     ['وب‌سایت', ['این وب‌سایت از کوکی، آمار بازدید و فرم استفاده نمی‌کند. میزبان آن GitHub است که نشانی IP بازدیدکنندگان را به دلایل امنیتی ثبت می‌کند.']],
-    ['آیا داده‌ها خارج از اتحادیه اروپا پردازش می‌شوند؟', ['GitHub و واتساپ به گروه‌هایی تعلق دارند که مقر آن‌ها در ایالات متحده است، بنابراین ممکن است داده‌ها در آنجا پردازش شوند. هرگاه خود ما داده‌ها را به کشوری خارج از اتحادیه اروپا و منطقه اقتصادی اروپا منتقل کنیم، مطمئن می‌شویم که این کار بر پایه مقررات عمومی حفاظت از داده‌ها مجاز است، برای نمونه بر اساس تصمیم درباره کفایت سطح حفاظت یا شروط قراردادی استاندارد کمیسیون اروپا.']],
+    ['آیا داده‌ها خارج از اتحادیه اروپا پردازش می‌شوند؟', ['ایمیل ما را Google مدیریت می‌کند. Google، GitHub و واتساپ به گروه‌هایی تعلق دارند که مقر آن‌ها در ایالات متحده است، بنابراین ممکن است داده‌ها در آنجا پردازش شوند. هرگاه خود ما داده‌ها را به کشوری خارج از اتحادیه اروپا و منطقه اقتصادی اروپا منتقل کنیم، مطمئن می‌شویم که این کار بر پایه مقررات عمومی حفاظت از داده‌ها مجاز است، برای نمونه بر اساس تصمیم درباره کفایت سطح حفاظت یا شروط قراردادی استاندارد کمیسیون اروپا.']],
     ['داده‌ها را چه مدت نگه می‌داریم؟', [{ list: [
       ['پرسش‌هایی که به سپردن کار نمی‌انجامد:', 'حداکثر دوازده ماه.'],
       ['مدارک پرونده:', 'ده سال پس از پایان کار، تا بتوانیم به ادعاهای حقوقی احتمالی رسیدگی کنیم.'],
@@ -106,7 +106,7 @@ export const PRIVACY: Record<Lang, [string, Block[]][]> = {
     ['Кто получает данные?', ['Мы передаём данные, только когда это необходимо. Получателями могут быть суды, государственные органы, противоположные стороны и представители по делу, а также поставщики ИТ-услуг, электронной почты и бухгалтерских услуг. Мы никогда не продаём персональные данные.']],
     ['WhatsApp', ['Если вы пишете нам в WhatsApp, ваши данные обрабатывает и WhatsApp на собственных условиях. Если вы не хотите пользоваться WhatsApp, можно позвонить или написать по электронной почте.']],
     ['Сайт', ['Сайт не использует файлы cookie, статистику посещений и формы. Он размещён на GitHub, который регистрирует IP-адреса посетителей в целях безопасности.']],
-    ['Обрабатываются ли данные за пределами ЕС?', ['GitHub и WhatsApp входят в группы компаний с головными офисами в США, поэтому данные могут обрабатываться там. Когда мы сами передаём данные в страну за пределами ЕС и ЕЭЗ, мы следим за тем, чтобы для этого было основание в GDPR, например решение о достаточном уровне защиты или стандартные договорные условия Европейской комиссии.']],
+    ['Обрабатываются ли данные за пределами ЕС?', ['Нашу электронную почту обслуживает Google. Google, GitHub и WhatsApp входят в группы компаний с головными офисами в США, поэтому данные могут обрабатываться там. Когда мы сами передаём данные в страну за пределами ЕС и ЕЭЗ, мы следим за тем, чтобы для этого было основание в GDPR, например решение о достаточном уровне защиты или стандартные договорные условия Европейской комиссии.']],
     ['Как долго мы храним данные?', [{ list: [
       ['Обращения, которые не привели к поручению:', 'не более двенадцати месяцев.'],
       ['Материалы дел:', 'десять лет после завершения поручения, чтобы мы могли рассмотреть возможные правовые требования.'],
