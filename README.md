@@ -24,7 +24,8 @@ src/
   content.config.ts    Metadata och validering för artiklar
   data/site.ts         Företagsuppgifter (enda källan)
   data/areas.ts        Rättsområden
-  data/nav.ts          Huvudnavigation
+  i18n/                Texter på fem språk och alla webbadresser
+  views/               Sidornas innehåll, gemensamt för alla språk
   layouts/             Sidmall och artikelmall
   components/          Seo, sidhuvud, sidfot, redaktionella listor
   pages/               Sidor, RSS, robots.txt, llms.txt
@@ -32,6 +33,10 @@ public/brand/          Officiell logotyp (oförändrad)
 mallar/                Mallar för nya artiklar
 ```
 
-## Första designetappen
+## Kontroll
 
-Byggt: svensk startsida, Nyheter & analys (översikt, filtrering per rättsområde, arkiv, RSS, artikelmallar) och Juridisk kunskap. Länkar i huvudmenyn till rättsområden, För vårdgivare, Om Kontra och Kontakt pekar på sidor som byggs i nästa etapp.
+```sh
+npm run check && npm test && npm run build && npm run granska
+```
+
+Nyhetsflödet: [redaktion/README.md](redaktion/README.md). Webbplatsen driftsätts av GitHub Actions från standardgrenen och indexeras först när repo-variabeln `SITE_LAUNCHED` är `1`.

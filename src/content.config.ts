@@ -38,6 +38,15 @@ const base = z.object({
   example: z.boolean().default(false), // exempelinnehåll för förhandsvisningen, publiceras aldrig
 });
 
+// Inget publiceras utan datum, länkad rättskälla och datum för byråns godkännande. Bygget stoppas annars.
+type Kontroll = { status: string; example: boolean; published?: Date; legalReview?: Date; sources: { url?: string }[] };
+const kravForPublicering = (d: Kontroll, ctx: z.RefinementCtx) => {
+  if (d.status !== 'publicerad' || d.example) return;
+  if (!d.published) ctx.addIssue({ code: 'custom', message: 'Publicerad artikel saknar published' });
+  if (!d.legalReview) ctx.addIssue({ code: 'custom', message: 'Publicerad artikel saknar legalReview' });
+  if (!d.sources.some((s) => s.url)) ctx.addIssue({ code: 'custom', message: 'Publicerad artikel saknar länkad rättskälla' });
+};
+
 const nyheter = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/nyheter' }),
   schema: z.discriminatedUnion('type', [
@@ -56,7 +65,7 @@ const nyheter = defineCollection({
     base.extend({ type: z.literal('nyhet') }),
     base.extend({ type: z.literal('myndighetspraxis') }),
     base.extend({ type: z.literal('analys') }),
-  ]),
+  ]).superRefine(kravForPublicering),
 });
 
 const kunskap = defineCollection({
@@ -65,7 +74,7 @@ const kunskap = defineCollection({
     type: z.literal('vagledning').default('vagledning'),
     question: z.string().optional(), // den konkreta frågan som vägledningen besvarar (AEO)
     shortAnswer: z.string().optional(),
-  }),
+  }).superRefine(kravForPublicering),
 });
 
 // Landningssidor för konkreta juridiska frågor. Byggs bara när byrån har godkänt texten (status publicerad).

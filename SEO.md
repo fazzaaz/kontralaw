@@ -1,6 +1,6 @@
 # SEO, GEO, AEO och AI-sökning – Kontra Law Firm
 
-Senast uppdaterad: 2026-12-10. Status: arkitektur på plats, första designetappen (svensk startsida och förhandsvisning av Nyheter & analys).
+Senast uppdaterad: 2026-12-29. Status: hela sajten på fem språk. Indexering är avstängd tills lansering beslutas (`SITE_LAUNCHED=1`).
 
 Detta dokument beskriver hur webbplatsen är byggd för att kunna hittas via traditionella sökmotorer och AI-baserade söktjänster. Det bygger på respektive tjänsts officiella dokumentation (länkar nedan). Inga rankingfaktorer har hittats på, och ingen framtida synlighet garanteras.
 
@@ -19,13 +19,13 @@ Tjänster som avses: Google Search, AI Overviews, AI Mode, Gemini, Bing, Microso
 
 ## 2. Teknisk grund (implementerad)
 
-- **Statiskt genererad HTML** med Astro. Allt juridiskt innehåll, navigation och kontaktuppgifter finns i HTML utan JavaScript. Sajten skickar i dag ingen JavaScript alls till webbläsaren.
+- **Statiskt genererad HTML** med Astro. Allt juridiskt innehåll, navigation och kontaktuppgifter finns i HTML utan JavaScript. Bara två korta inbyggda skript finns (årtal och stängning av menyer).
 - **Semantisk HTML**: en `h1` per sida, `header`/`nav`/`main`/`article`/`aside`/`footer`, brödsmulor som `nav` + `ol`.
 - **Unika titlar och metabeskrivningar** per sida (`src/components/Seo.astro`). Artiklar kan ha egen `seoTitle`.
 - **Självrefererande canonical** på varje sida.
-- **hreflang**: skrivs endast när en artikel har faktiska, granskade språkversioner i `translations`. Inga mekaniska översättningar, inga hreflang-par till sidor som inte finns. `x-default` pekar på svenska.
-- **Arabiska**: layouten sätter `dir="rtl"` automatiskt för `lang: ar`.
-- **XML-sitemap** genereras automatiskt vid varje bygge (`@astrojs/sitemap`). Utkast byggs inte och hamnar därför aldrig i sitemapen.
+- **hreflang**: alla fasta sidor finns på sv, en, ar, fa och ru med ömsesidig hreflang och `x-default` till svenska. Adresserna styrs av `src/i18n/index.ts`. Artiklar får hreflang bara när en granskad översättning anges i `translations`.
+- **Arabiska och persiska**: `dir="rtl"`, spegelvänd layout, telefonnummer och e-post isolerade i rätt läsriktning. Logotypen speglas aldrig.
+- **XML-sitemap** byggs av de färdiga sidorna: bara indexerbara sidor, med samma hreflang som i HTML. Tomma översikter (Aktuellt innan första artikeln) har `noindex` och kommer med automatiskt när innehåll finns.
 - **robots.txt** genereras vid bygget (`src/pages/robots.txt.ts`), se avsnitt 4.
 - **Indexeringskontroll**: `meta robots` per sida; 404 och förhandsvisningsbyggen får `noindex`.
 - **Breadcrumbs** synligt och som `BreadcrumbList`.
@@ -47,9 +47,10 @@ Implementerat i `src/lib/schema.ts`. Endast typer som motsvarar synligt innehål
 | `BreadcrumbList` | Alla undersidor. |
 | `Article` | Rättsfallsanalyser, analyser och vägledningar. |
 | `NewsArticle` | Nyheter och lagstiftningsnyheter. |
-| `Service` | Läggs till på tjänstesidorna när de byggs. |
+| `Service` | Alla rättsområden, vårdgivarsidor och landningssidor. |
+| `FAQPage` | Kontaktsidan, på alla språk. |
 
-Författare och utgivare är alltid organisationen. Inga personer, omdömen, betyg, certifieringar eller meriter. `BlogPosting` används inte eftersom sektionen inte är en blogg. `FAQPage` används inte: Google visar sedan 2023 FAQ-utdrag i princip bara för myndigheter och vårdsajter, och frågor besvaras i stället av egna vägledningssidor.
+Författare och utgivare är alltid organisationen. Inga personer, omdömen, betyg, certifieringar eller meriter. `BlogPosting` används inte eftersom sektionen inte är en blogg. `FAQPage` finns på kontaktsidan, där samma frågor syns för besökaren. Google visar sedan 2023 FAQ-utdrag i princip bara för myndigheter och vårdsajter, så märkningen ger främst tydlighet, inte utökade sökträffar.
 
 ## 4. Sökrobotar: AI-sökning tillåten, AI-träning blockerad
 
@@ -101,11 +102,11 @@ Se `CONTENT.md` för detaljer. Kort:
 
 Företagsuppgifter (används identiskt överallt):
 
-Kontra Law Firm · Org.nr 556864-4974 · 073-521 52 66 · info@kontralaw.com · c/o Places, Fridhemsgatan 45, 112 46 Stockholm
+Kontra Law Firm · Org.nr 556864-4974 · 079 342 49 77 · info@kontralaw.com · c/o Places, Fridhemsgatan 45, 112 46 Stockholm
 
 - Google Business Profile och Bing Places: kontrollera först att verksamheten uppfyller behörighetskraven för en c/o-adress (kontor där kunder kan tas emot eller serviceområde). Använd exakt samma namn, adress och telefonnummer.
 - Inga lokala landningssidor för orter där Kontra saknar verksamhet.
-- Söksintentioner att täcka med riktiga sidor: juristbyrå Stockholm, jurist tvistemål Stockholm, jurist migrationsrätt, jurist familjerätt Stockholm, arabisktalande jurist, English-speaking law firm Stockholm, jurist för tandläkare, jurist för vårdgivare, jurist kommersiell hyresrätt.
+- Söksintentioner att täcka med riktiga sidor: juristbyrå Stockholm, jurist tvistemål Stockholm, jurist migrationsrätt, jurist familjerätt Stockholm, arabisktalande jurist (uppfylls av /ar/), English-speaking law firm Stockholm, jurist för tandläkare, jurist för vårdgivare, jurist kommersiell hyresrätt.
 - Kontra marknadsförs inte som advokatbyrå. Ordet "advokat" används inte om byrån.
 
 ## 7. Mätning
@@ -122,15 +123,18 @@ Förberett, aktiveras vid lansering:
 
 **Dataskydd:** Inget innehåll från kontaktformulär, ärendeuppgifter, patientuppgifter eller andra känsliga uppgifter skickas till analysverktyg. Endast att ett klick eller en förfrågan skett räknas.
 
-**Mätetal:** organisk trafik, indexerade URL:er, sökordspositioner och klickfrekvens (Search Console/Bing), AI-hänvisningar (referrers som chatgpt.com, perplexity.ai, copilot.microsoft.com, gemini.google.com, claude.ai, där de syns), kvalificerade förfrågningar och konverteringsgrad (manuell klassning av inkomna förfrågningar), trafik per språk (`/`, `/en/`, `/ar/`), per rättsområde och per affärsområde (via URL-struktur).
+**Mätetal:** organisk trafik, indexerade URL:er, sökordspositioner och klickfrekvens (Search Console/Bing), AI-hänvisningar (referrers som chatgpt.com, perplexity.ai, copilot.microsoft.com, gemini.google.com, claude.ai, där de syns), kvalificerade förfrågningar och konverteringsgrad (manuell klassning av inkomna förfrågningar), trafik per språk (`/`, `/en/`, `/ar/`, `/fa/`, `/ru/`), per rättsområde och per affärsområde (via URL-struktur).
 
 ## 8. Driftsättning
 
 Rekommendation: **Cloudflare Pages** kopplat till GitHub-repot. Bygg: `npm run build`, utdata: `dist`. Ger riktiga 301:or (`_redirects`), headers (`_headers`), Web Analytics och IndexNow. GitHub Pages fungerar också, men utan 301-omdirigeringar och egna headers.
 
-## 9. Öppna punkter
+## 9. Kontroll före publicering
 
-- Beslut om `Google-Extended` (Gemini utanför Sök vs AI-träning).
-- Bekräfta arbetsspråk (svenska, engelska, arabiska) som visas på startsidan.
-- Bekräfta tjänstebeskrivningar för vårdgivare på startsidan.
-- Bygg tjänstesidor för rättsområden, För vårdgivare, Om Kontra och Kontakt i nästa etapp.
+`npm run check` (typer och att alla språk är kompletta), `npm test` (nyhetskontrollen) och `npm run build && npm run granska` (titlar, beskrivningar, canonical, hreflang, länkar, strukturerad data, kontaktuppgifter, sitemap).
+
+## 10. Öppna punkter
+
+- Integritetspolicy måste skrivas och godkännas före lansering.
+- Översättningarna till en, ar, fa och ru bör läsas av någon med juridisk språkkompetens.
+- Google Search Console, Bing Webmaster Tools och Google Business Profile kräver byråns konton.

@@ -7,7 +7,10 @@
     "build": "astro build",
     "build:preview": "PUBLIC_PREVIEW=1 astro build --outDir dist-preview",
     "preview": "astro preview",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "redaktion": "NODE_USE_ENV_PROXY=1 node --no-warnings redaktion/cli.mjs",
+    "granska": "node scripts/granska.mjs",
+    "test": "node --test redaktion/test/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -18,6 +21,7 @@
     "astro": "^5.18.2"
   },
   "devDependencies": {
+    "js-yaml": "^4.3.3",
     "typescript": "^5.9.3"
   }
 }

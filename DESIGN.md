@@ -14,7 +14,7 @@ Gäller från 2026-12-15 och ersätter den vinröda (v4) och den blåvita versio
 Inga blå, vinröda, beige eller gröna toner. Mörk sektion används sparsamt (bara återkravsavsnittet på Vårdgivare).
 
 ## 2. Typografi
-Instrument Sans, rubriker vikt 450, brödtext 400. Display clamp(40–68 px), H1 clamp(36–56 px), H2 clamp(28–40 px), H3 clamp(20–24 px). Inga punkter efter rubriker, inga dekorativa kursiver, inga versalrubriker. Radlängd för brödtext max cirka 40 em.
+Instrument Sans, rubriker vikt 450, brödtext 400. Display clamp(40–68 px), H1 clamp(36–56 px), H2 clamp(28–40 px), H3 clamp(20–24 px). Kyrilliska sätts i Golos Text, arabiska och persiska i IBM Plex Sans Arabic utan negativ spärrning. Inga punkter efter rubriker, inga dekorativa kursiver, inga versalrubriker. Radlängd för brödtext max cirka 40 em.
 
 ## 3. Proportioner
 Marginal 48/32/20 px (desktop/surfplatta/mobil), maxbredd 1344 px, 12-kolumnsgrid. Sektionsavstånd cirka 92 px desktop, 76 px surfplatta, 56 px mobil (`.sec--compact` 48–72 px). Hero 440–580 px hög på desktop; början av rättsområdena syns inom första skärmen vid 1440×900.
@@ -26,6 +26,9 @@ Svartvita arkitekturfotografier (betong, sten, trappor, perspektiv) från Unspla
 Bara officiella filer, oförändrade (`public/brand/official/`). Header: horisontell logotyp. Den beskurna K-symbolen används diskret i sidfoten (34 px), aldrig som stort dekorativt element.
 
 ## 6. Komponenter
+- Kontakt överst på startsidan: frågan ”Har du en juridisk fråga? Kontakta oss direkt” och tre knappar (WhatsApp svart, telefon och e-post i kontur). Samma knappar i sidhuvudet på tjänstesidor och Kontakt.
+- Permanent WhatsApp-ikon: svart kvadrat 48 px, längst ned vid radslutet (höger, vänster i RTL). Ingen animation, ingen skugga.
+- Språkväljare: egennamn (Svenska, English, العربية, فارسی, Русский) i en enkel lista i headern och i sidfoten.
 - Knappar: svart fylld (`.btn`), svart kontur (`.btn--line`), vit på mörk yta (`.btn--white`). Inga rundade hörn, inga skuggor.
 - Rättsområden: öppen tvåkolumnslista med tunna linjer och diskreta pilar. Inga kort, ikoner eller färgade paneler.
 - Vårdgivare på startsidan: ljusgrå asymmetrisk sektion med foto i kolumn 1–5 och text i 7–12.
@@ -42,7 +45,6 @@ Varje designändring kontrolleras live vid 1440, 1280, 768 och 390 px (horisonte
 ## 9. Öppna punkter som kräver byråns beslut
 - Integritetspolicy: sidan finns som platshållare (noindex, utanför sitemap). Text måste skrivas och godkännas.
 - Fullmakt för nedladdning: förberedd i `src/data/downloads.ts`. Visas först när en juridiskt godkänd fil läggs i `public/dokument/`.
-- Engelska och arabiska: språkväljaren är förberedd men döljs helt tills sidorna finns och är granskade. Arabiska får full RTL; logotypen speglas aldrig.
 - Kontaktformulär: används inte. Kräver säker lösning innan det övervägs.
 
 ## 10. Undersidor
@@ -53,4 +55,4 @@ Varje designändring kontrolleras live vid 1440, 1280, 768 och 390 px (horisonte
 - Texterna är omskrivna för att låta som en erfaren jurist: korta meningar, inga slogans, inga löften om utfall. Brottmål nämns inte.
 
 ## 11. Texter (2026-12-15)
-Texterna på startsidan, rättsområdena, Vårdgivare, Aktuellt, Om oss, Kontakt och i sidfoten är byråns egna och ligger i `src/data/services.ts` respektive sidfilerna. Ändra dem inte till marknadsföringsspråk. Navigation: Rättsområden, Vårdgivare, Aktuellt, Om oss, Kontakt (Kontakt är ett vanligt menyval; ingen separat kontaktknapp i headern). Aktuellt-sektionen på startsidan visas bara när det finns publicerade, granskade artiklar.
+Texterna på startsidan, rättsområdena, Vårdgivare, Aktuellt, Om oss, Kontakt och i sidfoten är byråns egna och ligger i `src/i18n/sv.ts`. Ändra dem inte till marknadsföringsspråk. Navigation: Rättsområden, Vårdgivare, Aktuellt, Om oss, Kontakt (Kontakt är ett vanligt menyval). Aktuellt-sektionen på startsidan visas bara när det finns publicerade, granskade artiklar.

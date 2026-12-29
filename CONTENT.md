@@ -79,19 +79,15 @@ Ett publiceringsdatum i framtiden gör att artikeln dyker upp först vid nästa 
 
 ## 7. AI i redaktionen
 
-AI får användas för research, strukturering, översättning och språklig bearbetning. AI publicerar aldrig självständigt juridiska analyser eller slutsatser. Allt juridiskt innehåll granskas före publicering. Automatisk bevakning av rättsutvecklingen får förberedas, men skapar endast utkast.
+AI får användas för research, strukturering, översättning och språklig bearbetning. AI publicerar aldrig självständigt. Den dagliga bevakningen beskrivs i [redaktion/README.md](redaktion/README.md): den skriver utkast, och varje artikel godkänns av byrån före publicering.
 
 ## 8. Språk
 
-Svenska, engelska och arabiska hanteras självständigt. Inte allt översätts:
+De fasta sidorna finns på svenska, engelska, arabiska, persiska och ryska (`src/i18n/`). Artiklar skrivs på svenska och översätts bara när det finns skäl, i första hand migrationsrätt och medborgarskap.
 
-| Område | Språk |
-|---|---|
-| Tandvårdsjuridik, kommersiella tvister | Primärt svenska |
-| Migrationsrätt, medborgarskap | Svenska, engelska, arabiska |
-| Internationell affärsjuridik | Svenska, engelska |
+En översättning är en egen fil med `lang: en`, `ar`, `fa` eller `ru`, och kopplas till originalet via `translations` i båda filerna. Översättningar granskas på samma sätt som originalet.
 
-En översättning är en egen fil med `lang: en` eller `lang: ar`, och kopplas till originalet via `translations` i båda filerna. hreflang skapas bara mellan sådana kopplade versioner. Inga mekaniska eller ogranskade översättningar publiceras. Engelska och arabiska sidor byggs i en senare etapp.
+Byrån tar emot uppdrag på svenska, engelska och arabiska. Persiska och ryska sidor får inte antyda något annat.
 
 ## 9. Internlänkning
 
