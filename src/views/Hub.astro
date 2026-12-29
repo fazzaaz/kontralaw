@@ -1,0 +1,22 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { PHOTOS } from '../data/photos';
+import { getNews, getGuides } from '../lib/content';
+import { t, href, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const n = d.news;
+// Tomma översikter ska inte indexeras. De blir indexerbara när första artikeln på språket publiceras.
+const empty = !(await getNews(lang)).length && !(await getGuides(lang)).length;
+---
+<ListPage {lang} route="hub" photo={{ ...PHOTOS.news, alt: d.alt.news }} title={n.hub.title} h1={d.nav.news} description={n.hub.description} noindex={empty}
+  crumbs={[{ name: d.nav.news, path: href('hub', lang) }]}>
+  <section class="sec">
+    <div class="wrap grid">
+      <div class="sec-body sec-body--full areas areas--one areas--desc areas--big">
+        <a href={href('news', lang)}><span>{n.listName}</span><span class="d">{n.listLead}</span></a>
+        <a href={href('guides', lang)}><span>{n.guidesName}</span><span class="d">{n.guidesLead}</span></a>
+      </div>
+    </div>
+  </section>
+</ListPage>

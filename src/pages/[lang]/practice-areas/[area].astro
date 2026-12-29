@@ -1,0 +1,7 @@
+---
+import V from '../../../views/Area.astro';
+import sv from '../../../i18n/sv';
+import { OTHER_LANGS, slugOf, type Lang, type RouteId } from '../../../i18n';
+export const getStaticPaths = () => OTHER_LANGS.flatMap((lang) => Object.keys(sv.services).map((id) => ({ params: { lang, area: slugOf(id as RouteId) }, props: { id } })));
+---
+<V lang={Astro.params.lang as Lang} id={Astro.props.id} />

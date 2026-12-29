@@ -1,0 +1,26 @@
+---
+// Landningssidor för konkreta frågor. Byggs bara med status publicerad (juridiskt godkänd).
+import { getCollection, render } from 'astro:content';
+import ServicePage from '../../../components/ServicePage.astro';
+import { PREVIEW } from '../../../data/site';
+import { href, areaName, type RouteId } from '../../../i18n';
+export async function getStaticPaths() {
+  const items = await getCollection('landningssidor', (e) => PREVIEW || e.data.status === 'publicerad');
+  return items.map((entry) => ({ params: { area: entry.data.area, slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const parent = href(d.area as RouteId, 'sv');
+const path = `${parent}${d.slug}/`;
+---
+<ServicePage route={d.area as RouteId} section="areas" {path} title={d.title} h1={d.h1} description={d.description} lead={d.lead} serviceName={d.h1}
+  areaIds={[d.area]} relatedAreas={[d.area]} crumbs={[{ name: 'Rättsområden', path: '/rattsomraden/' }, { name: areaName(d.area, 'sv'), path: parent }, { name: d.h1, path }]}>
+  <section class="sec sec--compact"><div class="wrap grid">
+    <div class="sec-body prose"><Content />
+      <h2>Rättskällor</h2>
+      <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>, {s.issuer}</li>)}</ul>
+      <p class="muted">Sidan är allmän information och ersätter inte rådgivning i ett enskilt ärende.</p>
+    </div>
+  </div></section>
+</ServicePage>

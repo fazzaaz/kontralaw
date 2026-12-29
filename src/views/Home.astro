@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Phone from '../components/Phone.astro';
+import Photo from '../components/Photo.astro';
+import { PHOTOS } from '../data/photos';
+import { SITE } from '../data/site';
+import { AREAS } from '../data/areas';
+import { getNews, newsPath, isPublic, isoDate } from '../lib/content';
+import { graph, organization, website, webPage } from '../lib/schema';
+import { t, href, alternatesFor, areaName, formatDate, type Lang, type RouteId } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const h = d.home;
+const path = href('home', lang);
+const jsonLd = graph(organization(lang), website(), webPage(`${SITE.url}${path}`, h.title, h.description, lang));
+// Endast publicerade, verkliga artiklar. Finns inga döljs sektionen helt.
+const news = (await getNews(lang)).filter(isPublic).slice(0, 3);
+const areas = AREAS.filter((a) => a.id in d.services);
+---
+<Layout {lang} title={h.title} description={h.description} {path} alternates={alternatesFor('home')} route="home" {jsonLd}>
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="h1">{h.h1}</h1>
+        <p class="hero-q">{d.cta.question}</p>
+        <CtaButtons {lang} />
+        <p class="hero-direct"><Phone {lang} /><a href={`mailto:${SITE.email}`} data-track="email"><bdi dir="ltr">{SITE.email}</bdi></a></p>
+        <p class="hero-lead">{h.lead}</p>
+      </div>
+      <Photo class="hero-photo" photo={{ ...PHOTOS.hero, alt: d.alt.hero }} ar="5:4" sizes="(max-width: 960px) 100vw, 56vw" eager />
+    </div>
+  </section>
+
+  <section class="sec sec--areas" aria-labelledby="h-areas">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-areas">{h.areas}</h2></div>
+      <ul class="sec-body index">{areas.map((a) => <li><a href={href(a.id as RouteId, lang)}><span>{areaName(a.id, lang)}</span><span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="care" aria-labelledby="h-care">
+    <div class="wrap grid care-grid">
+      <Photo class="care-photo" photo={{ ...PHOTOS.care, alt: d.alt.care }} ar="4:5" sizes="(max-width: 960px) 100vw, 40vw" />
+      <div class="care-body">
+        <h2 id="h-care">{h.careH}</h2>
+        <p class="care-intro">{h.careP}</p>
+        <ul class="rows">{h.careList.map((o) => <li>{o}</li>)}</ul>
+        <div class="actions"><a class="btn" href={href("vardgivarjuridik", lang)}>{d.ui.readMore}</a></div>
+      </div>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="sec" aria-labelledby="h-news">
+      <div class="wrap">
+        <div class="grid">
+          <div class="sec-head"><h2 id="h-news">{d.nav.news}</h2></div>
+          <p class="sec-body news-intro">{h.newsIntro}</p>
+        </div>
+        <ul class="entries entries--wide">
+          {news.map((n) => (
+            <li><article>
+              <p class="meta"><time datetime={isoDate(n.data.published)}>{formatDate(n.data.published, lang)}</time><span>{d.article.types[n.data.type]}</span><span>{areaName(n.data.areas[0], lang)}</span></p>
+              <h3><a href={newsPath(n)}>{n.data.title}</a></h3>
+              <p class="ingress">{n.data.lead}</p>
+            </article></li>
+          ))}
+        </ul>
+        <p class="list-foot"><a class="tl" href={href('news', lang)}>{h.allArticles}</a></p>
+      </div>
+    </section>
+  )}
+
+  <ContactBlock {lang} />
+</Layout>

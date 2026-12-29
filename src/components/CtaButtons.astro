@@ -1,0 +1,13 @@
+---
+// De tre primära kontaktvägarna: WhatsApp, telefon och e-post.
+import { SITE } from '../data/site';
+import { t, whatsappHref, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).cta;
+---
+<div class="actions actions--cta">
+  <a class="btn" href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">{d.whatsapp}</a>
+  <a class="btn btn--line" href={`tel:${SITE.phoneE164}`} data-track="phone">{d.call}</a>
+  <a class="btn btn--line" href={`mailto:${SITE.email}`} data-track="email">{d.email}</a>
+</div>

@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import Article from '../../../../layouts/Article.astro';
+import { getNews } from '../../../../lib/content';
+import { relatedFor } from '../../../../lib/related';
+import { OTHER_LANGS } from '../../../../i18n';
+export async function getStaticPaths() {
+  const all = await Promise.all(OTHER_LANGS.map(async (lang) => (await getNews(lang)).map((entry) => ({ params: { lang, slug: entry.data.slug }, props: { entry } }))));
+  return all.flat();
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Article {entry} related={await relatedFor(entry)}><Content /></Article>

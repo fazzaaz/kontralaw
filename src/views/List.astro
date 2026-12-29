@@ -1,0 +1,33 @@
+---
+// Översikt för nyheter respektive vägledningar.
+import ListPage from '../components/ListPage.astro';
+import NewsEditorial from '../components/NewsEditorial.astro';
+import { getNews, getGuides } from '../lib/content';
+import { AREAS } from '../data/areas';
+import { t, href, areaName, type Lang } from '../i18n';
+const { lang, kind } = Astro.props as { lang: Lang; kind: 'news' | 'guides' };
+const d = t(lang);
+const n = d.news;
+const isNews = kind === 'news';
+const items = isNews ? await getNews(lang) : await getGuides(lang);
+const name = isNews ? n.listName : n.guidesName;
+const used = isNews && lang === 'sv' ? AREAS.filter((a) => items.some((i) => i.data.areas.includes(a.id))) : [];
+---
+<ListPage {lang} route={kind} section="hub" title={isNews ? n.listTitle : n.guidesTitle} h1={name} description={isNews ? n.listDescription : n.guidesDescription}
+  lead={isNews ? n.listLead : n.guidesLead} noindex={!items.length}
+  crumbs={[{ name: d.nav.news, path: href('hub', lang) }, { name, path: href(kind, lang) }]}>
+  <section class="sec">
+    <div class="wrap">
+      {used.length > 1 && (
+        <nav class="filters" aria-label={d.ui.filter}>
+          <ul>
+            <li><a href={href('news', lang)} aria-current="page">{d.ui.all}</a></li>
+            {used.map((a) => <li><a href={`${href('news', lang)}omrade/${a.id}/`}>{areaName(a.id, lang)}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <NewsEditorial {items} empty={isNews ? n.emptyNews : n.emptyGuides} />
+      {isNews && lang === 'sv' && <p class="list-foot"><a class="tl" href="/nyheter-och-analys/arkiv/">{n.archive}</a><a class="tl" href="/nyheter-och-analys/rss.xml">{n.rss}</a></p>}
+    </div>
+  </section>
+</ListPage>

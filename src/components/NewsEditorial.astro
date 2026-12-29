@@ -1,20 +1,18 @@
 ---
-// Lista över artiklar för Nyheter & analys.
+// Lista över artiklar.
 import NewsMeta from './NewsMeta.astro';
-import { newsPath, type News } from '../lib/content';
-const { items, headingLevel = 2 } = Astro.props as { items: News[]; latest?: number; headingLevel?: 2 | 3 };
-const H = `h${headingLevel}`;
+import { pathOf, type News, type Guide } from '../lib/content';
+interface Props { items: (News | Guide)[]; empty: string }
+const { items, empty } = Astro.props;
 ---
 {items.length ? (
   <ul class="entries entries--wide">
     {items.map((n) => (
       <li><article>
         <NewsMeta entry={n} />
-        <H><a href={newsPath(n)}>{n.data.title}</a></H>
+        <h2><a href={pathOf(n)}>{(n.data as any).question ?? n.data.title}</a></h2>
         <p class="ingress">{n.data.lead}</p>
       </article></li>
     ))}
   </ul>
-) : (
-  <p class="empty">Inga artiklar är publicerade ännu. Analyserna publiceras när de har granskats juridiskt.</p>
-)}
+) : <p class="empty">{empty}</p>}

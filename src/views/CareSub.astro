@@ -1,0 +1,14 @@
+---
+// Återkrav och Tandvårdsjuridik.
+import ServicePage from '../components/ServicePage.astro';
+import { t, href, type Lang } from '../i18n';
+const { lang, kind } = Astro.props as { lang: Lang; kind: 'clawback' | 'dental' };
+const d = t(lang);
+const p = d[kind];
+const route = kind === 'clawback' ? 'aterkrav-tandvard' : 'tandvardsjuridik';
+const other = kind === 'clawback' ? 'tandvardsjuridik' : 'aterkrav-tandvard';
+const crumb = kind === 'clawback' ? d.clawback.crumb : d.dental.name;
+---
+<ServicePage {lang} {route} section="vardgivarjuridik" title={p.title} h1={p.h1} description={p.description} lead={p.lead} serviceName={p.name}
+  sections={[{ id: 'lista', h2: p.listH, list: p.list }]} areaIds={kind === 'clawback' ? ['aterkrav-tandvard'] : ['tandvardsjuridik', 'aterkrav-tandvard']}
+  relatedAreas={[other, 'vardgivarjuridik']} crumbs={[{ name: d.nav.care, path: href('vardgivarjuridik', lang) }, { name: crumb, path: href(route, lang) }]} />

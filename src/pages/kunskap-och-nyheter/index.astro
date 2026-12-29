@@ -1,15 +1,4 @@
 ---
-import ListPage from '../../components/ListPage.astro';
-import { PHOTOS } from '../../data/photos';
+import V from '../../views/Hub.astro';
 ---
-<ListPage photo={PHOTOS.news} title="Aktuellt – nyheter, juridiska analyser och vägledningar | Kontra Law Firm" h1="Aktuellt" description="Nyheter och juridiska analyser om nya rättsfall, lagändringar och lagförslag samt juridiska vägledningar från Kontra Law Firm."
-  path="/kunskap-och-nyheter/" crumbs={[{ name: 'Aktuellt', path: '/kunskap-och-nyheter/' }]}>
-  <section class="sec">
-    <div class="wrap grid">
-      <div class="sec-body sec-body--full areas areas--one areas--desc areas--big">
-        <a href="/nyheter-och-analys/"><span>Nyheter och juridiska analyser</span><span class="d">Här skriver vi om nya rättsfall, lagändringar, lagförslag och andra juridiska frågor inom våra verksamhetsområden. Vi kommenterar rättsutvecklingen och analyserar vilken betydelse nya avgöranden och regeländringar kan få i praktiken.</span></a>
-        <a href="/juridisk-kunskap/"><span>Juridisk kunskap</span><span class="d">Vägledningar och svar på vanligt förekommande juridiska frågor.</span></a>
-      </div>
-    </div>
-  </section>
-</ListPage>
+<V lang="sv" />

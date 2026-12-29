@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { OTHER_LANGS, LANG_NAME, href } from '../i18n';
 ---
 <Base title="Sidan finns inte | Kontra Law Firm" description="Sidan kunde inte hittas." path="/404/" noindex>
   <header class="page-head">
     <div class="wrap">
       <h1>Sidan finns inte</h1>
       <p class="lead">Sidan har flyttats eller tagits bort. Gå till <a class="tl" href="/">startsidan</a> eller <a class="tl" href="/kontakt/">kontakta oss</a>.</p>
+      <ul class="lead lead--more langs-inline">{OTHER_LANGS.map((l) => <li><a class="tl" lang={l} hreflang={l} href={href('home', l)}>{LANG_NAME[l]}</a></li>)}</ul>
     </div>
   </header>
 </Base>

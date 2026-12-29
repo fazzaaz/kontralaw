@@ -2,24 +2,6 @@
 // Brottmål ingår medvetet inte.
 export type Area = { id: string; name: string; group: string; path: string };
 
-export const GROUPS = [
-  'Tvister',
-  'Migration och medborgarskap',
-  'Fastighet, hyra och entreprenad',
-  'Familj och arv',
-  'Affärsjuridik',
-  'Vårdgivare och tandvård',
-] as const;
-
-export const GROUP_INTRO: Record<string, string> = {
-  'Tvister': 'Förhandling, förlikning och processföring i domstol och skiljeförfarande.',
-  'Migration och medborgarskap': 'Uppehållstillstånd, familjeåterförening, medborgarskap och överklaganden.',
-  'Fastighet, hyra och entreprenad': 'Bostads- och lokalhyra, fastighetsköp och bygg- och entreprenadtvister.',
-  'Familj och arv': 'Bodelning, vårdnad, testamente och arvskifte.',
-  'Affärsjuridik': 'Avtal, bolagsfrågor och kommersiella tvister för företag.',
-  'Vårdgivare och tandvård': 'Återkrav från Försäkringskassan, omprövning, överklaganden och avtal.',
-};
-
 export const AREAS: Area[] = [
   { id: 'tvistemal', name: 'Tvistemål', group: 'Tvister', path: '/rattsomraden/tvistemal/' },
   { id: 'migrationsratt', name: 'Migrationsrätt', group: 'Migration och medborgarskap', path: '/rattsomraden/migrationsratt/' },

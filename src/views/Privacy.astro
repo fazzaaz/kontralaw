@@ -1,0 +1,8 @@
+---
+// Platshållare. Integritetspolicyn ska skrivas och godkännas av byrån innan lansering.
+import ListPage from '../components/ListPage.astro';
+import { t, href, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const p = t(lang).privacy;
+---
+<ListPage {lang} route="privacy" pageType="WebPage" title={p.title} h1={p.h1} description={p.description} lead={p.lead} noindex crumbs={[{ name: p.h1, path: href('privacy', lang) }]} />
