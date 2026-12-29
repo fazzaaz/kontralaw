@@ -17,7 +17,7 @@ export const SITE = {
     country: 'SE',
   },
   // Språk som byrån arbetar på. Bekräftas av Kontra före lansering.
-  languages: ['sv', 'en', 'ar'],
+  languages: ['sv', 'en', 'ar', 'fa', 'ru'],
   logo: '/brand/official/kontra-ordmarke.svg',
   logoPng: '/brand/official/kontra-ordmarke.png',
   // WhatsApp: vanlig direktlänk, ingen extern widget. Besökaren skickar själv meddelandet.

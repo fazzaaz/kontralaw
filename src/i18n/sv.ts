@@ -18,7 +18,7 @@ const sv = {
   },
   contactBlock: {
     heading: 'Kontakt', intro: 'Berätta kort vad du behöver hjälp med, så återkommer vi.',
-    languages: 'Vi tar emot uppdrag på svenska, engelska och arabiska.',
+    languages: 'Vi tar emot uppdrag på svenska, engelska, arabiska, persiska och ryska.',
     note: 'Skicka inte känsliga personuppgifter, patientuppgifter eller handlingar via e-post eller WhatsApp innan vi har kommit överens om hur materialet ska överlämnas.',
   },
   home: {
@@ -182,7 +182,7 @@ const sv = {
     workH: 'Uppdrag',
     work: 'Vi åtar oss både enskilda ärenden och löpande uppdrag. Arbetet omfattar bland annat juridisk rådgivning, avtal, förhandlingar och processföring.',
     howH: 'Så arbetar vi',
-    how: ['När du kontaktar oss går vi igenom ditt ärende och bedömer de juridiska förutsättningarna. Vi redogör för vilka alternativ som finns, vilka risker de innebär och hur ärendet kan drivas vidare.', 'Vi biträder våra klienter såväl utanför domstol som i rättsliga processer.', 'Vi arbetar på svenska, engelska och arabiska.'],
+    how: ['När du kontaktar oss går vi igenom ditt ärende och bedömer de juridiska förutsättningarna. Vi redogör för vilka alternativ som finns, vilka risker de innebär och hur ärendet kan drivas vidare.', 'Vi biträder våra klienter såväl utanför domstol som i rättsliga processer.', 'Vi arbetar på svenska, engelska, arabiska, persiska och ryska.'],
   },
   contact: {
     title: 'Kontakt – Kontra Law Firm, juristbyrå i Stockholm',
@@ -196,7 +196,7 @@ const sv = {
       ['Hur kontaktar jag er?', 'Skriv till oss på WhatsApp, ring {phone} eller skicka e-post till {email}. Beskriv kort vad ärendet gäller och ange om det finns en tidsfrist som behöver beaktas.'],
       ['Vad händer när jag har hört av mig?', 'Vi går igenom ditt ärende och bedömer de juridiska förutsättningarna. Vi redogör för vilka alternativ som finns, vilka risker de innebär och hur ärendet kan drivas vidare.'],
       ['Vilka kan anlita er?', 'Vi arbetar med privatpersoner, företag och vårdgivare. Du kan anlita oss för ett enskilt ärende eller för löpande rådgivning.'],
-      ['På vilka språk tar ni emot uppdrag?', 'Vi tar emot uppdrag på svenska, engelska och arabiska.'],
+      ['På vilka språk tar ni emot uppdrag?', 'Vi tar emot uppdrag på svenska, engelska, arabiska, persiska och ryska.'],
       ['Kan jag skicka handlingar via WhatsApp eller e-post?', 'Vänta med handlingar, känsliga personuppgifter och patientuppgifter tills vi har kommit överens om hur materialet ska överlämnas.'],
     ],
   },

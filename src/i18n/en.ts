@@ -13,7 +13,7 @@ const en: Dict = {
   },
   contactBlock: {
     heading: 'Contact', intro: 'Tell us briefly what you need help with and we will get back to you.',
-    languages: 'We accept instructions in Swedish, English and Arabic.',
+    languages: 'We accept instructions in Swedish, English, Arabic, Persian and Russian.',
     note: 'Please do not send sensitive personal data, patient data or documents by email or WhatsApp until we have agreed on how the material should be transferred.',
   },
   home: {
@@ -177,7 +177,7 @@ const en: Dict = {
     workH: 'Our work',
     work: 'We take on both individual matters and ongoing assignments. The work includes legal advice, agreements, negotiations and litigation.',
     howH: 'How we work',
-    how: ['When you contact us, we go through your matter and assess the legal position. We explain what options there are, what risks they involve and how the matter can be taken forward.', 'We assist our clients both out of court and in legal proceedings.', 'We work in Swedish, English and Arabic.'],
+    how: ['When you contact us, we go through your matter and assess the legal position. We explain what options there are, what risks they involve and how the matter can be taken forward.', 'We assist our clients both out of court and in legal proceedings.', 'We work in Swedish, English, Arabic, Persian and Russian.'],
   },
   contact: {
     title: 'Contact – Kontra Law Firm, law firm in Stockholm',
@@ -191,7 +191,7 @@ const en: Dict = {
       ['How do I contact you?', 'Message us on WhatsApp, call {phone} or email {email}. Briefly describe the matter and let us know if there is a deadline that needs to be observed.'],
       ['What happens after I get in touch?', 'We go through your matter and assess the legal position. We explain what options there are, what risks they involve and how the matter can be taken forward.'],
       ['Who can instruct you?', 'We work with individuals, companies and healthcare providers. You can instruct us in a single matter or for ongoing advice.'],
-      ['In which languages do you accept instructions?', 'We accept instructions in Swedish, English and Arabic.'],
+      ['In which languages do you accept instructions?', 'We accept instructions in Swedish, English, Arabic, Persian and Russian.'],
       ['Can I send documents by WhatsApp or email?', 'Please wait with documents, sensitive personal data and patient data until we have agreed on how the material should be transferred.'],
     ],
   },

@@ -87,7 +87,7 @@ De fasta sidorna finns på svenska, engelska, arabiska, persiska och ryska (`src
 
 En översättning är en egen fil med `lang: en`, `ar`, `fa` eller `ru`, och kopplas till originalet via `translations` i båda filerna. Översättningar granskas på samma sätt som originalet.
 
-Byrån tar emot uppdrag på svenska, engelska och arabiska. Persiska och ryska sidor får inte antyda något annat.
+Byrån tar emot uppdrag på svenska, engelska, arabiska, persiska och ryska (bekräftat av byrån 2026-12-29).
 
 ## 9. Internlänkning
 
