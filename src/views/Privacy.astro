@@ -1,8 +1,20 @@
 ---
-// Platshållare. Integritetspolicyn ska skrivas och godkännas av byrån innan lansering.
 import ListPage from '../components/ListPage.astro';
-import { t, href, type Lang } from '../i18n';
+import { SITE } from '../data/site';
+import { t, href, fill, RTL, type Lang } from '../i18n';
+import { PRIVACY } from '../i18n/privacy';
 const { lang } = Astro.props as { lang: Lang };
 const p = t(lang).privacy;
+const address = 'c/o Places, Fridhemsgatan 45, 112 46 Stockholm';
+const f = (s: string) => fill(s, lang, true).replace('{address}', RTL.includes(lang) ? `\u2066${address}\u2069` : address);
 ---
-<ListPage {lang} route="privacy" pageType="WebPage" title={p.title} h1={p.h1} description={p.description} lead={p.lead} noindex crumbs={[{ name: p.h1, path: href('privacy', lang) }]} />
+<ListPage {lang} route="privacy" pageType="WebPage" title={p.title} h1={p.h1} description={p.description} lead={p.lead} crumbs={[{ name: p.h1, path: href('privacy', lang) }]}>
+  <section class="sec sec--compact"><div class="wrap grid">
+    <div class="sec-body prose">
+      {PRIVACY[lang].map(([h, blocks]) => <><h2>{h}</h2>{blocks.map((b) =>
+        typeof b === 'string' ? <p>{f(b)}</p>
+        : Array.isArray(b) ? <p><strong>{b[0]}</strong> {f(b[1])}</p>
+        : <ul>{b.list.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}</ul>)}</>)}
+    </div>
+  </div></section>
+</ListPage>

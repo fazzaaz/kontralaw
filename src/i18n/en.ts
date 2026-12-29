@@ -195,7 +195,7 @@ const en: Dict = {
       ['Can I send documents by WhatsApp or email?', 'Please wait with documents, sensitive personal data and patient data until we have agreed on how the material should be transferred.'],
     ],
   },
-  privacy: { title: 'Privacy policy – Kontra Law Firm', description: 'Privacy policy of Kontra Law Firm.', h1: 'Privacy policy', lead: 'The privacy policy will be published before the website is launched.' },
+  privacy: { title: 'Privacy policy – Kontra Law Firm', description: 'How Kontra Law Firm processes personal data: what we collect, why, how long we keep it and what rights you have.', h1: 'Privacy policy', lead: 'This page explains how Kontra Law Firm processes personal data.' },
   alt: {
     hero: 'Corinthian columns beneath a classical cornice, in black and white', care: 'People at the entrance to a modern office building, in black and white',
     careHead: 'Bright meeting room with glass walls and a long table, in black and white', about: 'Two people talking at a table with computers, in black and white',
