@@ -1,0 +1,6 @@
+---
+import V from '../../../views/Area.astro';
+import sv from '../../../i18n/sv';
+export const getStaticPaths = () => Object.keys(sv.services).map((id) => ({ params: { area: id } }));
+---
+<V lang="sv" id={Astro.params.area} />

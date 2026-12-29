@@ -1,0 +1,27 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import { FULLMAKT } from '../data/downloads';
+import { PHOTOS } from '../data/photos';
+import { t, href, whatsappHref, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const c = d.care;
+---
+<ServicePage {lang} route="vardgivarjuridik" section="vardgivarjuridik" title={c.title} h1={c.h1} description={c.description} photo={{ ...PHOTOS.careHead, alt: d.alt.careHead }}
+  serviceName={c.name} lead={c.lead} body={c.body} sections={c.sections} areaIds={['vardgivarjuridik', 'tandvardsjuridik', 'aterkrav-tandvard']}
+  relatedAreas={['aterkrav-tandvard', 'tandvardsjuridik']} crumbs={[{ name: d.nav.care, path: href('vardgivarjuridik', lang) }]}>
+  <section slot="before" class="sec sec--dark" aria-labelledby="h-aterkrav">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-aterkrav">{c.claimH}</h2></div>
+      <div class="sec-body">
+        <div class="prose"><p class="q">{c.claimQ}</p>{c.claimP.map((x) => <p>{x}</p>)}</div>
+        <div class="actions">
+          <a class="btn btn--white" href={href('contact', lang)}>{c.claimBtn}</a>
+          <a class="tl" href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">{d.cta.whatsapp}</a>
+          {FULLMAKT && <a class="tl" href={FULLMAKT.href} download>{c.poa}</a>}
+        </div>
+        <p class="care-link"><a class="tl" href={href('aterkrav-tandvard', lang)}>{c.claimMore}</a></p>
+      </div>
+    </div>
+  </section>
+</ServicePage>

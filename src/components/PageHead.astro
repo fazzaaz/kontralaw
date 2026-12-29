@@ -2,14 +2,15 @@
 // Sidhuvud för undersidor: brödsmulor, H1, ingress och valfritt fotografi.
 import Photo from './Photo.astro';
 import type { Photo as P } from '../data/photos';
-interface Props { trail: { name: string; path: string }[]; h1: string; lead?: string; photo?: P }
-const { trail, h1, lead, photo } = Astro.props;
+import { t, type Lang } from '../i18n';
+interface Props { lang?: Lang; trail: { name: string; path: string }[]; h1: string; lead?: string; photo?: P }
+const { lang = 'sv', trail, h1, lead, photo } = Astro.props;
 ---
 <header class:list={['page-head', { 'page-head--photo': !!photo }]}>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Brödsmulor">
-        <ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
-      </nav>
+    <nav class="crumbs" aria-label={t(lang).ui.crumbs}>
+      <ol>{trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
+    </nav>
   </div>
   <div class="wrap page-head-grid">
     <div class="page-head-text">

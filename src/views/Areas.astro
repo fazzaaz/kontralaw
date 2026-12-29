@@ -1,0 +1,22 @@
+---
+import ListPage from '../components/ListPage.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { PHOTOS } from '../data/photos';
+import { AREAS } from '../data/areas';
+import { t, href, type Lang, type RouteId } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const first = (s: string) => `${s.split('. ')[0].replace(/\.$/, '')}.`;
+---
+<ListPage {lang} route="areas" photo={{ ...PHOTOS.areas, alt: d.alt.areas }} title={d.areas.title} h1={d.areas.h1} description={d.areas.description}
+  crumbs={[{ name: d.nav.areas, path: href('areas', lang) }]}>
+  <section class="sec" aria-label={d.nav.areas}>
+    <div class="wrap">
+      <ul class="areas areas--one areas--desc">
+        {AREAS.filter((a) => a.id in d.services).map((a) => <li><a href={href(a.id as RouteId, lang)}><span>{d.services[a.id].name}</span><span class="d">{first(d.services[a.id].lead)}</span></a></li>)}
+        <li><a href={href('vardgivarjuridik', lang)}><span>{d.nav.care}</span><span class="d">{d.areas.careLine}</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <ContactBlock {lang} />
+</ListPage>

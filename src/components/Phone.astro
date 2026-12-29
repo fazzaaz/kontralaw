@@ -1,0 +1,6 @@
+---
+import { SITE } from '../data/site';
+import { phoneFor, type Lang } from '../i18n';
+interface Props { lang: Lang }
+---
+<a href={`tel:${SITE.phoneE164}`} data-track="phone"><bdi dir="ltr">{phoneFor(Astro.props.lang)}</bdi></a>

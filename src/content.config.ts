@@ -5,7 +5,7 @@ import { AREA_IDS } from './data/areas';
 // Publiceringsstatus. Endast "publicerad" byggs i produktion.
 // "godkand" betyder juridiskt granskad men ännu inte publicerad: godkännande och publicering är separata steg.
 const status = z.enum(['utkast', 'granskning', 'godkand', 'publicerad']);
-const lang = z.enum(['sv', 'en', 'ar']);
+const lang = z.enum(['sv', 'en', 'ar', 'fa', 'ru']);
 
 const source = z.object({
   title: z.string(),            // t.ex. "NJA 2024 s. 1" eller "Prop. 2024/25:1"
@@ -31,7 +31,7 @@ const base = z.object({
   description: z.string().max(170),
   status,
   // Endast faktiska, granskade motsvarigheter på andra språk (styr hreflang).
-  translations: z.object({ sv: z.string(), en: z.string(), ar: z.string() }).partial().default({}),
+  translations: z.object({ sv: z.string(), en: z.string(), ar: z.string(), fa: z.string(), ru: z.string() }).partial().default({}),
   // Valfritt svartvitt fotografi (Unsplash-id, alt-text, fotograf, källa). Se IMAGES.md.
   image: z.object({ id: z.string(), alt: z.string(), author: z.string(), page: z.string().url(), w: z.number().default(6000), h: z.number().default(4000) }).optional(),
   featured: z.boolean().default(false),
@@ -68,4 +68,20 @@ const kunskap = defineCollection({
   }),
 });
 
-export const collections = { nyheter, kunskap };
+// Landningssidor för konkreta juridiska frågor. Byggs bara när byrån har godkänt texten (status publicerad).
+const landningssidor = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/landningssidor' }),
+  schema: z.object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    area: z.enum(AREA_IDS),
+    title: z.string().max(65),
+    h1: z.string(),
+    description: z.string().max(160),
+    lead: z.string(),
+    sources: z.array(source.extend({ url: z.string().url() })).min(1),
+    legalReview: z.coerce.date().optional(),
+    status,
+  }).refine((d) => d.status !== 'publicerad' || !!d.legalReview, 'Publicerad landningssida kräver legalReview (datum för byråns godkännande)'),
+});
+
+export const collections = { nyheter, kunskap, landningssidor };

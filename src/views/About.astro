@@ -1,0 +1,25 @@
+---
+import ListPage from '../components/ListPage.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { PHOTOS } from '../data/photos';
+import { t, href, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const a = d.about;
+---
+<ListPage {lang} route="about" pageType="AboutPage" title={a.title} h1={a.h1} description={a.description} lead={a.lead}
+  photo={{ ...PHOTOS.about, alt: d.alt.about }} crumbs={[{ name: a.h1, path: href('about', lang) }]}>
+  <section class="sec" aria-labelledby="h-uppdrag">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-uppdrag">{a.workH}</h2></div>
+      <div class="sec-body prose"><p>{a.work}</p></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h-how">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-how">{a.howH}</h2></div>
+      <div class="sec-body prose">{a.how.map((x) => <p>{x}</p>)}</div>
+    </div>
+  </section>
+  <ContactBlock {lang} />
+</ListPage>

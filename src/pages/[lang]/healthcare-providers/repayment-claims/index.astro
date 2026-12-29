@@ -1,0 +1,6 @@
+---
+import V from '../../../../views/CareSub.astro';
+import { OTHER_LANGS, type Lang } from '../../../../i18n';
+export const getStaticPaths = () => OTHER_LANGS.map((lang) => ({ params: { lang } }));
+---
+<V lang={Astro.params.lang as Lang} kind="clawback" />

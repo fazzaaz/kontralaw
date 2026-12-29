@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import ServicePage from '../components/ServicePage.astro';
+import { AREAS } from '../data/areas';
+import { PREVIEW } from '../data/site';
+import { t, href, clip, type Lang, type RouteId } from '../i18n';
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const d = t(lang);
+const s = d.services[id];
+const group = AREAS.find((a) => a.id === id)!.group;
+const same = AREAS.filter((a) => a.id !== id && a.id in d.services && a.group === group).map((a) => a.id);
+// Områden som ensamma i sin grupp länkar till närliggande tvister.
+const extra: Record<string, string[]> = { tvistemal: ['affarsjuridik', 'entreprenadratt'], affarsjuridik: ['tvistemal', 'kommersiell-hyresratt'] };
+const landing = lang === 'sv' ? (await getCollection('landningssidor', (e) => e.data.area === id && (PREVIEW || e.data.status === 'publicerad'))).map((e) => ({ name: e.data.h1, path: `${href(id as RouteId, lang)}${e.data.slug}/` })) : [];
+const sections = s.help ? [{ id: 'lista', h2: s.listHeading!, list: s.help, after: s.outro ? [s.outro] : undefined }] : [];
+const list = s.help ? ` ${s.listHeading} ${s.help.map((x) => x.replace(/ \(.*?\)/, '')).join(', ')}`.toLocaleLowerCase(lang).replace(/^ (.)/, (m) => m.toLocaleUpperCase(lang)) : '';
+const description = s.lead.length > 110 ? clip(s.lead) : clip(`${s.lead}${list || ` ${s.body?.[0] ?? ''}`}`, 155);
+---
+<ServicePage {lang} route={id as RouteId} section="areas" title={`${s.seo} | Kontra Law Firm`} h1={s.name} {description} lead={s.lead} body={s.body} {sections}
+  areaIds={[id]} relatedAreas={extra[id] ?? same} links={landing} serviceName={s.name}
+  crumbs={[{ name: d.nav.areas, path: href('areas', lang) }, { name: s.name, path: href(id as RouteId, lang) }]} />

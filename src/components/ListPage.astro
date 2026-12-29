@@ -1,15 +1,24 @@
 ---
+// Mall för översikts- och textsidor.
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import { SITE } from '../data/site';
+import { t, href, alternatesFor, type Lang, type RouteId } from '../i18n';
 import { graph, organization, webPage, breadcrumbs } from '../lib/schema';
-interface Props { photo?: import('../data/photos').Photo; title: string; h1: string; description: string; path: string; lead?: string; crumbs?: { name: string; path: string }[]; noindex?: boolean; current?: string; pageType?: string }
-const { title, h1, description, path, lead, crumbs = [], noindex, current, pageType = 'CollectionPage', photo } = Astro.props;
-const trail = [{ name: 'Start', path: '/' }, ...crumbs];
-const jsonLd = graph(organization(), webPage(`${SITE.url}${path}`, h1, description, 'sv-SE', pageType),
-  breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))));
+interface Props {
+  lang?: Lang; title: string; h1: string; description: string; lead?: string;
+  route: RouteId;                    // sidans plats i språkstrukturen
+  path?: string;                     // anges bara för sidor utan motsvarighet på andra språk
+  section?: RouteId; crumbs?: { name: string; path: string }[];
+  photo?: import('../data/photos').Photo; noindex?: boolean; pageType?: string; extraSchema?: object[];
+}
+const { lang = 'sv', title, h1, description, lead, route, path, section = route, crumbs = [], photo, noindex, pageType = 'CollectionPage', extraSchema = [] } = Astro.props;
+const p = path ?? href(route, lang);
+const trail = [{ name: t(lang).ui.home, path: href('home', lang) }, ...crumbs];
+const jsonLd = graph(organization(lang), webPage(`${SITE.url}${p}`, h1, description, lang, pageType),
+  breadcrumbs(trail.map((c) => ({ name: c.name, url: `${SITE.url}${c.path}` }))), ...extraSchema);
 ---
-<Base {title} {description} {path} alternates={{ sv: path }} {jsonLd} {noindex} current={current ?? (crumbs[0]?.path ?? path)}>
-  <PageHead {trail} {h1} {lead} {photo}><slot name="head" /></PageHead>
+<Base {lang} {title} {description} path={p} alternates={path ? {} : alternatesFor(route)} {route} {section} {jsonLd} {noindex}>
+  <PageHead {lang} {trail} {h1} {lead} {photo}><slot name="head" /></PageHead>
   <slot />
 </Base>

@@ -5,20 +5,25 @@ import NewsMeta from '../components/NewsMeta.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import Photo from '../components/Photo.astro';
 import { SITE, PREVIEW } from '../data/site';
-import { areaById } from '../data/areas';
-import { STAGE_LABEL, STATUS_LABEL, formatDate, isoDate, newsPath, guidePath, type News, type Guide } from '../lib/content';
+import { STATUS_LABEL, isoDate, pathOf, type News, type Guide } from '../lib/content';
+import { t, href, areaName, formatDate as fd, type Lang, type RouteId } from '../i18n';
 import { graph, organization, breadcrumbs, webPage, ORG_ID } from '../lib/schema';
 
-interface Props { entry: News | Guide; related: (News | Guide)[]; section: { name: string; path: string } }
-const { entry, related, section } = Astro.props;
+interface Props { entry: News | Guide; related: (News | Guide)[] }
+const { entry, related } = Astro.props;
 const d = entry.data as any;
-const isNews = entry.collection === 'nyheter';
-const path = isNews ? newsPath(entry as News) : guidePath(entry as Guide);
+const lang = d.lang as Lang;
+const x = t(lang);
+const a = x.article;
+const formatDate = (v?: Date) => fd(v, lang);
+const route: RouteId = entry.collection === 'nyheter' ? 'news' : 'guides';
+const section = { name: route === 'news' ? x.news.listName : x.news.guidesName, path: href(route, lang) };
+const path = pathOf(entry);
 const url = `${SITE.url}${path}`;
 const title = d.seoTitle ?? `${d.title} | ${SITE.name}`;
 const schemaType = d.type === 'nyhet' || d.type === 'lagstiftning' || d.type === 'myndighetspraxis' ? 'NewsArticle' : 'Article';
-const alternates = { [d.lang]: path, ...Object.fromEntries(Object.entries(d.translations).map(([l, s]) => [l, `${l === 'sv' ? '' : '/' + l}${section.path}${s}/`])) };
-const stage = d.type === 'lagstiftning' ? STAGE_LABEL[d.stage] : null;
+const alternates = { [lang]: path, ...Object.fromEntries(Object.entries(d.translations as Partial<Record<Lang, string>>).map(([l, s]) => [l, `${href(route, l as Lang)}${s}/`])) };
+const stage = d.type === 'lagstiftning' ? { label: a.stages[d.stage][0], note: a.stages[d.stage][1], inForce: d.stage === 'ikrafttradd' } : null;
 
 const article = {
   '@type': schemaType,
@@ -32,29 +37,29 @@ const article = {
   dateModified: isoDate(d.updated ?? d.published),
   author: { '@id': ORG_ID },
   publisher: { '@id': ORG_ID },
-  about: d.areas.map((a: string) => areaById(a)?.name),
+  about: d.areas.map((id: string) => areaName(id, lang)),
   isAccessibleForFree: true,
   citation: d.sources.filter((s: any) => s.url).map((s: any) => s.url),
   spatialCoverage: { '@type': 'Country', name: 'Sverige' },
 };
 const jsonLd = graph(
-  organization(),
+  organization(lang),
   webPage(url, d.title, d.description, d.lang),
   article,
   breadcrumbs([
-    { name: 'Start', url: `${SITE.url}/` },
+    { name: x.ui.home, url: `${SITE.url}${href('home', lang)}` },
     { name: section.name, url: `${SITE.url}${section.path}` },
     { name: d.title, url },
   ]),
 );
 ---
-<Base {title} description={d.description} {path} lang={d.lang} {alternates} ogType="article" {jsonLd}
-  published={isoDate(d.published)} modified={isoDate(d.updated ?? d.published)} current="/kunskap-och-nyheter/">
+<Base {title} description={d.description} {path} {lang} {alternates} {route} section="hub" ogType="article" {jsonLd}
+  published={isoDate(d.published)} modified={isoDate(d.updated ?? d.published)}>
   <article>
     <header class="page-head">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Brödsmulor">
-          <ol><li><a href="/">Start</a></li><li><a href={section.path}>{section.name}</a></li><li><span aria-current="page">{d.title}</span></li></ol>
+        <nav class="crumbs" aria-label={x.ui.crumbs}>
+          <ol><li><a href={href('home', lang)}>{x.ui.home}</a></li><li><a href={section.path}>{section.name}</a></li><li><span aria-current="page">{d.title}</span></li></ol>
         </nav>
         <NewsMeta entry={entry} />
         <h1>{d.title}</h1>
@@ -68,44 +73,44 @@ const jsonLd = graph(
           {PREVIEW && d.status !== 'publicerad' && <p class="notice">Status: {STATUS_LABEL[d.status]}. Sidan är inte publicerad{d.example ? ' och innehåller exempeltext' : ''}.</p>}
           {stage && !stage.inForce && <p class="notice" role="note"><strong>{stage.label}.</strong> {stage.note}</p>}
           {d.shortAnswer && (
-            <section class="answer" aria-labelledby="kort-svar"><h2 id="kort-svar">Kort svar</h2><p>{d.shortAnswer}</p></section>
+            <section class="answer" aria-labelledby="kort-svar"><h2 id="kort-svar">{a.shortAnswer}</h2><p>{d.shortAnswer}</p></section>
           )}
           <div class="prose"><slot /></div>
-          <p class="art-disclaimer">Artikeln är allmän information och ersätter inte rådgivning i ett enskilt ärende.</p>
+          <p class="art-disclaimer">{a.disclaimer}</p>
         </div>
-        <aside class="art-side" aria-label="Fakta om artikeln">
+        <aside class="art-side" aria-label={a.facts}>
           {d.type === 'rattsfallsanalys' && (
-            <section><h2>Avgörandet</h2><dl>
-              <dt>Domstol</dt><dd>{d.court ?? 'Anges vid publicering'}</dd>
-              <dt>Mål</dt><dd>{d.caseNumber ?? 'Anges vid publicering'}</dd>
-              <dt>Avgjort</dt><dd>{d.decisionDate ? formatDate(d.decisionDate) : 'Anges vid publicering'}</dd>
-              <dt>Utgång</dt><dd>{d.outcome ?? 'Anges vid publicering'}</dd>
+            <section><h2>{a.decision}</h2><dl>
+              <dt>{a.court}</dt><dd>{d.court ?? 'Anges vid publicering'}</dd>
+              <dt>{a.caseNo}</dt><dd>{d.caseNumber ?? 'Anges vid publicering'}</dd>
+              <dt>{a.decided}</dt><dd>{d.decisionDate ? formatDate(d.decisionDate) : 'Anges vid publicering'}</dd>
+              <dt>{a.outcome}</dt><dd>{d.outcome ?? 'Anges vid publicering'}</dd>
             </dl></section>
           )}
           {stage && (
-            <section><h2>Lagstiftningsläge</h2><dl>
-              <dt>Skede</dt><dd>{stage.label}</dd>
-              <dt>Ikraftträdande</dt><dd>{d.entryIntoForce ? formatDate(d.entryIntoForce) : 'Inte bestämt'}</dd>
+            <section><h2>{a.legStatus}</h2><dl>
+              <dt>{a.stage}</dt><dd>{stage.label}</dd>
+              <dt>{a.inForce}</dt><dd>{d.entryIntoForce ? formatDate(d.entryIntoForce) : a.notSet}</dd>
             </dl></section>
           )}
-          <section><h2>Publicering</h2><dl>
-            <dt>Publicerad</dt><dd>{d.published ? <time datetime={isoDate(d.published)}>{formatDate(d.published)}</time> : 'Ej publicerad'}</dd>
-            {d.updated && <><dt>Uppdaterad</dt><dd><time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></dd></>}
-            {d.legalReview && <><dt>Senast granskad</dt><dd><time datetime={isoDate(d.legalReview)}>{formatDate(d.legalReview)}</time></dd></>}
-            <dt>Av</dt><dd>{SITE.name}</dd>
+          <section><h2>{a.publication}</h2><dl>
+            <dt>{a.published}</dt><dd>{d.published ? <time datetime={isoDate(d.published)}>{formatDate(d.published)}</time> : 'Ej publicerad'}</dd>
+            {d.updated && <><dt>{a.updated}</dt><dd><time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></dd></>}
+            {d.legalReview && <><dt>{a.reviewed}</dt><dd><time datetime={isoDate(d.legalReview)}>{formatDate(d.legalReview)}</time></dd></>}
+            <dt>{a.by}</dt><dd>{SITE.name}</dd>
           </dl></section>
-          <section><h2>Rättskällor</h2>
+          <section><h2>{a.sources}</h2>
             {d.sources.length ? <ul>{d.sources.map((s: any) => <li>{s.url ? <a class="tl" href={s.url} rel="noopener">{s.title}</a> : s.title}<br /><span class="muted">{s.issuer}</span></li>)}</ul> : <p class="muted">Anges vid publicering.</p>}
           </section>
           {d.relatedServices.length > 0 && (
-            <section><h2>Relaterade rättsområden</h2><ul>{d.relatedServices.map((id: string) => { const a = areaById(id); return a && <li><a class="tl" href={a.path}>{a.name}</a></li>; })}</ul></section>
+            <section><h2>{x.ui.related}</h2><ul>{d.relatedServices.map((id: string) => <li><a class="tl" href={href(id as RouteId, lang)}>{areaName(id, lang)}</a></li>)}</ul></section>
           )}
           {related.length > 0 && (
-            <section><h2>Läs också</h2><ul>{related.map((r) => <li><a class="tl" href={r.collection === 'nyheter' ? newsPath(r as News) : guidePath(r as Guide)}>{r.data.title}</a></li>)}</ul></section>
+            <section><h2>{a.readAlso}</h2><ul>{related.map((r) => <li><a class="tl" href={pathOf(r)}>{r.data.title}</a></li>)}</ul></section>
           )}
         </aside>
       </div>
     </div>
   </article>
-  <ContactBlock />
+  <ContactBlock {lang} />
 </Base>

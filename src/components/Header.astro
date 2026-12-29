@@ -1,53 +1,38 @@
 ---
-import { SITE, whatsappHref } from '../data/site';
-type Lang = 'sv' | 'en' | 'ar';
-interface Props { lang?: Lang; current?: string; alternates?: Partial<Record<Lang, string>> }
-const { lang = 'sv', current = '', alternates = {} } = Astro.props;
-const NAV = [
-  { href: '/rattsomraden/', label: 'Rättsområden' },
-  { href: '/for-vardgivare/', label: 'Vårdgivare' },
-  { href: '/kunskap-och-nyheter/', label: 'Aktuellt' },
-  { href: '/om-kontra/', label: 'Om oss' },
-  { href: '/kontakt/', label: 'Kontakt' },
+import { SITE } from '../data/site';
+import { t, href, whatsappHref, LANGS, LANG_NAME, type Lang, type RouteId } from '../i18n';
+interface Props { lang?: Lang; section?: RouteId; langHrefs: Record<Lang, string> }
+const { lang = 'sv', section, langHrefs } = Astro.props;
+const d = t(lang);
+const NAV: { id: RouteId; label: string }[] = [
+  { id: 'areas', label: d.nav.areas },
+  { id: 'vardgivarjuridik', label: d.nav.care },
+  { id: 'hub', label: d.nav.news },
+  { id: 'about', label: d.nav.about },
+  { id: 'contact', label: d.nav.contact },
 ];
-const LANGS: { code: Lang; label: string; name: string }[] = [
-  { code: 'sv', label: 'SV', name: 'Svenska' },
-  { code: 'en', label: 'EN', name: 'English' },
-  { code: 'ar', label: 'AR', name: 'العربية' },
-];
-// Språklänkar visas bara när sidan finns på språket. Övriga visas nedtonade och utan länk.
-const isActive = (href: string) => !!current && (current.startsWith(href) || (href === '/kunskap-och-nyheter/' && /^\/(nyheter-och-analys|juridisk-kunskap)\//.test(current)));
-const showLangs = Object.values(alternates).filter(Boolean).length > 1;
-const langLinks = LANGS.map((l) => ({ ...l, href: l.code === lang ? undefined : alternates[l.code] }));
 ---
 <header class="hd">
   <div class="wrap hd-bar">
-    <a class="hd-logo" href="/" aria-label={`${SITE.name}, startsida`}>
+    <a class="hd-logo" href={href('home', lang)} aria-label={`${SITE.name}, ${d.ui.homeAria}`}>
       <img src="/brand/official/kontra-logo-horisontell.svg" alt={SITE.name} width="806" height="204" />
     </a>
-    <nav class="hd-nav" aria-label="Huvudmeny">
-      <ul>{NAV.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+    <nav class="hd-nav" aria-label={d.ui.mainMenu}>
+      <ul>{NAV.map((n) => <li><a href={href(n.id, lang)} aria-current={section === n.id ? 'page' : undefined}>{n.label}</a></li>)}</ul>
     </nav>
-    {showLangs && <ul class="hd-lang" aria-label="Språk">
-      {langLinks.map((l) => <li>{l.code === lang
-        ? <span aria-current="true" lang={l.code} title={l.name}>{l.label}</span>
-        : l.href ? <a href={l.href} hreflang={l.code} lang={l.code} title={l.name}>{l.label}</a>
-        : null}</li>)}
-    </ul>}
+    <details class="hd-lang">
+      <summary aria-label={`${d.ui.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary>
+      <ul>{LANGS.filter((l) => l !== lang).map((l) => <li><a href={langHrefs[l]} hreflang={l} lang={l}>{LANG_NAME[l]}</a></li>)}</ul>
+    </details>
     <details class="hd-menu">
-      <summary><span class="open">Meny</span><span class="close">Stäng</span></summary>
+      <summary><span class="open">{d.ui.menu}</span><span class="close">{d.ui.close}</span></summary>
       <div class="hd-panel">
-        <nav aria-label="Huvudmeny, mobil">
-          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <nav aria-label={d.ui.mainMenu}>
+          <ul>{NAV.map((n) => <li><a href={href(n.id, lang)}>{n.label}</a></li>)}</ul>
         </nav>
-        <p class="hd-wa"><a href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a></p>
-        {showLangs && <ul class="hd-lang" aria-label="Språk">
-          {langLinks.map((l) => <li>{l.code === lang
-            ? <span aria-current="true" lang={l.code}>{l.label}</span>
-            : l.href ? <a href={l.href} hreflang={l.code} lang={l.code}>{l.label}</a>
-            : null}</li>)}
-        </ul>}
+        <p class="hd-wa"><a href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">{d.cta.whatsapp}</a></p>
       </div>
     </details>
   </div>
 </header>
+<script is:inline>(function(){var a=document.querySelectorAll(".hd details");function c(x){a.forEach(function(d){if(d!==x)d.open=false})}a.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)c(d)})});document.addEventListener("click",function(e){if(!e.target.closest(".hd details"))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>

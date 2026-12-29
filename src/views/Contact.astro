@@ -1,0 +1,39 @@
+---
+import ListPage from '../components/ListPage.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Phone from '../components/Phone.astro';
+import { PHOTOS } from '../data/photos';
+import { SITE } from '../data/site';
+import { faqPage } from '../lib/schema';
+import { t, href, fill, whatsappHref, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const c = d.contact;
+const url = `${SITE.url}${href('contact', lang)}`;
+---
+<ListPage {lang} route="contact" pageType="ContactPage" photo={{ ...PHOTOS.contact, alt: d.alt.contact }} title={c.title} h1={c.h1} description={fill(c.description, lang)} lead={c.lead}
+  crumbs={[{ name: c.h1, path: href('contact', lang) }]} extraSchema={[faqPage(url, c.faq.map(([q, a]) => [q, fill(a, lang)]), lang)]}>
+  <Fragment slot="head">
+    <p class="lead lead--more">{c.more}</p>
+    <p class="lead lead--more">{d.contactBlock.languages}</p>
+    <CtaButtons {lang} />
+  </Fragment>
+  <section class="sec" aria-label={c.details}>
+    <div class="wrap grid">
+      <dl class="dl-contact">
+        <div><dt>WhatsApp</dt><dd><a class="wa" href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">{c.waLink}</a></dd></div>
+        <div><dt>{c.phone}</dt><dd><Phone {lang} /></dd></div>
+        <div><dt>{c.email}</dt><dd><a href={`mailto:${SITE.email}`} data-track="email"><bdi dir="ltr">{SITE.email}</bdi></a></dd></div>
+        <div><dt>{c.address}</dt><dd class="small"><bdi>{SITE.name}</bdi><br /><bdi dir="ltr">{SITE.address.careOf}</bdi><br /><bdi dir="ltr">{SITE.address.street}</bdi><br /><bdi dir="ltr">{SITE.address.postalCode} {SITE.address.city}</bdi></dd></div>
+        <div><dt>{c.org}</dt><dd class="small"><bdi dir="ltr">{SITE.orgNumber}</bdi></dd></div>
+      </dl>
+      <p class="contact-note contact-note--page">{d.contactBlock.note}</p>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h-faq">
+    <div class="wrap grid">
+      <div class="sec-head"><h2 id="h-faq">{c.faqH}</h2></div>
+      <div class="sec-body faq">{c.faq.map(([q, a]) => <div><h3>{q}</h3><p>{fill(a, lang, true)}</p></div>)}</div>
+    </div>
+  </section>
+</ListPage>

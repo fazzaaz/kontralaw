@@ -1,20 +1,23 @@
 ---
-import { SITE, whatsappHref } from '../data/site';
-interface Props { heading?: string }
-const { heading = 'Kontakt' } = Astro.props;
+import { SITE } from '../data/site';
+import { t, whatsappHref, type Lang } from '../i18n';
+import Phone from './Phone.astro';
+interface Props { lang?: Lang }
+const { lang = 'sv' } = Astro.props;
+const d = t(lang);
 ---
 <section class="sec" aria-labelledby="h-contact">
   <div class="wrap grid">
     <div class="sec-head">
-      <h2 id="h-contact">{heading}</h2>
-      <p>Berätta kort vad du behöver hjälp med, så återkommer vi.</p>
+      <h2 id="h-contact">{d.contactBlock.heading}</h2>
+      <p>{d.contactBlock.intro}</p>
     </div>
     <div class="contact-main">
-      <a href={`tel:${SITE.phoneE164}`} data-track="phone">{SITE.phoneDisplay}</a>
-      <a href={`mailto:${SITE.email}`} data-track="email">{SITE.email}</a>
-      <a class="wa" href={whatsappHref('sv')} target="_blank" rel="noopener" data-track="whatsapp">Skriv på WhatsApp</a>
+      <a class="wa" href={whatsappHref(lang)} target="_blank" rel="noopener" data-track="whatsapp">{d.cta.whatsapp}</a>
+      <Phone {lang} />
+      <a href={`mailto:${SITE.email}`} data-track="email"><bdi dir="ltr">{SITE.email}</bdi></a>
     </div>
-    <p class="contact-langs">Vi tar emot uppdrag på svenska, engelska och arabiska.</p>
-    <p class="contact-note">Skicka inte känsliga personuppgifter, patientuppgifter eller handlingar via e-post eller WhatsApp innan vi har kommit överens om hur materialet ska överlämnas.</p>
+    <p class="contact-langs">{d.contactBlock.languages}</p>
+    <p class="contact-note">{d.contactBlock.note}</p>
   </div>
 </section>

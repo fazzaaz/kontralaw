@@ -1,18 +1,25 @@
 ---
-// Gemensam layout för hela webbplatsen (designsystem v4, se DESIGN.md).
+// Gemensam layout för hela webbplatsen (se DESIGN.md).
 import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/golos-text';            // kyrilliska (ryska), laddas bara när tecknen används
+import '@fontsource/ibm-plex-sans-arabic/400.css';   // arabiska och persiska, laddas bara när tecknen används
+import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '../styles/site.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { PREVIEW, STAGING } from '../data/site';
-type Props = import('../components/Seo.astro').Props & { current?: string };
+import { t, dirOf, alternatesFor, type RouteId } from '../i18n';
+type Props = import('../components/Seo.astro').Props & { route?: RouteId; section?: RouteId };
 const props = Astro.props;
 const lang = props.lang ?? 'sv';
+// Språkväljaren går till sidans motsvarighet. Saknas den går den till närmaste översiktssida.
+const langHrefs = { ...alternatesFor(props.route ?? 'home'), ...props.alternates };
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={dirOf(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,14 +29,15 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <link rel="apple-touch-icon" href="/brand/official/09_Favicon_512.png" />
     <meta name="theme-color" content="#FFFFFF" />
     {/* Verifieringstaggar för Search Console och Bing Webmaster Tools läggs här när de finns. */}
-    <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter och juridiska analyser" href="/nyheter-och-analys/rss.xml" />
+    {lang === 'sv' && <link rel="alternate" type="application/rss+xml" title="Kontra Law Firm – Nyheter och juridiska analyser" href="/nyheter-och-analys/rss.xml" />}
     {cfToken && !PREVIEW && !STAGING && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
   </head>
   <body>
-    <a class="skip" href="#main">Hoppa till innehållet</a>
-    {PREVIEW ? <p class="dev-note">Förhandsvisning med opublicerat innehåll. Exempelartiklar är märkta. Indexeras inte.</p> : STAGING && <p class="dev-note">Utvecklingsversion. Sidan indexeras inte av sökmotorer.</p>}
-    <Header lang={lang} current={props.current} alternates={props.alternates} />
+    <a class="skip" href="#main">{t(lang).ui.skip}</a>
+    {PREVIEW ? <p class="dev-note" lang="sv" dir="ltr">Förhandsvisning med opublicerat innehåll. Exempelartiklar är märkta. Indexeras inte.</p> : STAGING && <p class="dev-note" lang="sv" dir="ltr">Utvecklingsversion. Sidan indexeras inte av sökmotorer.</p>}
+    <Header {lang} section={props.section} {langHrefs} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer {lang} {langHrefs} />
+    <WhatsAppFab {lang} />
   </body>
 </html>
