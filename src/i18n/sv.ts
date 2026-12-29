@@ -200,7 +200,7 @@ const sv = {
       ['Kan jag skicka handlingar via WhatsApp eller e-post?', 'Vänta med handlingar, känsliga personuppgifter och patientuppgifter tills vi har kommit överens om hur materialet ska överlämnas.'],
     ],
   },
-  privacy: { title: 'Integritetspolicy – Kontra Law Firm', description: 'Kontra Law Firms integritetspolicy.', h1: 'Integritetspolicy', lead: 'Integritetspolicyn publiceras innan webbplatsen lanseras.' },
+  privacy: { title: 'Integritetspolicy – Kontra Law Firm', description: 'Så behandlar Kontra Law Firm personuppgifter: vilka uppgifter vi samlar in, varför, hur länge de sparas och vilka rättigheter du har.', h1: 'Integritetspolicy', lead: 'Här beskriver vi hur Kontra Law Firm behandlar personuppgifter.' },
   alt: {
     hero: 'Korintiska kolonner under ett klassiskt fasadkrön, i svartvitt', care: 'Människor vid entrén till en modern kontorsbyggnad, i svartvitt',
     careHead: 'Ljust mötesrum med glasväggar och ett långt bord, i svartvitt', about: 'Två personer i samtal vid ett bord med datorer, i svartvitt',
